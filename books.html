@@ -21,6 +21,9 @@
 .category-icon img{width:34px;height:34px;object-fit:contain;display:block}
 .category-icon{display:grid;place-items:center}
 @media(max-width:650px){.section-nav-inner{gap:4px;padding:8px 0}.section-nav a{padding:7px 9px;font-size:11px}.section-logo{width:23px;height:23px}}
+
+/* Premium library refinement */
+.library-section{padding-bottom:8px}.book-card{background:linear-gradient(120deg,var(--surface),var(--soft));border-color:color-mix(in srgb,var(--gold) 28%,var(--border));box-shadow:0 22px 55px rgba(34,67,48,.08);transition:transform .25s,box-shadow .25s}.book-card:hover{transform:translateY(-3px);box-shadow:0 28px 65px rgba(34,67,48,.12)}.book-cover{min-height:310px}.book-info h3{letter-spacing:-.3px}.primary-book{background:linear-gradient(135deg,#286347,#174632);box-shadow:0 8px 18px rgba(32,91,67,.16)}.secondary-book{background:#fffaf0;border-color:#eadfc8;color:#846d42}
 </style></head><body><header><div class="container nav"><a href="./index.html" class="logo">TIBY<span>ARA</span></a><div class="actions"><a class="control" href="./index.html" id="homeBtn">← হোম</a><button class="control" id="langBtn">English</button><button class="control" id="themeBtn" aria-label="Toggle theme">☾</button></div></div></header>
 <nav class="section-nav" aria-label="TIBYARA sections"><div class="section-nav-inner">
 <a href="./quran.html" class="" ><img class="section-logo" src="./assets/icons/quran.svg" alt=""><span data-en="Al-Quran" data-bn="আল-কুরআন">আল-কুরআন</span></a>
@@ -55,37 +58,13 @@
       <p class="book-author">লেখক: ড. আলী মুহাম্মাদ সাল্লাবি</p>
       <p class="book-description">মহান সাহাবি খালিদ ইবনুল ওয়ালিদ (রা.)-এর জীবন, নেতৃত্ব ও ঐতিহাসিক ঘটনাবলি নিয়ে বাংলা জীবনীগ্রন্থ।</p>
       <div class="book-meta"><span>ভাষা: বাংলা</span><span>২৫৬ পৃষ্ঠা</span><span>প্রকাশক: কালান্তর প্রকাশনী</span></div>
-      <div class="book-actions"><a class="book-button primary-book" href="#readingSpace">রিডিং স্পেসে যান ↓</a><a class="book-button secondary-book" href="./assets/books/khalid-ibn-al-walid.pdf" target="_blank" rel="noopener noreferrer">PDF খুলুন ↗</a></div>
+      <div class="book-actions"><a class="book-button primary-book" href="#readingSpace">রিডিং জোনে পড়ুন ↗</a><a class="book-button secondary-book" href="./assets/books/khalid-ibn-al-walid-part-1.pdf" target="_blank" rel="noopener noreferrer">Part 1 PDF ↗</a></div>
       <p class="permission-note">আপনার দেওয়া PDF এখানে পড়ার জন্য প্রস্তুত। সবার জন্য প্রকাশের আগে প্রকাশকের অনুমতি নিশ্চিত করতে হবে।</p>
     </div>
   </article>
 </section>
 
-<section class="reading-space" id="readingSpace">
-  <div class="reader-heading">
-    <div><span class="section-kicker">TIBYARA READING ROOM</span><h2 data-bn="আপনার পড়ার জায়গা" data-en="Your Reading Space">আপনার পড়ার জায়গা</h2><p data-bn="একটি শান্ত, পরিচ্ছন্ন ও মনোযোগী বাংলা রিডিং স্পেস" data-en="A calm, clean and focused reading environment">একটি শান্ত, পরিচ্ছন্ন ও মনোযোগী বাংলা রিডিং স্পেস</p></div>
-    <span class="reader-status" data-bn="পাঠের জন্য প্রস্তুত" data-en="Reading room">পাঠের জন্য প্রস্তুত</span>
-  </div>
-  <div class="reader-shell">
-    <aside class="reader-sidebar">
-      <div class="reader-emblem">۞</div><span class="reader-kicker">NOW IN THE READING ROOM</span>
-      <h3>খালিদ ইবনুল ওয়ালিদ (রা.)</h3><p>ড. আলী মুহাম্মাদ সাল্লাবি</p>
-      <hr>
-      <div class="reader-stat"><span>মোট পৃষ্ঠা</span><strong>২৫৬</strong></div>
-      <div class="reader-stat"><span>বইয়ের ভাষা</span><strong>বাংলা</strong></div>
-      <div class="reader-stat"><span>বিষয়</span><strong>ইসলামী ইতিহাস</strong></div>
-      <div class="reader-note">বইটি পড়ার সময় ব্রাউজারের PDF টুলবার থেকে পৃষ্ঠা, জুম ও পূর্ণপর্দা নিয়ন্ত্রণ করতে পারবেন।</div>
-      <a class="reader-download" href="./assets/books/khalid-ibn-al-walid.pdf" download data-bn="বইটি ডাউনলোড করুন ↓" data-en="Download the book ↓">বইটি ডাউনলোড করুন ↓</a>
-    </aside>
-    <div class="reader-main">
-      <div class="reader-toolbar"><div><strong data-bn="ডিজিটাল বই পাঠক" data-en="Digital Book Reader">ডিজিটাল বই পাঠক</strong><small data-bn="খালিদ ইবনুল ওয়ালিদ (রা.) • বাংলা সংস্করণ" data-en="Khalid ibn al-Walid (RA) • Bangla edition">খালিদ ইবনুল ওয়ালিদ (রা.) • বাংলা সংস্করণ</small></div><a class="reader-open" href="./assets/books/khalid-ibn-al-walid.pdf" target="_blank" rel="noopener" data-bn="নতুন ট্যাবে খুলুন ↗" data-en="Open in new tab ↗">নতুন ট্যাবে খুলুন ↗</a></div>
-      <div class="pdf-stage">
-        <iframe class="book-pdf" title="খালিদ ইবনুল ওয়ালিদ (রা.) — PDF Reader" src="./assets/books/khalid-ibn-al-walid.pdf#toolbar=1&navpanes=0&view=FitH"></iframe>
-      </div>
-      <div class="reader-footer"><span data-bn="সেরা অভিজ্ঞতার জন্য কম্পিউটারে পূর্ণপর্দা ব্যবহার করুন।" data-en="For the best experience, use fullscreen on desktop.">সেরা অভিজ্ঞতার জন্য কম্পিউটারে পূর্ণপর্দা ব্যবহার করুন।</span><span>256 PAGES</span></div>
-    </div>
-  </div>
-</section><section class="library-section english-library" aria-labelledby="englishHeading">
+<section class="library-section english-library" aria-labelledby="englishHeading">
   <div class="section-heading">
     <div><span class="section-kicker">ENGLISH LIBRARY</span><h2 id="englishHeading">English Books</h2><p>Selected Islamic history and learning resources</p></div>
     <span class="count-pill">Coming soon</span>
@@ -96,8 +75,8 @@
 <footer><strong>TIBYARA</strong><span id="footerText">ইসলামিক জ্ঞানের এক বিশ্ব</span></footer>
 <script>
 const translations={
- bn:{home:"← হোম",lang:"English",title:"ইসলামিক বইয়ের লাইব্রেরি",sub:"বাংলা ও English—দুই ভাষায় নির্বাচিত ইসলামিক বই ও জ্ঞানচর্চার সংগ্রহ।",bangla:"বাংলা বই",banglaSub:"বাংলা ভাষায় ইসলামি ইতিহাস ও জ্ঞানচর্চা",category:"ইসলামী ইতিহাস • জীবনী",book:"খালিদ ইবনুল ওয়ালিদ রা.",author:"লেখক: ড. আলী মুহাম্মাদ সাল্লাবি",description:"মহান সাহাবি খালিদ ইবনুল ওয়ালিদ (রা.)-এর জীবন, নেতৃত্ব ও ঐতিহাসিক ঘটনাবলি নিয়ে বাংলা জীবনীগ্রন্থ।",meta:"ভাষা: বাংলা　•　২৫৬ পৃষ্ঠা　•　প্রকাশক: কালান্তর প্রকাশনী",details:"রিডিং স্পেসে যান ↓",publisher:"Open PDF ↗",note:"আপনার দেওয়া PDF এখানে পড়ার জন্য প্রস্তুত। সবার জন্য প্রকাশের আগে প্রকাশকের অনুমতি নিশ্চিত করতে হবে।",english:"English Books",englishSub:"Selected Islamic history and learning resources",coming:"Coming soon",emptyTitle:"English collection is being curated",empty:"We’ll add English books with reliable sources and clear reading permissions. The collection will appear here once verified.",footer:"ইসলামিক জ্ঞানের এক বিশ্ব"},
- en:{home:"← Home",lang:"বাংলা",title:"Islamic Book Library",sub:"A curated collection of Islamic books and learning resources in Bangla and English.",bangla:"Bangla Books",banglaSub:"Islamic history and learning in Bangla",category:"Islamic History • Biography",book:"Khalid ibn al-Walid (RA)",author:"Author: Dr. Ali Muhammad Sallabi",description:"A Bangla biography covering the life, leadership and historical journey of the companion Khalid ibn al-Walid (RA).",meta:"Language: Bangla　•　256 pages　•　Publisher: Kalantor Prokashoni",details:"Go to reading space ↓",publisher:"Premium Reader",note:"The PDF was provided by you. Publisher permission is required before making it publicly available on the website.",english:"English Books",englishSub:"Selected Islamic history and learning resources",coming:"Coming soon",emptyTitle:"English collection is being curated",empty:"We’ll add English books with reliable sources and clear reading permissions. The collection will appear here once verified.",footer:"A World of Islamic Knowledge"}
+ bn:{home:"← হোম",lang:"English",title:"ইসলামিক বইয়ের লাইব্রেরি",sub:"বাংলা ও English—দুই ভাষায় নির্বাচিত ইসলামিক বই ও জ্ঞানচর্চার সংগ্রহ।",bangla:"বাংলা বই",banglaSub:"বাংলা ভাষায় ইসলামি ইতিহাস ও জ্ঞানচর্চা",category:"ইসলামী ইতিহাস • জীবনী",book:"খালিদ ইবনুল ওয়ালিদ রা.",author:"লেখক: ড. আলী মুহাম্মাদ সাল্লাবি",description:"মহান সাহাবি খালিদ ইবনুল ওয়ালিদ (রা.)-এর জীবন, নেতৃত্ব ও ঐতিহাসিক ঘটনাবলি নিয়ে বাংলা জীবনীগ্রন্থ।",meta:"ভাষা: বাংলা　•　২৫৬ পৃষ্ঠা　•　প্রকাশক: কালান্তর প্রকাশনী",details:"রিডিং স্পেসে যান ↓",publisher:"Part 1 PDF ↗",note:"আপনার দেওয়া PDF এখানে পড়ার জন্য প্রস্তুত। সবার জন্য প্রকাশের আগে প্রকাশকের অনুমতি নিশ্চিত করতে হবে।",english:"English Books",englishSub:"Selected Islamic history and learning resources",coming:"Coming soon",emptyTitle:"English collection is being curated",empty:"We’ll add English books with reliable sources and clear reading permissions. The collection will appear here once verified.",footer:"ইসলামিক জ্ঞানের এক বিশ্ব"},
+ en:{home:"← Home",lang:"বাংলা",title:"Islamic Book Library",sub:"A curated collection of Islamic books and learning resources in Bangla and English.",bangla:"Bangla Books",banglaSub:"Islamic history and learning in Bangla",category:"Islamic History • Biography",book:"Khalid ibn al-Walid (RA)",author:"Author: Dr. Ali Muhammad Sallabi",description:"A Bangla biography covering the life, leadership and historical journey of the companion Khalid ibn al-Walid (RA).",meta:"Language: Bangla　•　256 pages　•　Publisher: Kalantor Prokashoni",details:"Read in Reading Zone ↗",publisher:"Premium Reader",note:"The PDF was provided by you. Publisher permission is required before making it publicly available on the website.",english:"English Books",englishSub:"Selected Islamic history and learning resources",coming:"Coming soon",emptyTitle:"English collection is being curated",empty:"We’ll add English books with reliable sources and clear reading permissions. The collection will appear here once verified.",footer:"A World of Islamic Knowledge"}
 };
 let lang=localStorage.getItem("tibyara-language")==="en"?"en":"bn";
 function applyLang(){
