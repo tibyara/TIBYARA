@@ -216,9 +216,15 @@ header{
   text-align:center;
 }
 .daily .arabic{
-  font-size:32px;
-  line-height:1.9;
-  margin-bottom:10px;
+  width:100%;
+  max-width:100%;
+  padding:0 6px;
+  margin:0 auto 10px;
+  font-size:clamp(25px,4.5vw,38px);
+  line-height:2.15;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:normal;
   font-family:serif;
 }
 .daily p{color:var(--muted);font-size:14px}
