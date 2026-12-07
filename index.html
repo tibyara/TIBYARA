@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#f6f8f3">
 <meta name="description" content="TIBYARA - A World of Islamic Knowledge.">
 <title>TIBYARA — A World of Islamic Knowledge</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" sizes="any">
-<link rel="shortcut icon" href="/favicon.svg?v=4" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/favicon.svg?v=4">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=5" sizes="any">
+<link rel="shortcut icon" href="./favicon.svg?v=5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./favicon.svg?v=5">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -725,5 +725,12 @@ window.addEventListener("load",function(){
 </script>
 <script type="module" src="./account-nav.js"></script>
 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+  });
+}
+</script>
 </body>
 </html>
