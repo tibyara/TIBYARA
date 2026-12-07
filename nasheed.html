@@ -879,6 +879,29 @@ body.dark .video-card.nasheed-list-card .arabic-title [lang="ar"]{color:#e1eee1!
 body.dark .video-card.nasheed-list-card .artist-credit,
 body.dark .video-card.nasheed-list-card .card-description{color:#bfd0c1!important}
 
+
+/* Bangla card cover now matches the Arabic botanical cover */
+.cover-bangla{
+  background-image:
+    radial-gradient(ellipse at 14% 20%,rgba(117,148,119,.2),transparent 40%),
+    radial-gradient(ellipse at 88% 82%,rgba(117,148,119,.14),transparent 42%),
+    linear-gradient(135deg,#eef1e6,#dce8dc 58%,#f3f0e5)!important;
+}
+/* Soft botanical color on the open space around the separate audio/video player */
+.audio-player-overlay,
+.video-player-overlay{
+  background:
+    radial-gradient(ellipse at 10% 50%,rgba(130,160,130,.34),transparent 38%),
+    linear-gradient(110deg,rgba(211,226,207,.96) 0%,rgba(228,237,222,.94) 48%,rgba(247,247,239,.94) 100%)!important;
+  backdrop-filter:blur(18px)!important;
+}
+body.dark .cover-bangla{
+  background-image:
+    radial-gradient(ellipse at 14% 20%,rgba(117,148,119,.18),transparent 40%),
+    radial-gradient(ellipse at 88% 82%,rgba(117,148,119,.12),transparent 42%),
+    linear-gradient(135deg,#20382a,#294432 58%,#20382a)!important;
+}
+
 </style>
 </head>
 <body>
