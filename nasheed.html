@@ -811,6 +811,34 @@ body.dark .library-heading h2,body.dark .category-copy strong,body.dark .arabic-
 body.dark .library-heading p{color:#c0cfc4!important}
 @media(max-width:650px){.library-heading{gap:9px!important;padding-bottom:18px!important}}
 
+
+/* Center the Nasheed library and keep equal space on both sides */
+#categoryLibrary{
+  display:block;
+  width:min(1120px,91%);
+  max-width:1120px;
+  margin:4px auto 35px!important;
+  position:relative;
+  left:auto!important;
+  right:auto!important;
+  transform:none!important;
+}
+#nasheedCards{
+  display:block;
+  width:100%;
+  max-width:100%;
+  margin:0 auto;
+}
+#nasheedCards .nasheed-list-card{
+  width:100%;
+  max-width:100%;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+@media(max-width:650px){
+  #categoryLibrary{width:92%;padding:20px;margin-left:auto!important;margin-right:auto!important}
+}
+
 </style>
 </head>
 <body>
