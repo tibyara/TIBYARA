@@ -745,7 +745,7 @@ body.dark .note{background:#203328;border-color:#405541}
 
 /* 2026 Ottoman medallion visual refresh */
 :root{--bg:#fbf8f0;--surface:rgba(255,255,255,.70);--text:#172f50;--muted:#6d7180;--primary:#173b68;--soft:rgba(244,231,211,.68);--border:rgba(169,91,48,.25);--gold:#b98543;--shadow:0 16px 44px rgba(27,43,67,.10)}
-body{background-color:#fbf8f0;background-image:url('./assets/nasheed-medallion.webp'),radial-gradient(circle at 50% 34%,transparent 0 17%,rgba(23,59,104,.08) 17.2% 17.7%,transparent 18% 22%,rgba(166,83,43,.12) 22.2% 22.7%,transparent 23% 31%,rgba(23,59,104,.07) 31.2% 31.7%,transparent 32%),radial-gradient(ellipse at center,rgba(255,255,255,.5),rgba(251,248,240,.94) 68%);background-position:center 145px;background-repeat:no-repeat;background-size:min(88vw,760px) auto;background-attachment:fixed}
+body{background-color:#fbf8f0;background-image:url('./assets/Screenshot%202026-12-07%20210726.png'),radial-gradient(circle at 50% 34%,transparent 0 17%,rgba(23,59,104,.08) 17.2% 17.7%,transparent 18% 22%,rgba(166,83,43,.12) 22.2% 22.7%,transparent 23% 31%,rgba(23,59,104,.07) 31.2% 31.7%,transparent 32%),radial-gradient(ellipse at center,rgba(255,255,255,.5),rgba(251,248,240,.94) 68%);background-position:center 145px;background-repeat:no-repeat;background-size:min(88vw,760px) auto;background-attachment:fixed}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(255,252,246,.25)}
 body.dark{--bg:#101a27;--surface:rgba(18,32,50,.82);--text:#f3eadb;--muted:#c4c1ba;--primary:#e6c58e;--soft:rgba(33,49,68,.82);--border:rgba(201,151,88,.32);--gold:#e0b66f;--shadow:0 16px 44px rgba(0,0,0,.22);background-color:#101a27}
 header,.section-nav{background:rgba(255,255,255,.78);backdrop-filter:blur(14px)}
@@ -765,6 +765,29 @@ body.dark .audio-nasheed{color:#f0d7a9}
 .back-categories{background:rgba(185,133,67,.12);color:var(--primary);border-color:var(--border)}
 @media(max-width:650px){body{background-size:min(110vw,620px) auto;background-position:center 115px}}
 
+
+/* Final Ottoman-inspired Nasheed layout polish */
+:root{--bg:#fbf8f0;--surface:rgba(255,255,255,.66);--text:#173653;--muted:#687787;--primary:#173b68;--soft:rgba(239,228,210,.62);--border:rgba(185,133,67,.28);--gold:#b98543;--shadow:0 18px 48px rgba(23,59,104,.10)}
+body{min-height:100vh;background-color:#fbf8f0;background-position:center center;background-size:min(88vw,780px) auto;background-repeat:no-repeat;background-attachment:fixed}
+body:before{background:rgba(251,248,240,.32)}
+header,.section-nav{background:rgba(255,255,255,.66);backdrop-filter:blur(16px);border-color:rgba(185,133,67,.20)}
+main{width:min(1160px,92%);margin-inline:auto}
+.intro{max-width:850px;margin:0 auto 12px;padding:34px 18px 30px;text-align:center}
+.intro h1{color:#173b68;font-size:clamp(32px,5.2vw,48px);letter-spacing:-.6px}
+.intro p{color:#687787}
+.category-grid{width:min(920px,100%);margin:12px auto 38px;gap:22px}
+.category-card{min-height:172px;padding:30px;border:1px solid rgba(185,133,67,.34);border-radius:24px;background:rgba(255,255,255,.72);backdrop-filter:blur(12px);box-shadow:0 16px 42px rgba(23,59,104,.09)}
+.category-card:hover{border-color:#b98543;box-shadow:0 22px 50px rgba(23,59,104,.15)}
+.category-mark,.library-emblem{background:linear-gradient(145deg,#173b68,#315b83);color:#f8f1e5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.category-copy strong,.library-heading h2,.intro h1{color:#173b68}
+.category-copy small,.library-heading p{color:#687787}
+.category-arrow,.eyebrow,.video-kicker{color:#a6532b}
+.category-library,.library{width:min(920px,100%);margin:12px auto 40px;background:rgba(255,255,255,.76);backdrop-filter:blur(14px);border:1px solid rgba(185,133,67,.30);box-shadow:0 18px 48px rgba(23,59,104,.10)}
+.back-categories{background:rgba(185,133,67,.13);color:#173b68;border-color:rgba(185,133,67,.35)}
+.play-nasheed,.audio-nasheed{border-radius:12px}
+footer{background:rgba(255,255,255,.42);border-color:rgba(185,133,67,.22)}
+@media(max-width:650px){body{background-size:min(112vw,620px) auto;background-position:center 48%;background-attachment:scroll}.intro{padding:26px 12px 22px}.category-grid{gap:14px}.category-card{min-height:132px;padding:20px}.category-copy strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.category-card{transition:none}}
 </style>
 </head>
 <body>
