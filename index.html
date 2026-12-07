@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f6f8f3">
 <meta name="description" content="TIBYARA - A World of Islamic Knowledge.">
 <title>TIBYARA — A World of Islamic Knowledge</title>
-<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=3">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -353,6 +353,51 @@ header{background:rgba(255,255,255,.88)!important;border-color:#e5ebe5!important
 .control{background:rgba(255,255,255,.82)!important;color:#315d49!important;border-color:rgba(49,93,73,.24)!important}
 .section-head h2,.category h3{color:#315d49!important}
 .category-icon{color:#315d49!important;background:#e9f0e9!important}
+
+
+/* Calm botanical search wallpaper — light by default, deep sage at night */
+.hero-wallpaper{
+  background-color:#e8eee2!important;
+  background-image:
+    radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.88) 0%,rgba(255,255,255,0) 34%),
+    radial-gradient(ellipse at 88% 82%,rgba(191,211,184,.68) 0%,rgba(191,211,184,0) 38%),
+    radial-gradient(ellipse at 78% 12%,rgba(211,194,151,.28) 0%,rgba(211,194,151,0) 30%),
+    linear-gradient(125deg,#f5f4e9 0%,#dce8d9 48%,#e8eadb 100%)!important;
+  border:1px solid rgba(116,145,116,.22);
+  box-shadow:0 18px 45px rgba(49,83,59,.10);
+}
+.hero-wallpaper:before,.hero-wallpaper:after{
+  content:"";position:absolute;pointer-events:none;border-radius:50%;
+  border:1px solid rgba(92,126,91,.16);
+}
+.hero-wallpaper:before{width:390px;height:390px;right:-115px;top:-170px;box-shadow:0 0 0 22px rgba(255,255,255,.10),0 0 0 48px rgba(92,126,91,.05)}
+.hero-wallpaper:after{width:280px;height:280px;left:-115px;bottom:-150px;box-shadow:0 0 0 22px rgba(255,255,255,.12),0 0 0 48px rgba(92,126,91,.05)}
+.hero-content{position:relative;z-index:1}
+.hero-logo{color:#28563b!important;text-shadow:0 2px 14px rgba(255,255,255,.5)!important}
+.hero-logo span{color:#a4864e!important}
+.hero-subtitle{color:#405e4b!important;text-shadow:none!important}
+.hero-note{color:#687b60!important}
+.search-box{background:rgba(255,255,255,.88)!important;border-color:rgba(255,255,255,.92)!important;box-shadow:0 12px 35px rgba(44,75,51,.13)!important;backdrop-filter:blur(12px)}
+@media(prefers-reduced-motion:no-preference){.hero-wallpaper{transition:background .3s ease,box-shadow .3s ease}}
+body.dark .hero-wallpaper{
+  background-color:#17291f!important;
+  background-image:
+    radial-gradient(ellipse at 12% 18%,rgba(122,158,119,.22) 0%,rgba(122,158,119,0) 34%),
+    radial-gradient(ellipse at 88% 82%,rgba(90,125,89,.28) 0%,rgba(90,125,89,0) 38%),
+    radial-gradient(ellipse at 78% 12%,rgba(190,166,113,.12) 0%,rgba(190,166,113,0) 30%),
+    linear-gradient(125deg,#1b3025 0%,#223b2d 48%,#182a21 100%)!important;
+  border-color:rgba(151,180,145,.18);
+  box-shadow:0 18px 45px rgba(0,0,0,.24);
+}
+body.dark .hero-wallpaper:before,body.dark .hero-wallpaper:after{border-color:rgba(185,211,178,.13);box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 48px rgba(185,211,178,.025)}
+body.dark .hero-logo{color:#edf4e9!important;text-shadow:0 2px 16px rgba(0,0,0,.35)!important}
+body.dark .hero-logo span{color:#d7c18d!important}
+body.dark .hero-subtitle{color:#d8e5d8!important}
+body.dark .hero-note{color:#b8cbb7!important}
+body.dark .search-box{background:rgba(31,49,39,.94)!important;border-color:rgba(183,208,180,.2)!important}
+body.dark .search-box input{color:#edf4ee!important}
+body.dark .search-box input::placeholder{color:#aab9ae!important}
+body.dark .search-box .search-icon{color:#c5d9c4!important}
 
 </style>
 </head>
