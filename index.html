@@ -209,23 +209,35 @@ header{
 .category h3{font-size:16px;margin-bottom:5px}
 .category p{font-size:13px;color:var(--muted)}
 .daily{
+  width:100%;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
   background:var(--soft);
   border:1px solid var(--border);
-  padding:35px 25px;
+  padding:35px 18px;
   border-radius:19px;
   text-align:center;
+  overflow:visible;
 }
 .daily .arabic{
+  display:block;
   width:100%;
   max-width:100%;
-  padding:0 6px;
-  margin:0 auto 10px;
-  font-size:clamp(25px,4.5vw,38px);
-  line-height:2.15;
-  text-align:center;
+  box-sizing:border-box;
+  padding:0 4px;
+  margin:0 auto 14px;
+  font-size:clamp(22px,5vw,36px);
+  line-height:2;
+  text-align:center!important;
+  direction:rtl;
+  unicode-bidi:plaintext;
   white-space:normal;
-  overflow-wrap:normal;
-  font-family:serif;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  font-family:"Amiri",serif;
 }
 .daily p{color:var(--muted);font-size:14px}
 footer{
