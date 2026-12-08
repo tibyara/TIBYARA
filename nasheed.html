@@ -1216,6 +1216,77 @@ footer{color:#ffebd0!important}
 body.dark,body.dark::before{background-image:linear-gradient(rgba(35,3,9,.28),rgba(35,3,9,.28)),url("./assets/Screenshot%202026-12-07%20210726.png")!important}
 @media(max-width:650px){body{background-attachment:scroll!important;background-position:center center!important}}
 
+
+/* WALLPAPER-ONLY VIEW: remove the old beige/mandala panels throughout Nasheed + Video pages */
+html,body{min-height:100%!important;background:#4b0710!important}
+body{
+ position:relative!important;isolation:isolate!important;min-height:100vh!important;
+ background-color:#4b0710!important;
+ background-image:url("./assets/Screenshot%202026-12-07%20210726.png")!important;
+ background-position:center center!important;background-size:cover!important;
+ background-repeat:no-repeat!important;background-attachment:fixed!important;
+ color:#fff4e7!important
+}
+body::before,body.dark::before,main::before{content:none!important;display:none!important;background:none!important}
+main,.container,main .container,.page-content,.content-wrapper{
+ background:transparent!important;background-image:none!important
+}
+header,.section-nav,footer,.nav,.intro,.library,.category-library,.library-top,.library-heading,
+.video-card,.nasheed-list-card,.video-caption,.category-card,.format-card,.note,
+.empty-state,.library-emblem-wrap{
+ background:transparent!important;background-image:none!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+header,.section-nav,footer{border-color:transparent!important}
+.intro{border:0!important;border-radius:0!important}
+.library,.category-library{border:0!important;border-radius:0!important;min-height:0!important;padding:clamp(18px,3vw,30px)!important}
+.library-top{border-bottom:1px solid rgba(255,225,190,.34)!important}
+.video-card,.nasheed-list-card{border:1px solid rgba(255,225,190,.26)!important;border-radius:16px!important}
+.video-caption{padding:18px!important}
+.category-card{border:1px solid rgba(255,225,190,.3)!important}
+.logo,.section-nav a,.nav a,.intro h1,.intro p,.intro .eyebrow,
+.library-top h2,.library-top p,.library-heading h2,.library-heading p,
+.category-copy strong,.category-copy small,.video-caption h3,.video-caption p,
+.card-description,.video-kicker,.artist-credit,.cover-brand,.cover-language,.cover-index,
+.library-emblem,.seal,.back-categories{
+ color:#fff0dc!important;text-shadow:0 2px 9px rgba(38,0,7,.88)!important
+}
+.logo span,.intro .eyebrow,.video-kicker,.cover-index{color:#f0cf91!important}
+.category-mark,.category-mark-bangla,.category-mark-arabic,.category-mark-audio,.category-mark-video,
+.library-emblem,.seal,.cover-art,.cover-arabic,.cover-bangla{
+ background:rgba(83,5,17,.24)!important;color:#ffe9c5!important;
+ border:1px solid rgba(240,202,137,.55)!important;box-shadow:none!important
+}
+button,.control,.back-categories,.play-nasheed,.audio-nasheed,.video-nasheed,
+.nav-right button,.section-nav a.active{
+ background:rgba(105,8,25,.78)!important;color:#fff0d8!important;
+ border:1px solid #d6b477!important;border-radius:11px!important;
+ font-weight:900!important;box-shadow:0 5px 15px rgba(35,0,8,.2)!important
+}
+button:hover,.control:hover,.back-categories:hover,.play-nasheed:hover,.audio-nasheed:hover,.video-nasheed:hover{
+ background:rgba(143,20,39,.9)!important
+}
+.nasheed-search,.search-input,input[type="search"]{
+ background:rgba(65,5,15,.34)!important;color:#fff2df!important;
+ border:1px solid rgba(239,203,146,.68)!important;box-shadow:none!important
+}
+.nasheed-search::placeholder,.search-input::placeholder,input[type="search"]::placeholder{
+ color:rgba(255,236,214,.82)!important
+}
+.artist-credit{background:transparent!important;color:#ffe4b5!important;border-color:rgba(239,203,146,.45)!important}
+.audio-player-overlay,.video-player-overlay{background:rgba(25,0,6,.78)!important;backdrop-filter:blur(8px)!important}
+.audio-player-shell,.video-player-shell{
+ background:rgba(70,5,17,.94)!important;color:#fff0df!important;
+ border:1px solid #d6b477!important;box-shadow:0 25px 80px rgba(0,0,0,.5)!important
+}
+.audio-player-shell h2,.video-player-shell h2,.player-track-info h2,.video-player-heading h2{color:#fff0df!important}
+.audio-player-shell p,.video-player-shell p,.player-track-info p,.video-player-footer{color:#e8d1bd!important}
+.audio-player-close,.audio-track-step,.audio-play-toggle,.video-stage{
+ background:rgba(126,14,31,.65)!important;color:#fff0df!important;border-color:#d6b477!important
+}
+.premium-video{background:#160308!important}
+@media(max-width:700px){body{background-attachment:scroll!important;background-position:center center!important}}
+
 </style>
 </head>
 <body>
