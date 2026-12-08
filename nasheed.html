@@ -912,13 +912,15 @@ body.dark .cover-bangla{
 }
 
 
-/* Full-page ornamental wallpaper — keep the Nasheed page background visible edge to edge */
+/* One continuous, softer ornamental wallpaper across the entire Nasheed page */
+html{min-height:100%;background:#f6f4ec!important}
+html,body{min-height:100%}
 body{
   background-color:#f6f4ec!important;
   background-image:
-    linear-gradient(rgba(250,249,243,.34),rgba(250,249,243,.34)),
+    linear-gradient(rgba(250,249,243,.50),rgba(250,249,243,.50)),
     url('./assets/Screenshot%202026-12-07%20210726.png')!important;
-  background-position:center top!important;
+  background-position:center center!important;
   background-repeat:no-repeat!important;
   background-size:cover!important;
   background-attachment:fixed!important;
@@ -927,18 +929,17 @@ body:before{display:none!important}
 body.dark{
   background-color:#101a16!important;
   background-image:
-    linear-gradient(rgba(10,22,16,.58),rgba(10,22,16,.58)),
+    linear-gradient(rgba(10,22,16,.66),rgba(10,22,16,.66)),
     url('./assets/Screenshot%202026-12-07%20210726.png')!important;
-  background-position:center top!important;
+  background-position:center center!important;
   background-repeat:no-repeat!important;
   background-size:cover!important;
   background-attachment:fixed!important;
 }
+main{background:transparent!important}
 @media(max-width:650px){
-  body{background-position:center top!important;background-size:auto 100vh!important;background-attachment:scroll!important}
-  body.dark{background-position:center top!important;background-size:auto 100vh!important;background-attachment:scroll!important}
+  body,body.dark{background-position:center center!important;background-size:cover!important;background-attachment:scroll!important}
 }
-
 </style>
 </head>
 <body>
