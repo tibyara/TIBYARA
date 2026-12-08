@@ -461,6 +461,44 @@ body.dark .hero-wallpaper:before,body.dark .hero-wallpaper:after{
 .search-box button:hover{filter:brightness(1.08)}
 .hero-logo,.hero-subtitle,.hero-note{text-shadow:0 2px 9px rgba(45,0,8,.7)!important}
 
+
+/* FINAL HOMEPAGE WALLPAPER OVERRIDE — keep this AFTER all theme CSS */
+.hero-wallpaper{
+  background-color:#650d1b!important;
+  background-image:
+    linear-gradient(rgba(55,5,13,.14),rgba(55,5,13,.22)),
+    url("./assets/Screenshot%202026-12-07%20210726.png")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  border:1px solid rgba(214,174,113,.45)!important;
+  box-shadow:0 18px 45px rgba(49,10,18,.20)!important;
+}
+.hero-wallpaper:before,.hero-wallpaper:after{display:none!important;content:none!important}
+.hero-content{position:relative;z-index:1}
+.hero-logo{color:#fff2df!important;text-shadow:0 2px 12px rgba(45,0,8,.72)!important}
+.hero-logo span{color:#f0cf91!important}
+.hero-subtitle,.hero-note{color:#fff0dc!important;text-shadow:0 2px 8px rgba(45,0,8,.75)!important}
+.search-box{
+  background:rgba(255,248,238,.93)!important;
+  border:1px solid rgba(232,202,157,.88)!important;
+  box-shadow:0 12px 35px rgba(43,5,12,.24)!important;
+  backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important
+}
+.search-box .search-icon{color:#792330!important}
+.search-box input{color:#56202a!important}
+.search-box input::placeholder{color:#896c65!important;opacity:1}
+.search-box button{
+  background:linear-gradient(135deg,#8d2935,#641b27)!important;
+  color:#fff2df!important;border:1px solid #c6a064!important;font-weight:800!important
+}
+.search-box button:hover{filter:brightness(1.08)}
+body.dark .hero-wallpaper{
+  background-color:#650d1b!important;
+  background-image:linear-gradient(rgba(40,3,10,.24),rgba(40,3,10,.32)),url("./assets/Screenshot%202026-12-07%20210726.png")!important;
+  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important
+}
+
 </style>
 </head>
 
