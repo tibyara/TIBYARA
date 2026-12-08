@@ -457,9 +457,9 @@ body.dark .note{background:rgba(32,51,40,.82)!important}
 /* TIBYARA NASHEED — EXACT USER-UPLOADED BACKGROUND / LIGHT FOCUS */
 :root{--bg:#f4f3ef;--surface:rgba(255,255,255,.88);--text:#20364a;--muted:#667784;--primary:#244d70;--soft:rgba(226,235,241,.88);--border:rgba(75,111,139,.23);--gold:#a66b45;--shadow:0 16px 42px rgba(31,55,75,.13)}
 body{position:relative!important;isolation:isolate!important;background:#f4f3ef!important;color:#20364a!important}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(248,249,247,.24),rgba(244,243,239,.30)),url("./assets/Screenshot%202026-12-07%20210812.png") center center/cover no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(248,249,247,.24),rgba(244,243,239,.30)),url("./assets/Screenshot%202026-12-07%20210726.png") center center/cover no-repeat}
 body.dark{--bg:#14212b;--surface:rgba(19,34,47,.91);--text:#f0f4f5;--muted:#c0cbd1;--primary:#d6e5ee;--soft:rgba(40,61,76,.9);--border:rgba(179,204,220,.22);--gold:#dfb18b;--shadow:0 16px 42px rgba(0,0,0,.28)}
-body.dark::before{background:linear-gradient(180deg,rgba(9,20,29,.70),rgba(9,20,29,.76)),url("./assets/Screenshot%202026-12-07%20210812.png") center center/cover no-repeat}
+body.dark::before{background:linear-gradient(180deg,rgba(9,20,29,.70),rgba(9,20,29,.76)),url("./assets/Screenshot%202026-12-07%20210726.png") center center/cover no-repeat}
 header,.section-nav{background:rgba(250,251,250,.91)!important;border-color:rgba(71,105,132,.2)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 body.dark header,body.dark .section-nav{background:rgba(16,31,43,.92)!important}
 .logo,.section-nav a:hover,.section-nav a.active{color:var(--primary)!important}
@@ -1022,7 +1022,7 @@ body{color:var(--text)!important}
 body::before{
  background:
   linear-gradient(180deg,rgba(255,248,239,.28),rgba(255,245,235,.34)),
-  url("./assets/Screenshot%202026-12-07%20210812.png") center center/cover no-repeat!important;
+  url("./assets/Screenshot%202026-12-07%20210726.png") center center/cover no-repeat!important;
  filter:none!important;transform:none!important
 }
 header,.section-nav,footer{
@@ -1120,7 +1120,7 @@ header,.section-nav,footer{
 .video-stage{background:linear-gradient(135deg,#f7e9dd,#ead2c0)!important;border-color:#c6a064!important}
 .premium-video{background:#32151b!important;border-color:#d4b68a!important}
 .video-player-footer span:first-child{color:#a47a42!important}
-body.dark::before{background:linear-gradient(180deg,rgba(35,10,16,.62),rgba(35,10,16,.70)),url("./assets/Screenshot%202026-12-07%20210812.png") center center/cover no-repeat!important}
+body.dark::before{background:linear-gradient(180deg,rgba(35,10,16,.62),rgba(35,10,16,.70)),url("./assets/Screenshot%202026-12-07%20210726.png") center center/cover no-repeat!important}
 body.dark header,body.dark .section-nav,body.dark footer{background:rgba(38,17,22,.88)!important}
 body.dark .intro{background:rgba(45,19,25,.42)!important}
 body.dark .intro h1,body.dark .intro p{color:#fff0df!important}
@@ -1128,6 +1128,27 @@ body.dark .category-library,body.dark .library,body.dark .video-card,body.dark .
 body.dark .library-heading h2,body.dark .video-caption h3,body.dark .player-track-info h2,body.dark .video-player-heading h2{color:#fff0df!important}
 body.dark .library-heading p,body.dark .card-description,body.dark .player-track-info p,body.dark .audio-time-row,body.dark .audio-volume-row{color:#e0c9bb!important}
 @media(max-width:650px){.category-grid{gap:13px}.category-card{min-height:126px}.category-library{padding:20px}.premium-nasheed-card{grid-template-columns:1fr}}
+
+
+/* Final wallpaper correction: use the supplied crimson Quran wallpaper asset */
+body::before{
+ background:
+  linear-gradient(180deg,rgba(255,248,239,.12),rgba(255,245,235,.18)),
+  url("./assets/Screenshot%202026-12-07%20210726.png") center center/cover no-repeat!important;
+}
+body.dark::before{
+ background:
+  linear-gradient(180deg,rgba(35,10,16,.36),rgba(35,10,16,.48)),
+  url("./assets/Screenshot%202026-12-07%20210726.png") center center/cover no-repeat!important;
+}
+/* Keep the language-choice landing view transparent so the whole wallpaper shows */
+main::before{background:transparent!important;opacity:0!important}
+#categoryGrid .category-card{
+ background:rgba(255,249,241,.22)!important;
+ border:1px solid rgba(255,255,255,.42)!important;
+ backdrop-filter:blur(2px)!important;
+}
+#categoryGrid .category-card:hover{background:rgba(255,249,241,.38)!important}
 
 </style>
 </head>
