@@ -1287,6 +1287,67 @@ button:hover,.control:hover,.back-categories:hover,.play-nasheed:hover,.audio-na
 .premium-video{background:#160308!important}
 @media(max-width:700px){body{background-attachment:scroll!important;background-position:center center!important}}
 
+
+/* USER CLARIFICATION: full supplied red Quran wallpaper; keep soft ivory backing on controls */
+html,body{min-height:100%!important;background:#520b16!important}
+body{
+ background-color:#520b16!important;
+ background-image:linear-gradient(rgba(67,5,14,.12),rgba(67,5,14,.12)),url("./assets/Screenshot%202026-12-07%20210726.png")!important;
+ background-position:center center!important;background-size:cover!important;
+ background-repeat:no-repeat!important;background-attachment:fixed!important;
+}
+body::before{display:none!important}
+main,.page-content,.content-wrapper,main::before{background:transparent!important}
+header,.section-nav,footer{
+ background:rgba(255,248,239,.86)!important;
+ border-color:rgba(189,150,85,.40)!important;
+ backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important
+}
+.intro,.library,.category-library,.library-top,.library-heading,.video-card,
+.category-card,.nasheed-list-card,.video-caption,.category-grid,.format-grid,
+.audio-library,.video-library{
+ background:rgba(255,248,239,.80)!important;
+ border:1px solid rgba(224,190,139,.58)!important;
+ box-shadow:0 10px 28px rgba(47,8,15,.13)!important;
+ backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important
+}
+#categoryGrid .category-card{background:rgba(255,248,239,.68)!important}
+#categoryGrid .category-card:hover{background:rgba(255,248,239,.88)!important}
+.intro h1,.library-heading h2,.library-top h2,.video-caption h3,.category-copy strong{color:#67212a!important;text-shadow:none!important}
+.intro p,.library-heading p,.video-caption p,.category-copy small{color:#765a55!important;text-shadow:none!important}
+.intro .eyebrow,.video-kicker,.library-heading .eyebrow{color:#a47a42!important;text-shadow:none!important}
+button,.control,.back-categories,.play-nasheed,.audio-nasheed,.video-nasheed,
+button.back-categories,button.play-nasheed,button.audio-nasheed,button.video-nasheed{
+ background:rgba(255,248,239,.92)!important;color:#74212d!important;
+ border:1px solid #c6a064!important;border-radius:12px!important;
+ font-weight:900!important;box-shadow:0 5px 15px rgba(48,8,15,.13)!important;
+ backdrop-filter:blur(6px)!important
+}
+button:hover,.control:hover,.back-categories:hover,.play-nasheed:hover,.audio-nasheed:hover,.video-nasheed:hover{
+ background:rgba(255,255,255,.98)!important;color:#541620!important;border-color:#a77b3d!important
+}
+.nasheed-search,.search-input,input[type="search"]{
+ background:rgba(255,250,244,.92)!important;color:#57252a!important;
+ border:1px solid rgba(166,117,65,.55)!important;box-shadow:none!important
+}
+.nasheed-search::placeholder,.search-input::placeholder,input[type="search"]::placeholder{color:#92756c!important}
+.category-mark,.category-mark-bangla,.category-mark-arabic,.category-mark-audio,.category-mark-video,
+.library-emblem,.seal,.cover-art,.cover-arabic,.cover-bangla{
+ background:linear-gradient(145deg,#8d2935,#5d1722)!important;color:#ffedcf!important;
+ border:1px solid #c6a064!important
+}
+.artist-credit{background:rgba(255,248,239,.88)!important;color:#74212d!important;border-color:#c6a064!important}
+.audio-player-overlay,.video-player-overlay{background:rgba(35,3,9,.66)!important;backdrop-filter:blur(9px)!important}
+.audio-player-shell,.video-player-shell{
+ background:rgba(255,248,239,.97)!important;color:#57252a!important;
+ border:1px solid #c6a064!important;backdrop-filter:blur(12px)!important
+}
+.audio-player-shell h2,.video-player-shell h2,.player-track-info h2,.video-player-heading h2{color:#57252a!important}
+.audio-player-shell p,.video-player-shell p,.player-track-info p,.video-player-footer{color:#80645f!important}
+.audio-player-close,.audio-track-step,.audio-play-toggle{background:#f4e6d8!important;color:#74212d!important;border:1px solid #c6a064!important}
+.video-stage{background:rgba(255,239,214,.45)!important;border-color:#c6a064!important}
+@media(max-width:650px){body{background-attachment:scroll!important;background-position:center center!important}}
+
 </style>
 </head>
 <body>
