@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf8f0">
+<meta name="description" content="TIBYARA administration dashboard">
+<title>Admin Dashboard | TIBYARA</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./admin.css">
+<script type="module" src="./admin.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./index.html">TIBY<span>ARA</span></a>
+  <div class="top-actions"><a href="./index.html">View website</a><button id="logoutBtn" type="button" hidden>Sign out</button></div>
+</header>
+<main class="shell">
+  <section class="intro">
+    <p class="eyebrow">CONTENT MANAGEMENT</p>
+    <h1>Admin Dashboard</h1>
+    <p>Manage the learning resources published across TIBYARA.</p>
+  </section>
+  <div id="status" class="status" role="status" aria-live="polite">Checking secure admin access…</div>
+  <section id="dashboard" hidden>
+    <div class="welcome"><div><span class="eyebrow">SIGNED IN AS</span><h2 id="adminEmail">—</h2></div><span class="secure">Verified admin access</span></div>
+    <div class="grid">
+      <a class="module" href="./nasheed.html"><span class="symbol">♫</span><h3>Nasheed</h3><p>Audio and nasheed library</p><span class="module-note">Upload tools — next phase</span></a>
+      <a class="module" href="./books.html"><span class="symbol">▤</span><h3>Books</h3><p>PDF books and reading resources</p><span class="module-note">Upload tools — next phase</span></a>
+      <a class="module" href="./articles.html"><span class="symbol">✎</span><h3>Articles</h3><p>Written content and publications</p><span class="module-note">Publishing tools — next phase</span></a>
+      <a class="module" href="./lectures.html"><span class="symbol">◉</span><h3>Lectures</h3><p>Lecture collections</p><span class="module-note">Upload tools — next phase</span></a>
+      <a class="module" href="./video.html"><span class="symbol">▶</span><h3>Videos</h3><p>Video library</p><span class="module-note">Upload tools — next phase</span></a>
+      <a class="module" href="./dua.html"><span class="symbol">۞</span><h3>Dua & Ayah</h3><p>Manage Islamic references</p><span class="module-note">Management tools — next phase</span></a>
+    </div>
+    <p class="notice">This dashboard is the secure admin entry point. Upload and publishing actions will be connected after Firebase Storage, database rules, and content workflows are configured.</p>
+  </section>
+</main>
+</body>
+</html>
