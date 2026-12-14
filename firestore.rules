@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    match /content/{contentId} {
+      allow read: if isAdmin() || resource.data.status == "published";
+      allow create: if isAdmin()
+        && request.resource.data.section in ["nasheed", "books", "articles", "lectures", "videos", "dua"]
+        && request.resource.data.status in ["draft", "published"];
+      allow update: if isAdmin()
+        && request.resource.data.section == resource.data.section
+        && request.resource.data.status in ["draft", "published"];
+      allow delete: if isAdmin();
+    }
+  }
+}
