@@ -21,7 +21,34 @@
 .category-icon img{width:34px;height:34px;object-fit:contain;display:block}
 .category-icon{display:grid;place-items:center}
 @media(max-width:650px){.section-nav-inner{gap:4px;padding:8px 0}.section-nav a{padding:7px 9px;font-size:11px}.section-logo{width:23px;height:23px}}
-.lecture-heading{margin:0 0 18px}.lecture-heading h2{font-size:23px;margin-bottom:7px}.lecture-heading p{color:var(--muted);font-size:13px}.lecture-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:70px}.lecture-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow);min-width:0}.lecture-card h3{font-size:18px;line-height:1.5;margin-bottom:7px}.lecture-speaker{font-size:13px;color:var(--gold);font-weight:700;margin-bottom:10px}.lecture-description{font-size:13px;line-height:1.8;color:var(--muted);white-space:pre-wrap;margin-bottom:13px}.lecture-card audio,.lecture-card video{display:block;width:100%;margin:12px 0}.lecture-link{display:inline-flex;background:var(--soft);border:1px solid var(--border);color:var(--primary);border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px}.lecture-empty{grid-column:1/-1;background:var(--surface);border:1px dashed var(--border);border-radius:16px;padding:28px;text-align:center;color:var(--muted);line-height:1.8}@media(max-width:650px){.lecture-list{grid-template-columns:1fr;margin-bottom:45px}.lecture-card{padding:18px}}</style></head><body><header><div class="container nav"><a href="./index.html" class="logo">TIBY<span>ARA</span></a><div class="actions"><a class="control" href="./index.html" id="homeBtn">← হোম</a><button class="control" id="langBtn">English</button><button class="control" id="themeBtn" aria-label="Toggle theme">☾</button></div></div></header>
+/* PREMIUM MONOCHROME LECTURE LIBRARY */
+:root{--bg:#f1f2f4;--surface:#ffffff;--text:#20242b;--muted:#747b86;--primary:#343b46;--soft:#e9ebee;--border:#dfe2e6;--gold:#737d8a;--shadow:0 16px 42px rgba(31,38,48,.075)}
+body.dark{--bg:#15181d;--surface:#20252c;--text:#f0f2f5;--muted:#aab1bb;--primary:#d6dbe2;--soft:#2a3039;--border:#373e48;--gold:#aeb6c1;--shadow:0 18px 48px rgba(0,0,0,.28)}
+body{background:radial-gradient(ellipse at 8% 8%,rgba(160,169,181,.13),transparent 34%),var(--bg)}
+body.dark{background:radial-gradient(ellipse at 8% 8%,rgba(135,147,163,.09),transparent 34%),var(--bg)}
+header,.section-nav{background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px)}
+.lecture-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 18px;padding:0 2px 13px;border-bottom:1px solid var(--border)}
+.lecture-heading h2{font-size:23px;letter-spacing:-.45px;margin-bottom:5px}
+.lecture-heading p{color:var(--muted);font-size:13px}
+.lecture-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;margin-bottom:70px}
+.lecture-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-width:0;min-height:245px;padding:23px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,var(--surface) 0%,color-mix(in srgb,var(--surface) 78%,var(--soft)) 100%);box-shadow:var(--shadow);transition:transform .22s,border-color .22s,box-shadow .22s}
+.lecture-card:before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#59616d,#aeb5bf 48%,#e1e4e8)}
+.lecture-card:after{content:"";position:absolute;z-index:-1;width:170px;height:170px;right:-82px;top:-88px;border:1px solid color-mix(in srgb,var(--gold) 25%,transparent);border-radius:50%;box-shadow:0 0 0 18px color-mix(in srgb,var(--soft) 42%,transparent),0 0 0 19px color-mix(in srgb,var(--border) 65%,transparent)}
+.lecture-card:hover{transform:translateY(-4px);border-color:#9ba3ae;box-shadow:0 22px 48px rgba(31,38,48,.13)}
+body.dark .lecture-card:hover{box-shadow:0 22px 48px rgba(0,0,0,.35)}
+.lecture-card-top{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.lecture-emblem{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--border));border-radius:15px;background:linear-gradient(145deg,#eef0f3,#dfe3e8);color:#454d59;font-size:23px;box-shadow:inset 0 1px rgba(255,255,255,.9)}
+body.dark .lecture-emblem{background:linear-gradient(145deg,#343b45,#252b33);color:#e3e7ed;box-shadow:inset 0 1px rgba(255,255,255,.08)}
+.lecture-kicker{font-size:9px;font-weight:900;letter-spacing:2px;color:var(--gold);margin-bottom:4px}
+.lecture-card h3{font-size:18px;line-height:1.55;letter-spacing:-.2px;margin:0 0 8px}
+.lecture-speaker{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;font-size:12px;color:var(--muted);font-weight:700;margin:0 0 12px;padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:color-mix(in srgb,var(--soft) 65%,transparent)}
+.lecture-description{font-size:13px;line-height:1.85;color:var(--muted);white-space:pre-wrap;margin:0 0 15px}
+.lecture-card audio,.lecture-card video{display:block;width:100%;margin:13px 0 2px;accent-color:#68717e}
+.lecture-link{display:inline-flex;align-items:center;gap:9px;width:max-content;max-width:100%;margin-top:auto;background:linear-gradient(135deg,#454d59,#737d8a);border:1px solid #59616d;color:#fff;border-radius:11px;padding:11px 16px;font-weight:800;font-size:12px;box-shadow:0 7px 17px rgba(48,56,68,.18);transition:transform .2s,filter .2s}
+.lecture-link:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.lecture-empty{grid-column:1/-1;background:linear-gradient(145deg,var(--surface),var(--soft));border:1px dashed #aeb5bf;border-radius:18px;padding:36px 22px;text-align:center;color:var(--muted);line-height:1.9}
+@media(max-width:650px){.lecture-heading{display:block}.lecture-heading p{margin-top:5px}.lecture-list{grid-template-columns:1fr;gap:13px;margin-bottom:45px}.lecture-card{padding:19px;min-height:0}.lecture-card h3{font-size:17px}}
+</style></head><body><header><div class="container nav"><a href="./index.html" class="logo">TIBY<span>ARA</span></a><div class="actions"><a class="control" href="./index.html" id="homeBtn">← হোম</a><button class="control" id="langBtn">English</button><button class="control" id="themeBtn" aria-label="Toggle theme">☾</button></div></div></header>
 <nav class="section-nav" aria-label="TIBYARA sections"><div class="section-nav-inner">
 <a href="./quran.html" class="" ><img class="section-logo" src="./assets/icons/quran.svg" alt=""><span data-en="Al-Quran" data-bn="আল-কুরআন">আল-কুরআন</span></a>
 <a href="./nasheed.html" class="" ><img class="section-logo" src="./assets/icons/nasheed.svg" alt=""><span data-en="Nasheed" data-bn="নাশিদ">নাশিদ</span></a>
@@ -63,7 +90,7 @@ async function loadLectures(){
   const items=snap.docs.map(d=>({id:d.id,...d.data()}));
   items.sort((a,b)=>String(b.updatedAt?.toDate?.()||"").localeCompare(String(a.updatedAt?.toDate?.()||"")));
   if(!items.length){list.innerHTML='<div class="lecture-empty">এখনো কোনো লেকচার প্রকাশিত হয়নি। Admin Panel থেকে Lecture Publish করলে এখানে দেখা যাবে।</div>';return;}
-  list.innerHTML=items.map(item=>'<article class="lecture-card"><h3>'+esc(item.title||"শিরোনাম নেই")+'</h3>'+(item.speaker?'<div class="lecture-speaker">বক্তা: '+esc(item.speaker)+'</div>':'')+(item.description?'<p class="lecture-description">'+esc(item.description)+'</p>':'')+mediaMarkup(item.mediaUrl)+'</article>').join("");
+  list.innerHTML=items.map(item=>'<article class="lecture-card"><div class="lecture-card-top"><div class="lecture-emblem" aria-hidden="true">◈</div><div><div class="lecture-kicker">TIBYARA • বাংলা লেকচার</div><div class="lecture-speaker">বক্তা: '+esc(item.speaker||"উল্লেখ নেই")+'</div></div></div><h3>'+esc(item.title||"শিরোনাম নেই")+'</h3>'+(item.description?'<p class="lecture-description">'+esc(item.description)+'</p>':'')+mediaMarkup(item.mediaUrl)+'</article>').join("");
  }catch(error){
   console.error("Public lectures load:",error);
   list.innerHTML='<div class="lecture-empty">লেকচার লোড করা যায়নি। ইন্টারনেট সংযোগ বা Firestore Rules পরীক্ষা করুন।</div>';
