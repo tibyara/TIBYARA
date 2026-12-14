@@ -131,11 +131,11 @@ const db=getFirestore(app);
 const list=document.getElementById("lectureList");
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function safeUrl(value){try{const raw=String(value||"").trim();if(!raw)return "";const u=new URL(raw,location.href);if(!["https:","http:"].includes(u.protocol)||u.origin!==location.origin&& !/^https?:\/\//i.test(raw))return "";return u.href;}catch{return "";}}
-function youtubeId(value){try{const u=new URL(value);if(u.hostname==="youtu.be")return u.pathname.slice(1).split("/")[0];if(/(^|\.)youtube\.com$/.test(u.hostname)){if(u.pathname==="/watch")return u.searchParams.get("v")||"";const m=u.pathname.match(/^\\/(?:embed|shorts)\\/([^/?]+)/);return m?m[1]:"";}return "";}catch{return "";}}
+function youtubeId(value){try{const u=new URL(value);if(u.hostname==="youtu.be")return u.pathname.slice(1).split("/")[0];if(/(^|\.)youtube\.com$/.test(u.hostname)){if(u.pathname==="/watch")return u.searchParams.get("v")||"";const m=u.pathname.match(/^/(?:embed|shorts)/([^/?]+)/);return m?m[1]:"";}return "";}catch{return "";}}
 function mediaMarkup(url){
  const clean=safeUrl(url);if(!clean)return "";
  const path=new URL(clean).pathname.toLowerCase();
- if(!/\\.(mp3|m4a|wav|ogg|aac|flac|mp4|webm|ogv|mov|m4v)$/.test(path)&&!youtubeId(clean))return '<p class="lecture-description">সরাসরি MP3/MP4 অথবা YouTube ভিডিও লিংক প্রয়োজন।</p>';
+ if(!/\.(mp3|m4a|wav|ogg|aac|flac|mp4|webm|ogv|mov|m4v)$/.test(path)&&!youtubeId(clean))return '<p class="lecture-description">সরাসরি MP3/MP4 অথবা YouTube ভিডিও লিংক প্রয়োজন।</p>';
  return '<button class="lecture-link" type="button" data-lecture-player="'+esc(clean)+'">▶ লেকচার চালান</button>';
 }
 const playerOverlay=document.getElementById("lecturePlayerOverlay");
