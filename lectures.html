@@ -133,6 +133,8 @@ const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;
 function safeUrl(value){try{const u=new URL(String(value||""));return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}}
 function mediaMarkup(url){
  const clean=safeUrl(url);if(!clean)return "";
+ const path=new URL(clean).pathname.toLowerCase();
+ if(!/\.(mp3|m4a|wav|ogg|aac|flac|mp4|webm|ogv|mov|m4v)$/.test(path))return '<p class="lecture-description">এই মিডিয়া ফরম্যাট সমর্থিত নয়। সরাসরি MP3/MP4 ফাইলের URL প্রয়োজন।</p>';
  return '<button class="lecture-link" type="button" data-lecture-player="'+esc(clean)+'">▶ লেকচার চালান</button>';
 }
 const playerOverlay=document.getElementById("lecturePlayerOverlay");
@@ -146,12 +148,8 @@ function openLecturePlayer(url,title,speaker){
  if(/\.(mp3|m4a|wav|ogg|aac|flac)$/.test(path)){media=document.createElement("audio");media.controls=true;media.autoplay=true;media.preload="metadata";media.src=clean;}
  else if(/\.(mp4|webm|ogv|mov|m4v)$/.test(path)){media=document.createElement("video");media.controls=true;media.autoplay=true;media.playsInline=true;media.preload="metadata";media.src=clean;}
  else{
-  let embed="";
-  if(parsed.hostname==="youtu.be")embed=parsed.pathname.slice(1);
-  else if(parsed.hostname==="youtube.com"||parsed.hostname.endsWith(".youtube.com"))embed=parsed.searchParams.get("v")||parsed.pathname.split("/").filter(Boolean).pop();
-  media=document.createElement("iframe");
-  media.src=embed?"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(embed)+"?autoplay=1":clean;
-  media.title=title||"লেকচার";media.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";media.allowFullscreen=true;media.loading="eager";
+  playerStage.textContent="এই লেকচারটি সরাসরি MP3/MP4 ফাইল নয়। YouTube বা অন্য কোনো embed এখানে চালানো হবে না।";
+  playerOverlay.hidden=false;document.body.style.overflow="hidden";return;
  }
  playerStage.replaceChildren(media);playerOverlay.hidden=false;document.body.style.overflow="hidden";
 }
