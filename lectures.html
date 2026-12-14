@@ -22,6 +22,7 @@
 .category-icon{display:grid;place-items:center}
 @media(max-width:650px){.section-nav-inner{gap:4px;padding:8px 0}.section-nav a{padding:7px 9px;font-size:11px}.section-logo{width:23px;height:23px}}
 /* IN-PAGE TIBYARA LECTURE PLAYER */
+.lecture-player-overlay[hidden]{display:none!important}
 .lecture-player-overlay{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:clamp(12px,3vw,28px);background:rgba(12,15,20,.86);backdrop-filter:blur(18px)}
 .lecture-player-shell{position:relative;width:min(980px,100%);max-height:calc(100dvh - 28px);overflow:auto;padding:clamp(18px,3vw,32px);border:1px solid rgba(190,198,208,.35);border-radius:25px;background:radial-gradient(ellipse at 50% 0%,rgba(156,167,183,.2),transparent 48%),linear-gradient(150deg,#292f38,#171b22 78%);color:#f1f3f6;box-shadow:0 35px 110px rgba(0,0,0,.62)}
 .lecture-player-brand{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 52px 17px 0;border-bottom:1px solid rgba(255,255,255,.12)}
