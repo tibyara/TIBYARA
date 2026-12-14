@@ -11,7 +11,7 @@ const sections={
  videos:{title:"Videos Management",bn:"ভিডিও ব্যবস্থাপনা",desc:"ভিডিও কনটেন্ট, শিরোনাম, থাম্বনেইল ও প্রকাশনা পরিচালনা।",fields:[["title","ভিডিওর শিরোনাম","text",true],["videoUrl","ভিডিও URL","url",false],["videoFile","ভিডিও ফাইল (শুধু নাম নথিভুক্ত হবে)","file",false],["thumbnailUrl","Thumbnail URL","url",false],["description","বিবরণ","textarea",false]]},
  dua:{title:"Dua & Ayah Management",bn:"দোয়া ও আয়াত ব্যবস্থাপনা",desc:"কুরআনের আয়াত, দোয়া, অনুবাদ ও রেফারেন্স পরিচালনা।",fields:[["title","নাম / বিষয়","text",true],["arabic","আরবি লেখা","textarea",true],["pronunciation","উচ্চারণ","textarea",false],["meaning","বাংলা অর্থ","textarea",true],["reference","সূরা / হাদিস রেফারেন্স","text",false]]}
 };
-const key=new URLSearchParams(location.search).get("section"),sectionKey=sections[key]?key:"nasheed",item=sections[sectionKey];
+const requestedKey=new URLSearchParams(location.search).get("section"),key=requestedKey==="waz"?"lectures":requestedKey,sectionKey=sections[key]?key:"nasheed",item=sections[sectionKey];
 const $=id=>document.getElementById(id);
 document.title=item.title+" | TIBYARA";$("pageTitle").textContent=item.title;$("pageSubtitle").textContent=item.desc;$("sectionEyebrow").textContent=item.bn;$("sectionHeading").textContent=item.title;$("sectionDescription").textContent=item.desc;
 const statusEl=$("status"),workspace=$("workspace"),logoutBtn=$("logoutBtn");
