@@ -21,6 +21,17 @@
 .category-icon img{width:34px;height:34px;object-fit:contain;display:block}
 .category-icon{display:grid;place-items:center}
 @media(max-width:650px){.section-nav-inner{gap:4px;padding:8px 0}.section-nav a{padding:7px 9px;font-size:11px}.section-logo{width:23px;height:23px}}
+/* IN-PAGE TIBYARA LECTURE PLAYER */
+.lecture-player-overlay{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:clamp(12px,3vw,28px);background:rgba(12,15,20,.86);backdrop-filter:blur(18px)}
+.lecture-player-shell{position:relative;width:min(980px,100%);max-height:calc(100dvh - 28px);overflow:auto;padding:clamp(18px,3vw,32px);border:1px solid rgba(190,198,208,.35);border-radius:25px;background:radial-gradient(ellipse at 50% 0%,rgba(156,167,183,.2),transparent 48%),linear-gradient(150deg,#292f38,#171b22 78%);color:#f1f3f6;box-shadow:0 35px 110px rgba(0,0,0,.62)}
+.lecture-player-brand{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 52px 17px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.lecture-player-brand strong{font-size:22px;letter-spacing:1.4px}.lecture-player-brand strong span{color:#b9c1cc}.lecture-player-brand small{font-size:9px;letter-spacing:1.6px;color:#b5bdc8;text-align:right}
+.lecture-player-close{position:absolute;right:18px;top:17px;width:39px;height:39px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:25px}
+.lecture-player-heading{padding:22px 2px 16px}.lecture-player-heading small{font-size:9px;letter-spacing:2px;font-weight:900;color:#c1c8d1}.lecture-player-heading h2{font-size:clamp(19px,3vw,27px);line-height:1.5;margin:7px 0}.lecture-player-heading p{font-size:13px;color:#b8c0ca}
+.lecture-player-stage{padding:9px;border:1px solid rgba(190,198,208,.35);border-radius:18px;background:linear-gradient(135deg,rgba(190,198,208,.12),rgba(255,255,255,.025));box-shadow:0 18px 48px rgba(0,0,0,.3)}
+.lecture-player-stage audio{display:block;width:100%;margin:20px 0;accent-color:#9ca6b3}.lecture-player-stage video{display:block;width:100%;max-height:calc(100dvh - 260px);aspect-ratio:16/9;background:#080a0e;border-radius:11px;object-fit:contain}.lecture-player-stage iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:11px;background:#080a0e}
+.lecture-player-footer{display:flex;justify-content:space-between;gap:12px;margin:14px 3px 0;color:#aeb7c2;font-size:9px;letter-spacing:.8px}
+@media(max-width:600px){.lecture-player-shell{padding:18px 13px;border-radius:19px}.lecture-player-brand strong{font-size:19px}.lecture-player-brand small{font-size:7px}.lecture-player-heading{padding:17px 2px 12px}.lecture-player-stage{padding:5px}.lecture-player-footer{flex-direction:column;gap:5px}}
 /* PREMIUM MONOCHROME LECTURE LIBRARY */
 :root{--bg:#f1f2f4;--surface:#ffffff;--text:#20242b;--muted:#747b86;--primary:#343b46;--soft:#e9ebee;--border:#dfe2e6;--gold:#737d8a;--shadow:0 16px 42px rgba(31,38,48,.075)}
 body.dark{--bg:#15181d;--surface:#20252c;--text:#f0f2f5;--muted:#aab1bb;--primary:#d6dbe2;--soft:#2a3039;--border:#373e48;--gold:#aeb6c1;--shadow:0 18px 48px rgba(0,0,0,.28)}
@@ -78,11 +89,32 @@ const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;
 function safeUrl(value){try{const u=new URL(String(value||""));return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}}
 function mediaMarkup(url){
  const clean=safeUrl(url);if(!clean)return "";
- const path=new URL(clean).pathname.toLowerCase();
- if(/\.(mp3|m4a|wav|ogg|aac|flac)$/.test(path))return '<audio controls preload="none" src="'+esc(clean)+'"></audio>';
- if(/\.(mp4|webm|ogv|mov)$/.test(path))return '<video controls preload="metadata" src="'+esc(clean)+'"></video>';
- return '<a class="lecture-link" href="'+esc(clean)+'" target="_blank" rel="noopener noreferrer">▶ মিডিয়া চালান / খুলুন</a>';
+ return '<button class="lecture-link" type="button" data-lecture-player="'+esc(clean)+'">▶ লেকচার চালান</button>';
 }
+const playerOverlay=document.getElementById("lecturePlayerOverlay");
+const playerStage=document.getElementById("lecturePlayerStage");
+function closeLecturePlayer(){playerStage.replaceChildren();playerOverlay.hidden=true;document.body.style.overflow="";}
+function openLecturePlayer(url,title,speaker){
+ const clean=safeUrl(url);if(!clean)return;
+ document.getElementById("lecturePlayerTitle").textContent=title||"লেকচার";
+ document.getElementById("lecturePlayerSpeaker").textContent=speaker?"বক্তা: "+speaker:"";
+ const parsed=new URL(clean),path=parsed.pathname.toLowerCase();let media;
+ if(/\.(mp3|m4a|wav|ogg|aac|flac)$/.test(path)){media=document.createElement("audio");media.controls=true;media.autoplay=true;media.preload="metadata";media.src=clean;}
+ else if(/\.(mp4|webm|ogv|mov|m4v)$/.test(path)){media=document.createElement("video");media.controls=true;media.autoplay=true;media.playsInline=true;media.preload="metadata";media.src=clean;}
+ else{
+  let embed="";
+  if(parsed.hostname==="youtu.be")embed=parsed.pathname.slice(1);
+  else if(parsed.hostname==="youtube.com"||parsed.hostname.endsWith(".youtube.com"))embed=parsed.searchParams.get("v")||parsed.pathname.split("/").filter(Boolean).pop();
+  media=document.createElement("iframe");
+  media.src=embed?"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(embed)+"?autoplay=1":clean;
+  media.title=title||"লেকচার";media.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";media.allowFullscreen=true;media.loading="eager";
+ }
+ playerStage.replaceChildren(media);playerOverlay.hidden=false;document.body.style.overflow="hidden";
+}
+document.getElementById("lecturePlayerClose").addEventListener("click",closeLecturePlayer);
+playerOverlay.addEventListener("click",e=>{if(e.target===playerOverlay)closeLecturePlayer();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!playerOverlay.hidden)closeLecturePlayer();});
+list.addEventListener("click",e=>{const button=e.target.closest("[data-lecture-player]");if(!button)return;const card=button.closest(".lecture-card");openLecturePlayer(button.dataset.lecturePlayer,card?.querySelector("h3")?.textContent||"লেকচার",card?.querySelector(".lecture-speaker")?.textContent.replace(/^বক্তা:\s*/,"")||"");});
 async function loadLectures(){
  try{
   const q=query(collection(db,"content"),where("section","==","lectures"),where("status","==","published"));
@@ -97,4 +129,11 @@ async function loadLectures(){
  }
 }
 loadLectures();
-</script></body></html>
+</script><div id="lecturePlayerOverlay" class="lecture-player-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="lecturePlayerTitle">
+<div class="lecture-player-shell">
+<button class="lecture-player-close" type="button" id="lecturePlayerClose" aria-label="বন্ধ করুন">×</button>
+<div class="lecture-player-brand"><strong>TIBY<span>ARA</span></strong><small>বাংলা ওয়াজ ও লেকচার</small></div>
+<div class="lecture-player-heading"><small>এখন চলছে · TIBYARA</small><h2 id="lecturePlayerTitle">লেকচার</h2><p id="lecturePlayerSpeaker"></p></div>
+<div class="lecture-player-stage" id="lecturePlayerStage"></div>
+<div class="lecture-player-footer"><span>✦ TIBYARA • বাংলা লেকচার</span><span>একটি শান্ত ও সুন্দর শোনার অভিজ্ঞতা</span></div>
+</div></div></body></html>
