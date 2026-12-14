@@ -21,7 +21,7 @@
 .category-icon img{width:34px;height:34px;object-fit:contain;display:block}
 .category-icon{display:grid;place-items:center}
 @media(max-width:650px){.section-nav-inner{gap:4px;padding:8px 0}.section-nav a{padding:7px 9px;font-size:11px}.section-logo{width:23px;height:23px}}
-</style></head><body><header><div class="container nav"><a href="./index.html" class="logo">TIBY<span>ARA</span></a><div class="actions"><a class="control" href="./index.html" id="homeBtn">← হোম</a><button class="control" id="langBtn">English</button><button class="control" id="themeBtn" aria-label="Toggle theme">☾</button></div></div></header>
+.lecture-heading{margin:0 0 18px}.lecture-heading h2{font-size:23px;margin-bottom:7px}.lecture-heading p{color:var(--muted);font-size:13px}.lecture-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:70px}.lecture-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow);min-width:0}.lecture-card h3{font-size:18px;line-height:1.5;margin-bottom:7px}.lecture-speaker{font-size:13px;color:var(--gold);font-weight:700;margin-bottom:10px}.lecture-description{font-size:13px;line-height:1.8;color:var(--muted);white-space:pre-wrap;margin-bottom:13px}.lecture-card audio,.lecture-card video{display:block;width:100%;margin:12px 0}.lecture-link{display:inline-flex;background:var(--soft);border:1px solid var(--border);color:var(--primary);border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px}.lecture-empty{grid-column:1/-1;background:var(--surface);border:1px dashed var(--border);border-radius:16px;padding:28px;text-align:center;color:var(--muted);line-height:1.8}@media(max-width:650px){.lecture-list{grid-template-columns:1fr;margin-bottom:45px}.lecture-card{padding:18px}}</style></head><body><header><div class="container nav"><a href="./index.html" class="logo">TIBY<span>ARA</span></a><div class="actions"><a class="control" href="./index.html" id="homeBtn">← হোম</a><button class="control" id="langBtn">English</button><button class="control" id="themeBtn" aria-label="Toggle theme">☾</button></div></div></header>
 <nav class="section-nav" aria-label="TIBYARA sections"><div class="section-nav-inner">
 <a href="./quran.html" class="" ><img class="section-logo" src="./assets/icons/quran.svg" alt=""><span data-en="Al-Quran" data-bn="আল-কুরআন">আল-কুরআন</span></a>
 <a href="./nasheed.html" class="" ><img class="section-logo" src="./assets/icons/nasheed.svg" alt=""><span data-en="Nasheed" data-bn="নাশিদ">নাশিদ</span></a>
@@ -34,8 +34,40 @@
 <a href="./account.html"><span class="nav-icon">◉</span><span data-en="My Account" data-bn="আমার অ্যাকাউন্ট">আমার অ্যাকাউন্ট</span></a>
 </div></nav>
 
-<main class="container"><section class="hero"><div class="eyebrow">TIBYARA • LECTURES</div><h1 id="pageTitle">ওয়াজ ও লেকচার</h1><p id="pageSub">পরিচিত বক্তাদের ইসলামিক আলোচনা ও শিক্ষামূলক কনটেন্ট।</p><div class="ornament"></div></section></main><footer><strong>TIBYARA</strong><span id="footerText">ইসলামিক জ্ঞানের এক বিশ্ব</span></footer>
+<main class="container"><section class="hero"><div class="eyebrow">TIBYARA • LECTURES</div><h1 id="pageTitle">ওয়াজ ও লেকচার</h1><p id="pageSub">পরিচিত বক্তাদের ইসলামিক আলোচনা ও শিক্ষামূলক কনটেন্ট।</p><div class="ornament"></div></section><section class="container" aria-live="polite">
+<div class="lecture-heading"><h2 id="lectureListTitle">প্রকাশিত লেকচার</h2><p id="lectureListSub">Admin Panel থেকে প্রকাশিত আলোচনা এখানে দেখা যাবে।</p></div>
+<div id="lectureList" class="lecture-list"><div class="lecture-empty">প্রকাশিত লেকচার লোড হচ্ছে…</div></div>
+</section>
+</main><footer><strong>TIBYARA</strong><span id="footerText">ইসলামিক জ্ঞানের এক বিশ্ব</span></footer>
 <script>
 const translations={bn:{home:"← হোম",lang:"English",title:"ওয়াজ ও লেকচার",sub:"পরিচিত বক্তাদের ইসলামিক আলোচনা ও শিক্ষামূলক কনটেন্ট।",head:"বিশ্বস্ত সূত্র থেকে শিখুন",body:"বক্তা ও বিষয় অনুযায়ী আলোচনা সাজানো হবে এবং সূত্র উল্লেখ থাকবে। অনুমতি থাকলে অডিও ও ভিডিও চালানোর ব্যবস্থা থাকবে।",footer:"ইসলামিক জ্ঞানের এক বিশ্ব"},en:{home:"← Home",lang:"বাংলা",title:"Waz & Lectures",sub:"Islamic talks and learning from identified speakers.",head:"Learn from Trusted Sources",body:"Talks will be organized by speaker and topic, with source attribution. Audio and video playback will be added where embedding is permitted.",footer:"A World of Islamic Knowledge"}};
-let lang=localStorage.getItem("tibyara-language")==="en"?"en":"bn";function applyLang(){const t=translations[lang];document.documentElement.lang=lang;document.getElementById("homeBtn").textContent=t.home;document.getElementById("langBtn").textContent=t.lang;document.getElementById("pageTitle").textContent=t.title;document.getElementById("pageSub").textContent=t.sub;document.getElementById("featureTitle").textContent=t.head;document.getElementById("featureBody").textContent=t.body;document.getElementById("footerText").textContent=t.footer;document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);}document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);applyLang();});document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const d=document.body.classList.contains("dark");document.getElementById("themeBtn").textContent=d?"☀":"☾";localStorage.setItem("tibyara-theme",d?"dark":"light");});if(localStorage.getItem("tibyara-theme")==="dark"){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀";}applyLang();
+let lang=localStorage.getItem("tibyara-language")==="en"?"en":"bn";function applyLang(){const t=translations[lang];document.documentElement.lang=lang;document.getElementById("homeBtn").textContent=t.home;document.getElementById("langBtn").textContent=t.lang;document.getElementById("pageTitle").textContent=t.title;document.getElementById("pageSub").textContent=t.sub;document.getElementById("footerText").textContent=t.footer;document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);}document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);applyLang();});document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const d=document.body.classList.contains("dark");document.getElementById("themeBtn").textContent=d?"☀":"☾";localStorage.setItem("tibyara-theme",d?"dark":"light");});if(localStorage.getItem("tibyara-theme")==="dark"){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀";}applyLang();
+</script><script type="module">
+import { app } from "./firebase-config.js";
+import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const db=getFirestore(app);
+const list=document.getElementById("lectureList");
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function safeUrl(value){try{const u=new URL(String(value||""));return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}}
+function mediaMarkup(url){
+ const clean=safeUrl(url);if(!clean)return "";
+ const path=new URL(clean).pathname.toLowerCase();
+ if(/\.(mp3|m4a|wav|ogg|aac|flac)$/.test(path))return '<audio controls preload="none" src="'+esc(clean)+'"></audio>';
+ if(/\.(mp4|webm|ogv|mov)$/.test(path))return '<video controls preload="metadata" src="'+esc(clean)+'"></video>';
+ return '<a class="lecture-link" href="'+esc(clean)+'" target="_blank" rel="noopener noreferrer">▶ মিডিয়া চালান / খুলুন</a>';
+}
+async function loadLectures(){
+ try{
+  const q=query(collection(db,"content"),where("section","==","lectures"),where("status","==","published"));
+  const snap=await getDocs(q);
+  const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+  items.sort((a,b)=>String(b.updatedAt?.toDate?.()||"").localeCompare(String(a.updatedAt?.toDate?.()||"")));
+  if(!items.length){list.innerHTML='<div class="lecture-empty">এখনো কোনো লেকচার প্রকাশিত হয়নি। Admin Panel থেকে Lecture Publish করলে এখানে দেখা যাবে।</div>';return;}
+  list.innerHTML=items.map(item=>'<article class="lecture-card"><h3>'+esc(item.title||"শিরোনাম নেই")+'</h3>'+(item.speaker?'<div class="lecture-speaker">বক্তা: '+esc(item.speaker)+'</div>':'')+(item.description?'<p class="lecture-description">'+esc(item.description)+'</p>':'')+mediaMarkup(item.mediaUrl)+'</article>').join("");
+ }catch(error){
+  console.error("Public lectures load:",error);
+  list.innerHTML='<div class="lecture-empty">লেকচার লোড করা যায়নি। ইন্টারনেট সংযোগ বা Firestore Rules পরীক্ষা করুন।</div>';
+ }
+}
+loadLectures();
 </script></body></html>
