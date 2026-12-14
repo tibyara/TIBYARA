@@ -131,7 +131,7 @@ const db=getFirestore(app);
 const list=document.getElementById("lectureList");
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function safeUrl(value){try{const raw=String(value||"").trim();if(!raw)return "";const u=new URL(raw,location.href);if(!["https:","http:"].includes(u.protocol)||u.origin!==location.origin&& !/^https?:\/\//i.test(raw))return "";return u.href;}catch{return "";}}
-function youtubeId(value){try{const u=new URL(value);if(u.hostname==="youtu.be")return u.pathname.slice(1).split("/")[0];if(/(^|\\.)youtube\\.com$/.test(u.hostname)){if(u.pathname==="/watch")return u.searchParams.get("v")||"";const m=u.pathname.match(/^\\/(?:embed|shorts)\\/([^/?]+)/);return m?m[1]:"";}return "";}catch{return "";}}
+function youtubeId(value){try{const u=new URL(value);if(u.hostname==="youtu.be")return u.pathname.slice(1).split("/")[0];if(/(^|\.)youtube\.com$/.test(u.hostname)){if(u.pathname==="/watch")return u.searchParams.get("v")||"";const m=u.pathname.match(/^\\/(?:embed|shorts)\\/([^/?]+)/);return m?m[1]:"";}return "";}catch{return "";}}
 function mediaMarkup(url){
  const clean=safeUrl(url);if(!clean)return "";
  const path=new URL(clean).pathname.toLowerCase();
@@ -161,9 +161,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!playerOverlay.hidd
 list.addEventListener("click",e=>{const button=e.target.closest("[data-lecture-player]");if(!button)return;const card=button.closest(".lecture-card");openLecturePlayer(button.dataset.lecturePlayer,card?.querySelector("h3")?.textContent||"লেকচার",card?.querySelector(".lecture-speaker")?.textContent.replace(/^বক্তা:\s*/,"")||"");});
 async function loadLectures(){
  try{
-  const q=query(collection(db,"content"),where("section","==","lectures"),where("status","==","published"));
-  const snap=await getDocs(q);
-  const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+  const q=query(collection(db,"content"),where("section","==","lectures"));
+  const snap=await Promise.race([getDocs(q),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Lecture loading timed out")),12000))]);
+  const items=snap.docs.map(d=>({id:d.id,...d.data()})).filter(item=>String(item.status||"").toLowerCase()==="published");
   items.sort((a,b)=>String(b.updatedAt?.toDate?.()||"").localeCompare(String(a.updatedAt?.toDate?.()||"")));
   if(!items.length){list.innerHTML='<div class="lecture-empty">এখনো কোনো লেকচার প্রকাশিত হয়নি। Admin Panel থেকে Lecture Publish করলে এখানে দেখা যাবে।</div>';return;}
   list.innerHTML=items.map(item=>'<article class="lecture-card"><div class="lecture-card-top"><div class="lecture-emblem" aria-hidden="true">◈</div><div><div class="lecture-kicker">TIBYARA • বাংলা লেকচার</div><div class="lecture-speaker">বক্তা: '+esc(item.speaker||"উল্লেখ নেই")+'</div></div></div><h3>'+esc(item.title||"শিরোনাম নেই")+'</h3>'+(item.description?'<p class="lecture-description">'+esc(item.description)+'</p>':'')+mediaMarkup(item.mediaUrl)+'</article>').join("");
