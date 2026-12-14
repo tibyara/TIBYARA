@@ -1,22 +1,23 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
+<html lang="bn"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#edf2ed"><meta name="description" content="TIBYARA secure content management workspace">
-<title>Content Management | TIBYARA</title>
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./admin.css">
-<script type="module" src="./admin-section.js"></script>
-</head>
-<body>
+<title>Content Management | TIBYARA</title><link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./admin.css"><script type="module" src="./admin-section.js"></script>
+</head><body>
 <header class="topbar"><a class="brand" href="./admin.html">TIBY<span>ARA</span></a><div class="top-actions"><a href="./index.html">ওয়েবসাইট দেখুন</a><button id="logoutBtn" type="button" hidden>Sign out</button></div></header>
 <main class="shell">
 <section class="intro"><p class="eyebrow">SECURE CONTENT STUDIO</p><h1 id="pageTitle">Content Management</h1><p id="pageSubtitle">TIBYARA-এর কনটেন্ট পরিচালনার workspace।</p></section>
 <div id="status" class="status" role="status" aria-live="polite">নিরাপদ Admin access যাচাই করা হচ্ছে…</div>
 <section id="workspace" class="workspace" hidden>
 <div class="workspace-head"><div><p class="eyebrow" id="sectionEyebrow">MANAGEMENT</p><h2 id="sectionHeading">Section Workspace</h2><p id="sectionDescription"></p></div><a class="back-link" href="./admin.html">← Dashboard</a></div>
-<div class="setup-note"><strong>কনটেন্ট সংরক্ষণ এখনো চালু করা হয়নি</strong>এই workspace-টি আপনার নির্বাচিত section-এর জন্য প্রস্তুত করা হয়েছে। বাস্তবে Add, Edit, Delete, Upload ও Publish চালুর আগে Firebase Database, Storage এবং নিরাপত্তা Rules সংযুক্ত করতে হবে। সংযোগ সম্পন্ন না হওয়া পর্যন্ত কোনো কনটেন্ট পরিবর্তন বা আপলোডের ভান করা হবে না।</div>
-<div class="feature-list" id="featureList"></div>
-</section>
-</main>
-</body></html>
+<div class="draft-warning"><b>Draft mode:</b> আপাতত এই ব্রাউজারের এই ডিভাইসে Draft সংরক্ষণ হবে। Firebase Database ও Storage Rules সংযুক্ত না হওয়া পর্যন্ত এগুলো Public Website-এ প্রকাশ হবে না।</div>
+<div class="toolbar"><input class="searchbox" id="searchInput" type="search" placeholder="নাম বা শিরোনাম খুঁজুন…"><button class="action-btn" id="addBtn" type="button">＋ নতুন যোগ করুন</button></div>
+<section class="editor" id="editor" hidden>
+<h3 id="editorTitle">নতুন কনটেন্ট</h3>
+<form id="contentForm"><div class="form-grid" id="formFields"></div>
+<div class="form-actions"><button class="action-btn" type="submit">Draft সংরক্ষণ</button><button class="action-btn secondary" id="cancelBtn" type="button">বাতিল</button></div>
+</form></section>
+<div class="list-head"><h3>কনটেন্ট তালিকা</h3><span class="count" id="itemCount">০ টি</span></div>
+<div class="items" id="itemsList"></div>
+</section></main></body></html>
