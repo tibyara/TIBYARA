@@ -130,7 +130,7 @@ import { getFirestore, collection, query, where, getDocs } from "https://www.gst
 const db=getFirestore(app);
 const list=document.getElementById("lectureList");
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function safeUrl(value){try{const u=new URL(String(value||""));return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}}
+function safeUrl(value){try{const raw=String(value||"").trim();if(!raw)return "";const u=new URL(raw,location.href);if(!["https:","http:"].includes(u.protocol)||u.origin!==location.origin&& !/^https?:\/\//i.test(raw))return "";return u.href;}catch{return "";}}
 function mediaMarkup(url){
  const clean=safeUrl(url);if(!clean)return "";
  const path=new URL(clean).pathname.toLowerCase();
