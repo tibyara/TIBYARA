@@ -11,12 +11,12 @@
 <div id="status" class="status" role="status" aria-live="polite">নিরাপদ Admin access যাচাই করা হচ্ছে…</div>
 <section id="workspace" class="workspace" hidden>
 <div class="workspace-head"><div><p class="eyebrow" id="sectionEyebrow">MANAGEMENT</p><h2 id="sectionHeading">Section Workspace</h2><p id="sectionDescription"></p></div><a class="back-link" href="./admin.html">← Dashboard</a></div>
-<div class="draft-warning"><b>Draft mode:</b> আপাতত এই ব্রাউজারের এই ডিভাইসে Draft সংরক্ষণ হবে। Firebase Database ও Storage Rules সংযুক্ত না হওয়া পর্যন্ত এগুলো Public Website-এ প্রকাশ হবে না।</div>
+<div class="draft-warning"><b>Firebase mode:</b> কনটেন্ট Firestore Database-এ সংরক্ষিত হবে। Publish করলে status Published হবে। Audio/PDF/Video ফাইল আপলোডের জন্য এখনো Storage নেই—আগে থেকে থাকা ফাইলের URL দিন।</div>
 <div class="toolbar"><input class="searchbox" id="searchInput" type="search" placeholder="নাম বা শিরোনাম খুঁজুন…"><button class="action-btn" id="addBtn" type="button">＋ নতুন যোগ করুন</button></div>
 <section class="editor" id="editor" hidden>
 <h3 id="editorTitle">নতুন কনটেন্ট</h3>
 <form id="contentForm"><div class="form-grid" id="formFields"></div>
-<div class="form-actions"><button class="action-btn" type="submit">Draft সংরক্ষণ</button><button class="action-btn secondary" id="cancelBtn" type="button">বাতিল</button></div>
+<div class="form-actions"><button class="action-btn" type="submit">Draft সংরক্ষণ</button><button class="action-btn" id="publishBtn" type="button">প্রকাশ করুন</button><button class="action-btn secondary" id="cancelBtn" type="button">বাতিল</button></div>
 </form></section>
 <div class="list-head"><h3>কনটেন্ট তালিকা</h3><span class="count" id="itemCount">০ টি</span></div>
 <div class="items" id="itemsList"></div>
