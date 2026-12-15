@@ -45,7 +45,7 @@ function setLang(next){lang=next;document.documentElement.lang=lang;document.que
 function setTheme(){const dark=localStorage.getItem("tibyara-theme")==="dark";document.body.classList.toggle("dark",dark);$("#theme").textContent=dark?"☀":"☾"}
 $("#lang").addEventListener("click",()=>setLang(lang==="en"?"bn":"en"));$("#theme").addEventListener("click",()=>{localStorage.setItem("tibyara-theme",document.body.classList.contains("dark")?"light":"dark");setTheme()});
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{$("#prompt").value=b.dataset[lang];$("#prompt").focus()}));
-const AI_ENDPOINT = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+const AI_ENDPOINT = "https://tibyara.jubaeralmahmud52.workers.dev";
 const conversation = [];
 function addMessage(role, content) {
   const node=document.createElement("div");
