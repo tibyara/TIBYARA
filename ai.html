@@ -37,7 +37,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
 <div class="suggestions"><button class="chip" data-en="Give me an Islamic content idea" data-bn="একটি ইসলামিক কনটেন্ট আইডিয়া দাও">একটি ইসলামিক কনটেন্ট আইডিয়া দাও</button><button class="chip" data-en="Explain a daily dua" data-bn="একটি দৈনন্দিন দোয়া বুঝিয়ে দাও">একটি দৈনন্দিন দোয়া বুঝিয়ে দাও</button><button class="chip" data-en="Make a Quran reading plan" data-bn="কুরআন পড়ার রুটিন বানাও">কুরআন পড়ার রুটিন বানাও</button></div>
 <form class="composer" id="chatForm"><div class="compose-box"><textarea id="prompt" rows="1" placeholder="আপনার প্রশ্ন লিখুন..." data-placeholder-en="Ask TIBYARA AI anything..." data-placeholder-bn="আপনার প্রশ্ন লিখুন..." aria-label="Your message"></textarea><button class="send" type="submit" aria-label="Send message">➤</button></div><p class="hint" data-en="AI-generated answers can be wrong. Verify Quran and Hadith references; ask qualified scholars about religious rulings." data-bn="AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।">AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।</p></form>
 </section>
-<div class="notice"><strong data-en="AI connection required" data-bn="AI সংযোগ প্রয়োজন">AI সংযোগ প্রয়োজন</strong><span data-en=" — This page is the chat interface. To answer any question with a real AI model, TIBYARA needs a secure server/API connection. Never put a private API key in this public webpage." data-bn=" — এটি চ্যাটের পেজ। যেকোনো প্রশ্নের বাস্তব AI উত্তর পেতে TIBYARA-তে নিরাপদ সার্ভার/API সংযোগ লাগবে। ব্যক্তিগত API key কখনো ওয়েবপেজে প্রকাশ করা যাবে না।"> — এটি চ্যাটের পেজ। যেকোনো প্রশ্নের বাস্তব AI উত্তর পেতে TIBYARA-তে নিরাপদ সার্ভার/API সংযোগ লাগবে। ব্যক্তিগত API key কখনো ওয়েবপেজে প্রকাশ করা যাবে না।</span></div>
+<div class="notice"><strong data-en="Secure AI backend prepared" data-bn="নিরাপদ AI সার্ভার প্রস্তুত করা হয়েছে">নিরাপদ AI সার্ভার প্রস্তুত করা হয়েছে</strong><span data-en=" — The free Cloudflare Worker backend is now in the project. It must be deployed once in your Cloudflare account and its URL added here before live answers work. No API key or payment card is required for the selected free model; free daily usage limits apply." data-bn=" — ফ্রি Cloudflare Worker সার্ভার প্রজেক্টে যোগ করা হয়েছে। বাস্তব উত্তর চালুর আগে তোমার Cloudflare অ্যাকাউন্টে একবার Deploy করে Worker-এর URL এখানে বসাতে হবে। নির্বাচিত ফ্রি মডেলের জন্য API key বা পেমেন্ট কার্ড লাগার কথা নয়; দৈনিক ফ্রি ব্যবহারের সীমা আছে।"> — ফ্রি Cloudflare Worker সার্ভার প্রজেক্টে যোগ করা হয়েছে। বাস্তব উত্তর চালুর আগে তোমার Cloudflare অ্যাকাউন্টে একবার Deploy করে Worker-এর URL এখানে বসাতে হবে। নির্বাচিত ফ্রি মডেলের জন্য API key বা পেমেন্ট কার্ড লাগার কথা নয়; দৈনিক ফ্রি ব্যবহারের সীমা আছে।</span></div>
 </main><footer class="wrap">© <span id="year"></span> TIBYARA • A World of Islamic Knowledge</footer>
 <script>
 const $=s=>document.querySelector(s);let lang=localStorage.getItem("tibyara-language")==="bn"?"bn":"en";
@@ -45,7 +45,39 @@ function setLang(next){lang=next;document.documentElement.lang=lang;document.que
 function setTheme(){const dark=localStorage.getItem("tibyara-theme")==="dark";document.body.classList.toggle("dark",dark);$("#theme").textContent=dark?"☀":"☾"}
 $("#lang").addEventListener("click",()=>setLang(lang==="en"?"bn":"en"));$("#theme").addEventListener("click",()=>{localStorage.setItem("tibyara-theme",document.body.classList.contains("dark")?"light":"dark");setTheme()});
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{$("#prompt").value=b.dataset[lang];$("#prompt").focus()}));
-$("#chatForm").addEventListener("submit",e=>{e.preventDefault();const value=$("#prompt").value.trim();if(!value)return;const user=document.createElement("div");user.className="msg user";user.textContent=value;$("#messages").append(user);$("#prompt").value="";const reply=document.createElement("div");reply.className="msg ai";reply.textContent=lang==="bn"?"আপনার প্রশ্নটি গ্রহণ করা হয়েছে। বাস্তব AI উত্তর চালু করতে নিরাপদ AI সার্ভার/API এখনো সংযুক্ত করা বাকি।":"Your question has been received. A secure AI server/API still needs to be connected before I can generate a real answer.";$("#messages").append(reply);$("#messages").scrollTop=$("#messages").scrollHeight});
+const AI_ENDPOINT = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+const conversation = [];
+function addMessage(role, content) {
+  const node=document.createElement("div");
+  node.className="msg "+(role==="user"?"user":"ai");
+  if(role==="ai"){const who=document.createElement("span");who.className="who";who.textContent="TIBYARA AI";node.append(who);}
+  const body=document.createElement("span");body.textContent=content;node.append(body);
+  $("#messages").append(node);$("#messages").scrollTop=$("#messages").scrollHeight;
+  return node;
+}
+$("#chatForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const value=$("#prompt").value.trim();if(!value)return;
+  $("#prompt").value="";$("#prompt").disabled=true;$(".send").disabled=true;
+  addMessage("user",value);
+  conversation.push({role:"user",content:value});
+  const pending=addMessage("ai",lang==="bn"?"উত্তর তৈরি হচ্ছে…":"Thinking…");
+  try {
+    if(!AI_ENDPOINT.startsWith("https://")) throw new Error(lang==="bn"?"AI সার্ভার এখনো যুক্ত হয়নি। Cloudflare Worker একবার Deploy করে তার URL বসাতে হবে।":"The AI server is not connected yet. Deploy the Cloudflare Worker and add its URL first.");
+    const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:conversation})});
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||"Request failed");
+    pending.lastChild.textContent=data.answer;
+    conversation.push({role:"assistant",content:data.answer});
+    if(conversation.length>12) conversation.splice(0,conversation.length-12);
+  } catch(error) {
+    pending.lastChild.textContent=error.message|| (lang==="bn"?"দুঃখিত, এখন উত্তর দেওয়া যাচ্ছে না।":"Sorry, I could not answer right now.");
+    conversation.pop();
+  } finally {
+    $("#prompt").disabled=false;$(".send").disabled=false;$("#prompt").focus();
+    $("#messages").scrollTop=$("#messages").scrollHeight;
+  }
+});
 $("#year").textContent=new Date().getFullYear();setLang(lang);setTheme();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}));
 </script>
