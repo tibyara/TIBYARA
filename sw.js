@@ -1,4 +1,4 @@
-const CACHE_NAME = "tibyara-offline-v9";
+const CACHE_NAME = "tibyara-offline-v10";
 const BASE = self.registration.scope;
 const PAGES = [
   "", "index.html", "ai.html", "offline.html", "account.html", "admin.html", "admin-section.html", "articles.html",
