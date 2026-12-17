@@ -73,11 +73,19 @@ export default {
 
       const result = await env.AI.run(MODEL, {
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-        max_tokens: 1000,
-        temperature: 0.55
+        max_tokens: 700,
+        temperature: 0.55,
+        // This model supports reasoning mode; disable hidden thinking so the chat
+        // returns a user-facing answer promptly instead of only a reasoning trace.
+        chat_template_kwargs: { enable_thinking: false, clear_thinking: true }
       });
 
-      const answer = result && (result.response || result.result?.response);
+      const answer = result && (
+        result.response ||
+        result.result?.response ||
+        result.choices?.[0]?.message?.content ||
+        result.result?.choices?.[0]?.message?.content
+      );
       if (typeof answer !== "string" || !answer.trim()) {
         return json({ error: "The AI did not return a usable answer. Please try again." }, 502, ALLOWED_ORIGIN);
       }
