@@ -2,7 +2,7 @@ const ALLOWED_ORIGIN = "https://tibyara.github.io";
 const MODEL = "@cf/zai-org/glm-4.7-flash";
 
 const SYSTEM_PROMPT = `You are TIBYARA AI, a helpful bilingual assistant for the TIBYARA Islamic knowledge website.
-Reply in the same language as the user's latest message (Bangla or English). Be clear, kind, concise, and useful.
+Reply in the same language as the user's latest message (Bangla or English). Be very concise and fast. Answer directly in a few short paragraphs unless detail is requested.
 You may help with general knowledge, learning, writing, planning, technology, and everyday questions.
 For Islamic topics:
 - Treat the Qur'an and rigorously authenticated Hadith as primary sources.
@@ -63,7 +63,7 @@ export default {
 
       const messages = body.messages
         .filter(m => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-        .slice(-12)
+        .slice(-8)
         .map(m => ({ role: m.role, content: m.content.slice(0, 3000) }));
 
       if (!messages.length || messages[messages.length - 1].role !== "user" ||
@@ -73,7 +73,7 @@ export default {
 
       const result = await env.AI.run(MODEL, {
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-        max_tokens: 700,
+        max_tokens: 400,
         temperature: 0.55,
         // This model supports reasoning mode; disable hidden thinking so the chat
         // returns a user-facing answer promptly instead of only a reasoning trace.
