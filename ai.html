@@ -30,7 +30,7 @@ main{padding:35px 0 60px}.hero{text-align:center;padding:24px 12px 25px}.mark{wi
 .notice strong{color:var(--text)}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
 @media(max-width:560px){.wrap{width:93%}.chat-head{padding:14px}.messages{padding:15px;min-height:290px}.suggestions{padding:0 14px 15px}.msg{max-width:94%}.hero{padding-top:12px}}
-</style>
+.voice-chat{width:42px;height:42px;flex:0 0 42px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--primary);font-size:18px;cursor:pointer;display:grid;place-items:center}.voice-chat.active{background:#e5efe9;border-color:#8eae9b;box-shadow:0 0 0 5px rgba(92,139,111,.12);animation:voiceGlow 1.1s infinite}@keyframes voiceGlow{50%{box-shadow:0 0 0 8px rgba(92,139,111,.04)}}.voice-status{display:none;padding:4px 12px 8px;color:var(--muted);font-size:12px}.voice-status.show{display:block}</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="./index.html">TIBY<span>ARA</span></a><div class="actions"><button class="control" id="lang">English</button><button class="control" id="theme" aria-label="Toggle theme">☾</button></div></div></header>
@@ -40,7 +40,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
 <div class="chat-head"><div class="identity"><div class="avatar">✧</div><div><strong>TIBYARA AI</strong><small data-en="Islamic learning companion" data-bn="ইসলামিক জ্ঞান ও আইডিয়ার সহকারী">ইসলামিক জ্ঞান ও আইডিয়ার সহকারী</small></div></div><div class="status"><span class="dot"></span><span data-en="AI service" data-bn="AI সার্ভিস">AI সার্ভিস</span></div></div>
 <div class="messages" id="messages" aria-live="polite"><div class="msg ai"><span class="who">TIBYARA AI</span><span data-en="Assalamu Alaikum! I am TIBYARA AI. Ask me about Islamic learning, content ideas, writing and everyday questions." data-bn="আসসালামু আলাইকুম! আমি TIBYARA AI। ইসলামিক জ্ঞান, কনটেন্টের আইডিয়া, লেখালেখি ও দৈনন্দিন প্রশ্ন করুন।">আসসালামু আলাইকুম! আমি TIBYARA AI। ইসলামিক জ্ঞান, কনটেন্টের আইডিয়া, লেখালেখি ও দৈনন্দিন প্রশ্ন করুন।</span></div></div>
 <div class="suggestions"><button class="chip" data-en="Give me an Islamic content idea" data-bn="একটি ইসলামিক কনটেন্ট আইডিয়া দাও">একটি ইসলামিক কনটেন্ট আইডিয়া দাও</button><button class="chip" data-en="Explain a daily dua" data-bn="একটি দৈনন্দিন দোয়া বুঝিয়ে দাও">একটি দৈনন্দিন দোয়া বুঝিয়ে দাও</button><button class="chip" data-en="Make a Quran reading plan" data-bn="কুরআন পড়ার রুটিন বানাও">কুরআন পড়ার রুটিন বানাও</button></div>
-<form class="composer" id="chatForm"><div class="image-preview" id="imagePreview"><img id="previewImage" alt="Selected image"><span id="imageName"></span><button type="button" id="removeImage" aria-label="Remove image">×</button></div><div class="compose-box"><input type="file" id="imageInput" accept="image/*" hidden><button class="attach" type="button" id="attachImage" aria-label="Upload image" title="Upload image">＋</button><textarea id="prompt" rows="1" placeholder="আপনার প্রশ্ন লিখুন..." data-placeholder-en="Ask TIBYARA AI anything..." data-placeholder-bn="আপনার প্রশ্ন লিখুন..." aria-label="Your message"></textarea><button class="send" type="submit" aria-label="Send message">➤</button></div><p class="hint" data-en="AI-generated answers can be wrong. Verify Quran and Hadith references; ask qualified scholars about religious rulings." data-bn="AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।">AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।</p></form>
+<form class="composer" id="chatForm"><div class="image-preview" id="imagePreview"><img id="previewImage" alt="Selected image"><span id="imageName"></span><button type="button" id="removeImage" aria-label="Remove image">×</button></div><div class="compose-box"><input type="file" id="imageInput" accept="image/*" hidden><button class="attach" type="button" id="attachImage" aria-label="Upload image" title="Upload image">＋</button><textarea id="prompt" rows="1" placeholder="আপনার প্রশ্ন লিখুন..." data-placeholder-en="Ask TIBYARA AI anything..." data-placeholder-bn="আপনার প্রশ্ন লিখুন..." aria-label="Your message"></textarea><button class="voice-chat" type="button" id="voiceChatButton" aria-label="Talk to TIBYARA AI" title="Talk to TIBYARA AI">🎙</button><button class="send" type="submit" aria-label="Send message">➤</button></div><div class="voice-status" id="voiceStatus" aria-live="polite"></div><p class="hint" data-en="AI-generated answers can be wrong. Verify Quran and Hadith references; ask qualified scholars about religious rulings." data-bn="AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।">AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।</p></form>
 </section>
 </main><footer class="wrap">© <span id="year"></span> TIBYARA • A World of Islamic Knowledge</footer>
 <script>
@@ -69,6 +69,46 @@ $("#imageInput").addEventListener("change",()=>{
 });
 function clearImage(){selectedImage=null;$("#imageInput").value="";$("#previewImage").removeAttribute("src");$("#imagePreview").classList.remove("show");}
 $("#removeImage").addEventListener("click",clearImage);
+let voiceRecognition=null;
+let voiceActive=false;
+function voiceMessage(text){
+  const status=$("#voiceStatus");
+  status.textContent=text;status.classList.add("show");
+}
+function stopVoiceInput(){
+  voiceActive=false;
+  $("#voiceChatButton").classList.remove("active");
+  if(voiceRecognition){try{voiceRecognition.stop()}catch(e){}}
+}
+$("#voiceChatButton").addEventListener("click",()=>{
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){voiceMessage(lang==="bn"?"এই ব্রাউজারে ভয়েস চ্যাট সমর্থিত নয়। Chrome ব্যবহার করুন।":"Voice chat is not supported in this browser. Please use Chrome.");return;}
+  if(voiceActive){stopVoiceInput();voiceMessage(lang==="bn"?"মাইক্রোফোন বন্ধ।":"Microphone stopped.");return;}
+  if("speechSynthesis"in window)window.speechSynthesis.cancel();
+  voiceRecognition=new SpeechRecognition();
+  voiceRecognition.lang=lang==="bn"?"bn-BD":"en-US";
+  voiceRecognition.interimResults=true;
+  voiceRecognition.continuous=false;
+  voiceRecognition.maxAlternatives=1;
+  voiceRecognition.onstart=()=>{voiceActive=true;$("#voiceChatButton").classList.add("active");voiceMessage(lang==="bn"?"শুনছি… কথা বলুন":"Listening… speak now");};
+  voiceRecognition.onresult=(event)=>{
+    let transcript="";
+    for(let i=event.resultIndex;i<event.results.length;i++) transcript+=event.results[i][0].transcript;
+    $("#prompt").value=transcript;
+    if(event.results[event.results.length-1].isFinal){stopVoiceInput();voiceMessage(lang==="bn"?"আপনার কথা পাঠানো হচ্ছে…":"Sending your voice message…");$("#chatForm").requestSubmit();}
+  };
+  voiceRecognition.onerror=()=>{stopVoiceInput();voiceMessage(lang==="bn"?"কথা শোনা যায়নি। আবার মাইক্রোফোন চাপুন।":"Could not hear you. Tap the microphone and try again.");};
+  voiceRecognition.onend=()=>{if(voiceActive)stopVoiceInput();};
+  try{voiceRecognition.start();}catch(e){stopVoiceInput();voiceMessage(lang==="bn"?"মাইক্রোফোন চালু করা যায়নি।":"Could not start the microphone.");}
+});
+function speakAIReply(text){
+  if(!("speechSynthesis"in window)||!text)return;
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang=lang==="bn"?"bn-BD":"en-US";
+  utterance.rate=1;
+  window.speechSynthesis.speak(utterance);
+}
 $("#chatForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const value=$("#prompt").value.trim();if(!value&&!selectedImage)return;
@@ -84,6 +124,7 @@ $("#chatForm").addEventListener("submit",async e=>{
     const data=await response.json();
     if(!response.ok) throw new Error(data.error||"Request failed");
     pending.lastChild.textContent=data.answer;
+    speakAIReply(data.answer);
     conversation.push({role:"assistant",content:data.answer});
     if(conversation.length>12) conversation.splice(0,conversation.length-12);
   } catch(error) {
