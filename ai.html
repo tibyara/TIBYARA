@@ -30,7 +30,24 @@ main{padding:35px 0 60px}.hero{text-align:center;padding:24px 12px 25px}.mark{wi
 .notice strong{color:var(--text)}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
 @media(max-width:560px){.wrap{width:93%}.chat-head{padding:14px}.messages{padding:15px;min-height:290px}.suggestions{padding:0 14px 15px}.msg{max-width:94%}.hero{padding-top:12px}}
-.voice-chat{width:48px;height:48px;min-width:48px;flex:0 0 48px;border:2px solid #a9b9b0;border-radius:14px;background:#f8fbf9;color:#315d50;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 7px rgba(30,60,48,.10);transition:background .18s,border-color .18s,box-shadow .18s}.voice-chat svg{width:23px;height:23px;display:block;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.voice-chat:hover{background:#edf4ef;border-color:#789b88}.voice-chat.active{background:#dcece2;border:2px solid #477d5d;color:#24583b;box-shadow:0 0 0 4px rgba(92,139,111,.16);animation:voiceGlow 1.1s infinite}@keyframes voiceGlow{50%{box-shadow:0 0 0 8px rgba(75,125,93,.06)}}.voice-status{display:none;padding:4px 12px 8px;color:var(--muted);font-size:12px}.voice-status.show{display:block}</style>
+.voice-chat{width:48px;height:48px;min-width:48px;flex:0 0 48px;border:2px solid #a9b9b0;border-radius:14px;background:#f8fbf9;color:#315d50;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 7px rgba(30,60,48,.10);transition:background .18s,border-color .18s,box-shadow .18s}.voice-chat svg{width:23px;height:23px;display:block;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.voice-chat:hover{background:#edf4ef;border-color:#789b88}.voice-chat.active{background:#dcece2;border:2px solid #477d5d;color:#24583b;box-shadow:0 0 0 4px rgba(92,139,111,.16);animation:voiceGlow 1.1s infinite}@keyframes voiceGlow{50%{box-shadow:0 0 0 8px rgba(75,125,93,.06)}}.voice-status{display:none;padding:4px 12px 8px;color:var(--muted);font-size:12px}.voice-status.show{display:block}
+/* Talk R voice room */
+.talk-launch{border:1px solid var(--gold);background:linear-gradient(135deg,var(--soft),var(--surface));color:var(--primary);border-radius:12px;padding:0 14px;height:48px;font-weight:800;cursor:pointer;white-space:nowrap}
+.talk-launch:hover{box-shadow:0 5px 18px rgba(49,93,73,.14);transform:translateY(-1px)}
+.talk-room{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 42%,rgba(215,230,218,.92),rgba(246,248,243,.98) 58%,#eef3ed);color:#193b30}
+.talk-room.open{display:flex}.talk-panel{width:min(540px,100%);min-height:min(700px,92vh);border:1px solid rgba(130,160,140,.35);border-radius:30px;background:rgba(255,255,255,.72);backdrop-filter:blur(20px);box-shadow:0 28px 90px rgba(31,66,49,.18);display:flex;flex-direction:column;align-items:center;padding:24px 24px 28px;position:relative;overflow:hidden}
+.talk-top{width:100%;display:flex;align-items:center;justify-content:space-between}.talk-brand{font-weight:900;letter-spacing:1.5px;color:#315d49}.talk-close{width:40px;height:40px;border:1px solid #dce7dd;border-radius:50%;background:#fff;color:#315d49;font-size:22px;cursor:pointer}
+.talk-kicker{margin-top:30px;font-size:11px;letter-spacing:3px;font-weight:800;color:#a58a55}.talk-panel h2{margin:8px 0 0;font-size:30px;letter-spacing:.3px}
+.talk-orb{width:218px;height:218px;margin:35px auto 25px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 35% 28%,#fff 0 8%,#dcebe0 24%,#8eae98 53%,#315d49 78%,#244735 100%);box-shadow:inset -14px -18px 32px rgba(20,55,36,.22),inset 10px 12px 28px rgba(255,255,255,.8),0 18px 55px rgba(49,93,73,.23);animation:orbFloat 5s ease-in-out infinite}
+.talk-orb:before,.talk-orb:after{content:"";position:absolute;inset:-15px;border:1px solid rgba(93,137,105,.35);border-radius:50%;animation:orbRing 4s ease-out infinite}
+.talk-orb:after{inset:-29px;animation-delay:1.6s}.talk-orb svg{width:88px;height:88px;filter:drop-shadow(0 3px 7px rgba(20,50,30,.2))}
+.talk-room.listening .talk-orb{animation:orbListen 1.35s ease-in-out infinite}.talk-room.speaking .talk-orb{animation:orbSpeak .8s ease-in-out infinite}
+@keyframes orbFloat{50%{transform:translateY(-9px) rotate(3deg)}}@keyframes orbRing{0%{transform:scale(.88);opacity:.8}100%{transform:scale(1.22);opacity:0}}@keyframes orbListen{50%{transform:scale(1.06);filter:saturate(1.2)}}@keyframes orbSpeak{50%{transform:scale(1.09);filter:brightness(1.13)}}
+.talk-status{min-height:28px;color:#587263;font-weight:700;font-size:14px;text-align:center}.talk-transcript{width:100%;min-height:65px;max-height:110px;overflow:auto;margin-top:10px;text-align:center;color:#718078;font-size:13px;line-height:1.7}
+.talk-controls{display:flex;gap:12px;margin-top:auto;padding-top:22px}.talk-start{border:0;border-radius:999px;padding:14px 27px;background:#315d49;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(49,93,73,.2)}.talk-stop{border:1px solid #d9e4da;border-radius:999px;padding:14px 20px;background:#fff;color:#315d49;font-weight:800;cursor:pointer}
+.talk-foot{margin-top:18px;font-size:10px;color:#87968c;text-align:center;line-height:1.6}
+@media(max-width:560px){.talk-panel{min-height:90vh;padding:20px 18px}.talk-orb{width:190px;height:190px;margin:30px auto 22px}.talk-panel h2{font-size:26px}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="./index.html">TIBY<span>ARA</span></a><div class="actions"><button class="control" id="lang">English</button><button class="control" id="theme" aria-label="Toggle theme">☾</button></div></div></header>
@@ -40,9 +57,20 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
 <div class="chat-head"><div class="identity"><div class="avatar">✧</div><div><strong>TIBYARA AI</strong><small data-en="Islamic learning companion" data-bn="ইসলামিক জ্ঞান ও আইডিয়ার সহকারী">ইসলামিক জ্ঞান ও আইডিয়ার সহকারী</small></div></div><div class="status"><span class="dot"></span><span data-en="AI service" data-bn="AI সার্ভিস">AI সার্ভিস</span></div></div>
 <div class="messages" id="messages" aria-live="polite"><div class="msg ai"><span class="who">TIBYARA AI</span><span data-en="Assalamu Alaikum! I am TIBYARA AI. Ask me about Islamic learning, content ideas, writing and everyday questions." data-bn="আসসালামু আলাইকুম! আমি TIBYARA AI। ইসলামিক জ্ঞান, কনটেন্টের আইডিয়া, লেখালেখি ও দৈনন্দিন প্রশ্ন করুন।">আসসালামু আলাইকুম! আমি TIBYARA AI। ইসলামিক জ্ঞান, কনটেন্টের আইডিয়া, লেখালেখি ও দৈনন্দিন প্রশ্ন করুন।</span></div></div>
 <div class="suggestions"><button class="chip" data-en="Give me an Islamic content idea" data-bn="একটি ইসলামিক কনটেন্ট আইডিয়া দাও">একটি ইসলামিক কনটেন্ট আইডিয়া দাও</button><button class="chip" data-en="Explain a daily dua" data-bn="একটি দৈনন্দিন দোয়া বুঝিয়ে দাও">একটি দৈনন্দিন দোয়া বুঝিয়ে দাও</button><button class="chip" data-en="Make a Quran reading plan" data-bn="কুরআন পড়ার রুটিন বানাও">কুরআন পড়ার রুটিন বানাও</button></div>
-<form class="composer" id="chatForm"><div class="image-preview" id="imagePreview"><img id="previewImage" alt="Selected image"><span id="imageName"></span><button type="button" id="removeImage" aria-label="Remove image">×</button></div><div class="compose-box"><input type="file" id="imageInput" accept="image/*" hidden><button class="attach" type="button" id="attachImage" aria-label="Upload image" title="Upload image">＋</button><textarea id="prompt" rows="1" placeholder="আপনার প্রশ্ন লিখুন..." data-placeholder-en="Ask TIBYARA AI anything..." data-placeholder-bn="আপনার প্রশ্ন লিখুন..." aria-label="Your message"></textarea><button class="voice-chat" type="button" id="voiceChatButton" aria-label="Talk to TIBYARA AI" title="Talk to TIBYARA AI"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path></svg></button><button class="send" type="submit" aria-label="Send message">➤</button></div><div class="voice-status" id="voiceStatus" aria-live="polite"></div><p class="hint" data-en="AI-generated answers can be wrong. Verify Quran and Hadith references; ask qualified scholars about religious rulings." data-bn="AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।">AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।</p></form>
+<form class="composer" id="chatForm"><div class="image-preview" id="imagePreview"><img id="previewImage" alt="Selected image"><span id="imageName"></span><button type="button" id="removeImage" aria-label="Remove image">×</button></div><div class="compose-box"><input type="file" id="imageInput" accept="image/*" hidden><button class="attach" type="button" id="attachImage" aria-label="Upload image" title="Upload image">＋</button><textarea id="prompt" rows="1" placeholder="আপনার প্রশ্ন লিখুন..." data-placeholder-en="Ask TIBYARA AI anything..." data-placeholder-bn="আপনার প্রশ্ন লিখুন..." aria-label="Your message"></textarea><button class="voice-chat" type="button" id="voiceChatButton" aria-label="Talk to TIBYARA AI" title="Talk to TIBYARA AI"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path></svg></button><button class="talk-launch" type="button" id="openTalk">Talk R</button><button class="send" type="submit" aria-label="Send message">➤</button></div><div class="voice-status" id="voiceStatus" aria-live="polite"></div><p class="hint" data-en="AI-generated answers can be wrong. Verify Quran and Hadith references; ask qualified scholars about religious rulings." data-bn="AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।">AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।</p></form>
 </section>
-</main><footer class="wrap">© <span id="year"></span> TIBYARA • A World of Islamic Knowledge</footer>
+</main>
+<section class="talk-room" id="talkRoom" aria-hidden="true">
+ <div class="talk-panel">
+  <div class="talk-top"><div class="talk-brand">TIBYARA <span style="color:#b69a62">AI</span></div><button class="talk-close" id="closeTalk" aria-label="Close Talk R">×</button></div>
+  <div class="talk-kicker">VOICE CONVERSATION</div><h2>Talk with TIBYARA</h2>
+  <div class="talk-orb" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M50 13v74M13 50h74M24 24l52 52M76 24 24 76" stroke="#f7fbf6" stroke-width="2" opacity=".48"/><path d="M50 25c-14 0-25 11-25 25s11 25 25 25 25-11 25-25S64 25 50 25Z" stroke="#fff" stroke-width="3"/><path d="M50 35v30M35 50h30" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
+  <div class="talk-status" id="talkStatus">Start a conversation</div><div class="talk-transcript" id="talkTranscript">Tap Start and speak naturally. TIBYARA AI will listen and reply by voice.</div>
+  <div class="talk-controls"><button class="talk-start" id="startTalk">Start talking</button><button class="talk-stop" id="stopTalk">End</button></div>
+  <div class="talk-foot">Your voice is processed in turns. Keep your microphone permission enabled.</div>
+ </div>
+</section>
+<footer class="wrap">© <span id="year"></span> TIBYARA • A World of Islamic Knowledge</footer>
 <script>
 const $=s=>document.querySelector(s);let lang=localStorage.getItem("tibyara-language")==="bn"?"bn":"en";
 function setLang(next){lang=next;document.documentElement.lang=lang;document.querySelectorAll("[data-en][data-bn]").forEach(el=>el.textContent=el.dataset[lang]);$("#prompt").placeholder=$("#prompt").dataset["placeholder"+(lang==="en"?"En":"Bn")];$("#lang").textContent=lang==="en"?"বাংলা":"English";localStorage.setItem("tibyara-language",lang)}
@@ -101,14 +129,38 @@ $("#voiceChatButton").addEventListener("click",()=>{
   voiceRecognition.onend=()=>{if(voiceActive)stopVoiceInput();};
   try{voiceRecognition.start();}catch(e){stopVoiceInput();voiceMessage(lang==="bn"?"মাইক্রোফোন চালু করা যায়নি।":"Could not start the microphone.");}
 });
-function speakAIReply(text){
-  if(!("speechSynthesis"in window)||!text)return;
-  window.speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang=lang==="bn"?"bn-BD":"en-US";
-  utterance.rate=1;
-  window.speechSynthesis.speak(utterance);
+// Normal microphone questions are text-only. Talk R alone uses spoken replies.
+let talkModeActive=false, talkListening=false, talkRecognition=null;
+const talkRoom=$("#talkRoom");
+function setTalkStatus(text,state=""){ $("#talkStatus").textContent=text;talkRoom.classList.remove("listening","speaking");if(state)talkRoom.classList.add(state); }
+function openTalk(){talkRoom.classList.add("open");talkRoom.setAttribute("aria-hidden","false");}
+function closeTalk(){stopTalk();talkRoom.classList.remove("open");talkRoom.setAttribute("aria-hidden","true");}
+function startTalk(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){setTalkStatus(lang==="bn"?"এই ব্রাউজারে ভয়েস সমর্থিত নয়—Chrome ব্যবহার করুন।":"Voice is not supported here. Please use Chrome.");return;}
+ talkModeActive=true;$("#talkTranscript").textContent=lang==="bn"?"আমি শুনছি—স্বাভাবিকভাবে কথা বলুন।":"I’m listening. Speak naturally.";
+ listenTalkTurn();
 }
+function listenTalkTurn(){
+ if(!talkModeActive)return;
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ talkRecognition=new SR();talkRecognition.lang=lang==="bn"?"bn-BD":"en-US";talkRecognition.interimResults=true;talkRecognition.continuous=false;talkRecognition.maxAlternatives=1;
+ talkRecognition.onstart=()=>{talkListening=true;setTalkStatus(lang==="bn"?"শুনছি… কথা বলুন":"Listening… speak now","listening");};
+ talkRecognition.onresult=e=>{let words="";for(let i=e.resultIndex;i<e.results.length;i++)words+=e.results[i][0].transcript;$("#talkTranscript").textContent=words;if(e.results[e.results.length-1].isFinal){talkListening=false;$("#prompt").value=words;setTalkStatus(lang==="bn"?"উত্তর তৈরি হচ্ছে…":"Thinking…");$("#chatForm").requestSubmit();}};
+ talkRecognition.onerror=()=>{talkListening=false;if(talkModeActive)setTalkStatus(lang==="bn"?"শোনা যায়নি। আবার Start চাপুন।":"Could not hear you. Tap Start again.");};
+ talkRecognition.onend=()=>{talkListening=false;};
+ try{talkRecognition.start();}catch(e){setTalkStatus(lang==="bn"?"মাইক্রোফোন চালু করা যায়নি।":"Could not start microphone.");}
+}
+function speakTalkReply(text){
+ if(!talkModeActive||!("speechSynthesis"in window))return;
+ window.speechSynthesis.cancel();setTalkStatus(lang==="bn"?"TIBYARA বলছে…":"TIBYARA is speaking…","speaking");
+ const u=new SpeechSynthesisUtterance(text);u.lang=lang==="bn"?"bn-BD":"en-US";u.rate=1;
+ u.onend=()=>{if(talkModeActive){setTalkStatus(lang==="bn"?"আবার বলুন…":"Your turn…","listening");setTimeout(()=>listenTalkTurn(),450);}};
+ window.speechSynthesis.speak(u);
+}
+function stopTalk(){talkModeActive=false;talkListening=false;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}if("speechSynthesis"in window)window.speechSynthesis.cancel();setTalkStatus(lang==="bn"?"কথোপকথন শেষ":"Conversation ended");}
+$("#openTalk").addEventListener("click",openTalk);$("#closeTalk").addEventListener("click",closeTalk);$("#startTalk").addEventListener("click",startTalk);$("#stopTalk").addEventListener("click",stopTalk);
+
 $("#chatForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const value=$("#prompt").value.trim();if(!value&&!selectedImage)return;
@@ -124,7 +176,7 @@ $("#chatForm").addEventListener("submit",async e=>{
     const data=await response.json();
     if(!response.ok) throw new Error(data.error||"Request failed");
     pending.lastChild.textContent=data.answer;
-    speakAIReply(data.answer);
+    if(talkModeActive){speakTalkReply(data.answer);}
     conversation.push({role:"assistant",content:data.answer});
     if(conversation.length>12) conversation.splice(0,conversation.length-12);
   } catch(error) {
