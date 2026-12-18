@@ -561,6 +561,30 @@ body.dark .hero-wallpaper{
 .home-search-results a{color:#294a55!important;border-color:rgba(67,99,104,.14)!important}
 .home-search-results a:hover{background:#e9eee8!important}
 
+/* Search bar styled to match the uploaded wallpaper; Google-like normal mode + separate AI mode */
+.hero-wallpaper{
+  background-image:linear-gradient(120deg,rgba(18,35,43,.12),rgba(18,35,43,.08)),url("./assets/Gemini_Generated_Image_a045b40a85c641d8.jpeg")!important;
+  background-position:center!important;background-size:cover!important;
+}
+.home-ai-search{max-width:900px!important;min-height:70px!important;padding:7px 10px 7px 22px!important;gap:10px!important;border-radius:999px!important;background:rgba(255,255,255,.98)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 12px 38px rgba(17,34,43,.25)!important}
+.home-ai-search .search-icon{font-size:23px!important;color:#64747a!important;min-width:20px}
+.home-ai-search input{font-size:16px!important;padding:14px 2px!important;color:#293b43!important}
+.home-ai-search input::placeholder{color:#92999c!important}
+.home-ai-search button{border:0!important;white-space:nowrap!important}
+.home-ai-search #searchButton{background:transparent!important;color:#465c65!important;padding:12px 15px!important;border-radius:24px!important;font-weight:600!important}
+.home-ai-search #searchButton:hover{background:#eef1ef!important}
+.home-ai-search .voice-search-button{background:transparent!important;color:#43545a!important;font-size:19px!important;padding:10px 12px!important;border-radius:50%!important;min-width:42px;min-height:42px}
+.home-ai-search .voice-search-button:hover,.home-ai-search .voice-search-button.listening{background:#e8eeeb!important;color:#315d55!important}
+.home-ai-search #aiModeButton{background:#f0f2f1!important;color:#34464d!important;border:1px solid #e5e9e7!important;border-radius:24px!important;padding:12px 17px!important;font-weight:700!important}
+.home-ai-search #aiModeButton:hover{background:#e4ebe7!important}
+.home-ai-search.ai-active{border-color:#d9e4df!important}
+@media(max-width:600px){
+ .home-ai-search{min-height:58px!important;padding:5px 7px 5px 14px!important;gap:4px!important}
+ .home-ai-search input{font-size:14px!important;padding:10px 0!important}
+ .home-ai-search .voice-search-button{min-width:34px;min-height:36px;padding:7px!important}
+ .home-ai-search #searchButton{padding:9px 8px!important;font-size:12px!important}
+ .home-ai-search #aiModeButton{padding:9px 11px!important;font-size:11px!important}
+}
 </style>
 </head>
 
@@ -616,11 +640,12 @@ body.dark .hero-wallpaper{
         <form class="search-box home-ai-search" id="searchForm">
           <span class="search-icon" id="searchModeIcon">⌕</span>
           <input type="search" id="globalSearch" placeholder="Search Quran, Nasheed, Books, Dua..." aria-label="Search TIBYARA" autocomplete="off">
+          <button type="button" class="voice-search-button" id="voiceSearchButton" aria-label="Voice search" title="Voice search">🎙</button>
           <button type="submit" id="searchButton">Search</button>
           <button type="button" id="aiModeButton" class="ai-mode-button">✧ AI Mode</button>
         </form>
         <div id="homeSearchResults" class="home-search-results" aria-live="polite"></div>
-        <p class="home-ai-caption" id="homeSearchCaption" data-en="Search the website or switch to AI Mode to ask anything." data-bn="ওয়েবসাইটে খুঁজুন অথবা AI Mode চালু করে যেকোনো প্রশ্ন করুন।">Search the website or switch to AI Mode to ask anything.</p>
+        <p class="home-ai-caption" id="homeSearchCaption" data-en="Search TIBYARA normally, or choose AI Mode to chat." data-bn="স্বাভাবিকভাবে সার্চ করুন, অথবা AI মোড বেছে নিয়ে কথা বলুন।">Search TIBYARA normally, or choose AI Mode to chat.</p>
 
         <p class="hero-note" id="heroNote">
           Explore • Learn • Discover
@@ -843,13 +868,37 @@ const siteSearchItems=[
 document.getElementById("aiModeButton").addEventListener("click",function(){
   aiMode=!aiMode;
   const bn=currentLanguage==="bn";
+  const input=document.getElementById("globalSearch");
   document.getElementById("searchModeLabel").textContent=aiMode?(bn?"TIBYARA AI মোড":"TIBYARA AI MODE"):(bn?"TIBYARA-তে খুঁজুন":"SEARCH TIBYARA");
   document.getElementById("searchModeIcon").textContent=aiMode?"✧":"⌕";
-  document.getElementById("globalSearch").placeholder=aiMode?(bn?"TIBYARA AI-কে প্রশ্ন করুন...":"Ask TIBYARA AI anything..."):(bn?"কুরআন, নাশিদ, বই, দোয়া খুঁজুন...":"Search Quran, Nasheed, Books, Dua...");
+  input.placeholder=aiMode?(bn?"যেকোনো প্রশ্ন লিখুন...":"Ask anything..."):(bn?"কুরআন, নাশিদ, বই, দোয়া খুঁজুন...":"Search Quran, Nasheed, Books, Dua...");
   document.getElementById("searchButton").textContent=aiMode?(bn?"AI-কে জিজ্ঞেস করুন":"Ask AI"):(bn?"খুঁজুন":"Search");
-  document.getElementById("aiModeButton").textContent=aiMode?(bn?"⌕ সাধারণ সার্চ":"⌕ Normal Search"):(bn?"✧ AI মোড":"✧ AI Mode");
-  document.getElementById("homeSearchCaption").textContent=aiMode?(bn?"আপনার প্রশ্ন লিখে AI-এর উত্তর নিন।":"Type your question and get an AI answer."):(bn?"ওয়েবসাইটে খুঁজুন অথবা AI মোড চালু করে যেকোনো প্রশ্ন করুন।":"Search the website or switch to AI Mode to ask anything.");
+  document.getElementById("aiModeButton").textContent=aiMode?(bn?"⌕ সাধারণ সার্চ":"⌕ Normal Search"):(bn?"✧ AI Mode":"✧ AI মোড");
+  document.getElementById("homeSearchCaption").textContent=aiMode?(bn?"প্রশ্ন লিখে Enter চাপুন—TIBYARA AI উত্তর দেবে।":"Type a question and press Enter to chat with TIBYARA AI."):(bn?"সাধারণ সার্চে ওয়েবসাইটের বিষয় খুঁজুন।":"Search content across TIBYARA.");
   document.getElementById("homeSearchResults").classList.remove("show");
+  input.focus();
+});
+const voiceButton=document.getElementById("voiceSearchButton");
+voiceButton.addEventListener("click",function(){
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){
+    document.getElementById("homeSearchCaption").textContent=currentLanguage==="bn"?"আপনার ব্রাউজারে ভয়েস সার্চ সমর্থিত নয়।":"Voice search is not supported in this browser.";
+    return;
+  }
+  const recognition=new SpeechRecognition();
+  recognition.lang=currentLanguage==="bn"?"bn-BD":"en-US";
+  recognition.interimResults=false;
+  recognition.maxAlternatives=1;
+  voiceButton.classList.add("listening");
+  recognition.onresult=function(event){
+    const input=document.getElementById("globalSearch");
+    input.value=event.results[0][0].transcript;
+    if(aiMode) document.getElementById("searchForm").requestSubmit();
+    else document.getElementById("searchForm").requestSubmit();
+  };
+  recognition.onerror=function(){document.getElementById("homeSearchCaption").textContent=currentLanguage==="bn"?"ভয়েস সার্চ করা যায়নি। আবার চেষ্টা করুন।":"Voice search failed. Please try again.";};
+  recognition.onend=function(){voiceButton.classList.remove("listening");};
+  recognition.start();
 });
 document.getElementById("searchForm").addEventListener("submit",function(event){
   event.preventDefault();
