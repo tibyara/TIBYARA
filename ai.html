@@ -57,13 +57,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
 <div class="chat-head"><div class="identity"><div class="avatar">✧</div><div><strong>TIBYARA AI</strong><small data-en="Islamic learning companion" data-bn="ইসলামিক জ্ঞান ও আইডিয়ার সহকারী">ইসলামিক জ্ঞান ও আইডিয়ার সহকারী</small></div></div><div class="status"><span class="dot"></span><span data-en="AI service" data-bn="AI সার্ভিস">AI সার্ভিস</span></div></div>
 <div class="messages" id="messages" aria-live="polite"><div class="msg ai"><span class="who">TIBYARA AI</span><span data-en="Assalamu Alaikum! I am TIBYARA AI. Ask me about Islamic learning, content ideas, writing and everyday questions." data-bn="আসসালামু আলাইকুম! আমি TIBYARA AI। ইসলামিক জ্ঞান, কনটেন্টের আইডিয়া, লেখালেখি ও দৈনন্দিন প্রশ্ন করুন।">আসসালামু আলাইকুম! আমি TIBYARA AI। ইসলামিক জ্ঞান, কনটেন্টের আইডিয়া, লেখালেখি ও দৈনন্দিন প্রশ্ন করুন।</span></div></div>
 <div class="suggestions"><button class="chip" data-en="Give me an Islamic content idea" data-bn="একটি ইসলামিক কনটেন্ট আইডিয়া দাও">একটি ইসলামিক কনটেন্ট আইডিয়া দাও</button><button class="chip" data-en="Explain a daily dua" data-bn="একটি দৈনন্দিন দোয়া বুঝিয়ে দাও">একটি দৈনন্দিন দোয়া বুঝিয়ে দাও</button><button class="chip" data-en="Make a Quran reading plan" data-bn="কুরআন পড়ার রুটিন বানাও">কুরআন পড়ার রুটিন বানাও</button></div>
-<form class="composer" id="chatForm"><div class="image-preview" id="imagePreview"><img id="previewImage" alt="Selected image"><span id="imageName"></span><button type="button" id="removeImage" aria-label="Remove image">×</button></div><div class="compose-box"><input type="file" id="imageInput" accept="image/*" hidden><button class="attach" type="button" id="attachImage" aria-label="Upload image" title="Upload image">＋</button><textarea id="prompt" rows="1" placeholder="আপনার প্রশ্ন লিখুন..." data-placeholder-en="Ask TIBYARA AI anything..." data-placeholder-bn="আপনার প্রশ্ন লিখুন..." aria-label="Your message"></textarea><button class="voice-chat" type="button" id="voiceChatButton" aria-label="Talk to TIBYARA AI" title="Talk to TIBYARA AI"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path></svg></button><button class="talk-launch" type="button" id="openTalk">Talk R</button><button class="send" type="submit" aria-label="Send message">➤</button></div><div class="voice-status" id="voiceStatus" aria-live="polite"></div><p class="hint" data-en="AI-generated answers can be wrong. Verify Quran and Hadith references; ask qualified scholars about religious rulings." data-bn="AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।">AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।</p></form>
+<form class="composer" id="chatForm"><div class="image-preview" id="imagePreview"><img id="previewImage" alt="Selected image"><span id="imageName"></span><button type="button" id="removeImage" aria-label="Remove image">×</button></div><div class="compose-box"><input type="file" id="imageInput" accept="image/*" hidden><button class="attach" type="button" id="attachImage" aria-label="Upload image" title="Upload image">＋</button><textarea id="prompt" rows="1" placeholder="আপনার প্রশ্ন লিখুন..." data-placeholder-en="Ask TIBYARA AI anything..." data-placeholder-bn="আপনার প্রশ্ন লিখুন..." aria-label="Your message"></textarea><button class="voice-chat" type="button" id="voiceChatButton" aria-label="Talk to TIBYARA AI" title="Talk to TIBYARA AI"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path></svg></button><button class="talk-launch" type="button" id="openTalk">Talk</button><button class="send" type="submit" aria-label="Send message">➤</button></div><div class="voice-status" id="voiceStatus" aria-live="polite"></div><p class="hint" data-en="AI-generated answers can be wrong. Verify Quran and Hadith references; ask qualified scholars about religious rulings." data-bn="AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।">AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।</p></form>
 </section>
 </main>
 <section class="talk-room" id="talkRoom" aria-hidden="true">
  <div class="talk-panel">
-  <div class="talk-top"><div class="talk-brand">TIBYARA <span style="color:#b69a62">AI</span></div></div>
-  <div class="talk-kicker">VOICE CONVERSATION</div><h2>Talk with TIBYARA</h2>
+  <div class="talk-top"><div class="talk-brand">TIBYARA</div></div>
+  <div class="talk-kicker">TIBYARA</div><h2>Mohammad</h2>
   <div class="talk-orb" aria-hidden="true"><img src="./favicon.svg" alt=""></div>
   <div class="talk-status" id="talkStatus">আসসালামু আলাইকুম</div><div class="talk-transcript" id="talkTranscript">কথা বলুন—বিদায় জানালে কথোপকথন শেষ হবে।</div>
   <div class="talk-foot">কথোপকথন শেষ করতে বলুন: “আল্লাহ হাফেজ” বা “Bye”</div>
@@ -138,14 +138,14 @@ function startTalk(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){setTalkStatus(lang==="bn"?"এই ব্রাউজারে ভয়েস সমর্থিত নয়—Chrome ব্যবহার করুন।":"Voice is not supported here. Please use Chrome.");return;}
  talkModeActive=true;
- const greeting=lang==="bn"?"আসসালামু আলাইকুম! আমি টিবিয়ারা এ আই। বলুন, কীভাবে সাহায্য করতে পারি?":"Assalamu Alaikum! I am TIBYARA AI. How can I help you today?";
+ const greeting="আসসালামু আলাইকুম! আমি মোহাম্মদ। বলুন, কীভাবে সাহায্য করতে পারি?";
  $("#talkTranscript").textContent=greeting;
- if("speechSynthesis"in window){const hello=new SpeechSynthesisUtterance(greeting);hello.lang=lang==="bn"?"bn-BD":"en-US";hello.rate=1;hello.onend=()=>{if(talkModeActive)listenTalkTurn();};speechSynthesis.cancel();speechSynthesis.speak(hello);}else listenTalkTurn();
+ if("speechSynthesis"in window){const hello=new SpeechSynthesisUtterance(greeting);hello.lang="bn-BD";hello.rate=0.94;hello.onend=()=>{if(talkModeActive)listenTalkTurn();};speechSynthesis.cancel();speechSynthesis.speak(hello);}else listenTalkTurn();
 }
 function listenTalkTurn(){
  if(!talkModeActive)return;
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- talkRecognition=new SR();talkRecognition.lang=lang==="bn"?"bn-BD":"en-US";talkRecognition.interimResults=true;talkRecognition.continuous=false;talkRecognition.maxAlternatives=1;
+ talkRecognition=new SR();talkRecognition.lang="bn-BD";talkRecognition.interimResults=true;talkRecognition.continuous=false;talkRecognition.maxAlternatives=1;
  talkRecognition.onstart=()=>{talkListening=true;setTalkStatus(lang==="bn"?"শুনছি… কথা বলুন":"Listening… speak now","listening");};
  talkRecognition.onresult=e=>{let words="";for(let i=e.resultIndex;i<e.results.length;i++)words+=e.results[i][0].transcript;$("#talkTranscript").textContent=words;if(e.results[e.results.length-1].isFinal){talkListening=false;
  const bye=/\b(bye|goodbye|good bye|tata|see you)\b|বিদায়|বিদায়|আল্লাহ হাফেজ|আল্লাহ হাফিজ|খোদা হাফেজ|বাই বাই|বাই$/i.test(words);
@@ -157,14 +157,21 @@ function listenTalkTurn(){
 }
 function speakTalkReply(text){
  if(!talkModeActive||!("speechSynthesis"in window))return;
- window.speechSynthesis.cancel();setTalkStatus(lang==="bn"?"TIBYARA বলছে…":"TIBYARA is speaking…","speaking");
- const u=new SpeechSynthesisUtterance(text);u.lang=lang==="bn"?"bn-BD":"en-US";u.rate=1;
- u.onend=()=>{if(talkModeActive){setTalkStatus(lang==="bn"?"আবার বলুন…":"Your turn…","listening");setTimeout(()=>listenTalkTurn(),450);}};
+ window.speechSynthesis.cancel();
+ setTalkStatus("মোহাম্মদ বলছে…","speaking");
+ const isBangla=/[\\u0980-\\u09FF]/.test(text);
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang=isBangla?"bn-BD":"en-US";u.rate=0.94;u.pitch=1;
+ const voices=window.speechSynthesis.getVoices();
+ const preferred=voices.find(v=>isBangla?/bn/i.test(v.lang):/^en/i.test(v.lang));
+ if(preferred)u.voice=preferred;
+ u.onend=()=>{if(talkModeActive){setTalkStatus("আমি শুনছি…","listening");setTimeout(()=>listenTalkTurn(),500);}};
+ u.onerror=()=>{if(talkModeActive){setTalkStatus("ভয়েস চালু হয়নি—আবার চেষ্টা করছি");setTimeout(()=>listenTalkTurn(),900);}};
  window.speechSynthesis.speak(u);
 }
 function sayGoodbye(){
  talkModeActive=false;talkListening=false;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}
- if("speechSynthesis"in window){speechSynthesis.cancel();const bye=new SpeechSynthesisUtterance(lang==="bn"?"ওয়া আলাইকুমুস সালাম। আল্লাহ হাফেজ! আবার কথা হবে, ইনশাআল্লাহ।":"Wa Alaikum Assalam. Goodbye! Talk to you again, InshaAllah.");bye.lang=lang==="bn"?"bn-BD":"en-US";bye.onend=()=>closeTalk();speechSynthesis.speak(bye);}else closeTalk();
+ if("speechSynthesis"in window){speechSynthesis.cancel();const bye=new SpeechSynthesisUtterance(lang==="bn"?"ওয়া আলাইকুমুস সালাম। আল্লাহ হাফেজ! আবার কথা হবে, ইনশাআল্লাহ।":"Wa Alaikum Assalam. Goodbye! Talk to you again, InshaAllah.");bye.lang="bn-BD";bye.onend=()=>closeTalk();speechSynthesis.speak(bye);}else closeTalk();
 }
 function stopTalk(){talkModeActive=false;talkListening=false;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}if("speechSynthesis"in window)window.speechSynthesis.cancel();setTalkStatus(lang==="bn"?"কথোপকথন শেষ":"Conversation ended");}
 $("#openTalk").addEventListener("click",openTalk);
