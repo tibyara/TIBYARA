@@ -135,26 +135,29 @@ function setTalkStatus(text,state=""){ $("#talkStatus").textContent=text;talkRoo
 function openTalk(){talkRoom.classList.add("open");talkRoom.setAttribute("aria-hidden","false");startTalk();}
 function closeTalk(){stopTalk();talkRoom.classList.remove("open");talkRoom.setAttribute("aria-hidden","true");}
 function speakMohammad(text,next){
- if(!("speechSynthesis" in window)){setTalkStatus("এই ব্রাউজারে কণ্ঠস্বর চালু নেই। Chrome ব্যবহার করুন।");if(next)next();return;}
+ if(!("speechSynthesis" in window)){setTalkStatus("এই ব্রাউজারে কণ্ঠস্বর চালু নেই। Chrome ব্যবহার করুন।");return;}
  const synth=window.speechSynthesis;
  synth.cancel();
  const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang=/[\u0980-\u09FF]/.test(text)?"bn-BD":"en-US";
- utterance.rate=0.9;utterance.pitch=1;
+ const isBangla=/[\u0980-\u09FF]/.test(text);
+ utterance.lang=isBangla?"bn-BD":"en-US";
+ utterance.rate=0.88;utterance.pitch=1;
  const chooseVoice=()=>{
    const voices=synth.getVoices();
-   const bn=voices.find(v=>/^bn/i.test(v.lang))||voices.find(v=>/bengali|bangla/i.test(v.name));
-   const en=voices.find(v=>/^en([\\-_]|$)/i.test(v.lang));
-   const chosen=utterance.lang==="bn-BD"?(bn||voices.find(v=>v.default)||voices[0]||null):(en||voices.find(v=>v.default)||voices[0]||null);
+   const chosen=isBangla
+     ? voices.find(v=>/^bn([_-]|$)/i.test(v.lang)||/bengali|bangla/i.test(v.name))
+     : voices.find(v=>/^en([_-]|$)/i.test(v.lang));
+   // Never force an unrelated default voice to read Bengali text.
    if(chosen)utterance.voice=chosen;
  };
  chooseVoice();
+ let finished=false;
+ const finish=()=>{if(finished)return;finished=true;if(next&&talkModeActive)next();};
  utterance.onstart=()=>setTalkStatus("মোহাম্মদ কথা বলছে…","speaking");
- utterance.onend=()=>{if(next&&talkModeActive)next();};
- utterance.onerror=()=>{setTalkStatus("এই ডিভাইসে বাংলা ভয়েস পাওয়া যাচ্ছে না। Chrome-এর voice সেটিংস পরীক্ষা করুন।");if(next&&talkModeActive)setTimeout(next,700);};
+ utterance.onend=finish;
+ utterance.onerror=()=>{setTalkStatus("বাংলা কণ্ঠস্বর পাওয়া যাচ্ছে না। Chrome/Windows-এ Bengali voice যোগ করতে হবে।");};
  synth.speak(utterance);
- // Some browsers load their voice list only after the first request.
- if(!synth.getVoices().length){synth.onvoiceschanged=chooseVoice;}
+ if(!synth.getVoices().length)synth.onvoiceschanged=chooseVoice;
 }
 function startTalk(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
