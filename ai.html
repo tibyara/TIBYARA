@@ -40,7 +40,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
 .talk-kicker{margin-top:30px;font-size:11px;letter-spacing:3px;font-weight:800;color:#a58a55}.talk-panel h2{margin:8px 0 0;font-size:30px;letter-spacing:.3px}
 .talk-orb{width:218px;height:218px;margin:35px auto 25px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 35% 28%,#fff 0 8%,#dcebe0 24%,#8eae98 53%,#315d49 78%,#244735 100%);box-shadow:inset -14px -18px 32px rgba(20,55,36,.22),inset 10px 12px 28px rgba(255,255,255,.8),0 18px 55px rgba(49,93,73,.23);animation:orbFloat 5s ease-in-out infinite}
 .talk-orb:before,.talk-orb:after{content:"";position:absolute;inset:-15px;border:1px solid rgba(93,137,105,.35);border-radius:50%;animation:orbRing 4s ease-out infinite}
-.talk-orb:after{inset:-29px;animation-delay:1.6s}.talk-orb svg{width:88px;height:88px;filter:drop-shadow(0 3px 7px rgba(20,50,30,.2))}
+.talk-orb:after{inset:-29px;animation-delay:1.6s}.talk-orb img{width:88px;height:88px;border-radius:23px;box-shadow:0 5px 18px rgba(20,50,30,.2)}
 .talk-room.listening .talk-orb{animation:orbListen 1.35s ease-in-out infinite}.talk-room.speaking .talk-orb{animation:orbSpeak .8s ease-in-out infinite}
 @keyframes orbFloat{50%{transform:translateY(-9px) rotate(3deg)}}@keyframes orbRing{0%{transform:scale(.88);opacity:.8}100%{transform:scale(1.22);opacity:0}}@keyframes orbListen{50%{transform:scale(1.06);filter:saturate(1.2)}}@keyframes orbSpeak{50%{transform:scale(1.09);filter:brightness(1.13)}}
 .talk-status{min-height:28px;color:#587263;font-weight:700;font-size:14px;text-align:center}.talk-transcript{width:100%;min-height:65px;max-height:110px;overflow:auto;margin-top:10px;text-align:center;color:#718078;font-size:13px;line-height:1.7}
@@ -64,7 +64,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
  <div class="talk-panel">
   <div class="talk-top"><div class="talk-brand">TIBYARA <span style="color:#b69a62">AI</span></div><button class="talk-close" id="closeTalk" aria-label="Close Talk R">×</button></div>
   <div class="talk-kicker">VOICE CONVERSATION</div><h2>Talk with TIBYARA</h2>
-  <div class="talk-orb" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M50 13v74M13 50h74M24 24l52 52M76 24 24 76" stroke="#f7fbf6" stroke-width="2" opacity=".48"/><path d="M50 25c-14 0-25 11-25 25s11 25 25 25 25-11 25-25S64 25 50 25Z" stroke="#fff" stroke-width="3"/><path d="M50 35v30M35 50h30" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
+  <div class="talk-orb" aria-hidden="true"><img src="./favicon.svg" alt=""></div>
   <div class="talk-status" id="talkStatus">Start a conversation</div><div class="talk-transcript" id="talkTranscript">Tap Start and speak naturally. TIBYARA AI will listen and reply by voice.</div>
   <div class="talk-controls"><button class="talk-start" id="startTalk">Start talking</button><button class="talk-stop" id="stopTalk">End</button></div>
   <div class="talk-foot">Your voice is processed in turns. Keep your microphone permission enabled.</div>
