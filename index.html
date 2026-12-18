@@ -585,6 +585,35 @@ body.dark .hero-wallpaper{
  .home-ai-search #searchButton{padding:9px 8px!important;font-size:12px!important}
  .home-ai-search #aiModeButton{padding:9px 11px!important;font-size:11px!important}
 }
+
+/* Separate voice-search control with a clear divider and its own outline */
+.home-ai-search .voice-search-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 44px!important;
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  min-height:44px!important;
+  margin:0 3px!important;
+  padding:0!important;
+  border:1px solid #d8dfdc!important;
+  border-radius:50%!important;
+  background:#fff!important;
+  color:#43545a!important;
+  font-size:19px!important;
+  box-shadow:0 1px 3px rgba(30,50,55,.08)!important;
+}
+.home-ai-search .voice-search-button:hover,
+.home-ai-search .voice-search-button.listening{
+  background:#edf2ef!important;
+  border-color:#9eb7aa!important;
+  color:#315d55!important;
+}
+@media(max-width:600px){
+ .home-ai-search .voice-search-button{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
+}
 </style>
 </head>
 
