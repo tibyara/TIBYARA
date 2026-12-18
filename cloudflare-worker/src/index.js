@@ -71,14 +71,27 @@ export default {
         return json({ error: "Please enter a question." }, 400, ALLOWED_ORIGIN);
       }
 
-      const result = await env.AI.run(MODEL, {
-        messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-        max_tokens: 400,
-        temperature: 0.55,
-        // This model supports reasoning mode; disable hidden thinking so the chat
-        // returns a user-facing answer promptly instead of only a reasoning trace.
-        chat_template_kwargs: { enable_thinking: false, clear_thinking: true }
-      });
+      const image = typeof body.image === "string" ? body.image : null;
+      if (image && (!image.startsWith("data:image/") || image.length > 7_000_000)) {
+        return json({ error: "Please upload a valid image smaller than 5 MB." }, 413, ALLOWED_ORIGIN);
+      }
+
+      const result = image
+        ? await env.AI.run("@cf/meta/llama-3.2-11b-vision-instruct", {
+            messages: [
+              { role: "system", content: SYSTEM_PROMPT + "\\nYou can inspect the user's attached image. Answer questions about visible content carefully; do not guess unclear details." },
+              ...messages
+            ],
+            image,
+            max_tokens: 400,
+            temperature: 0.45
+          })
+        : await env.AI.run(MODEL, {
+            messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
+            max_tokens: 400,
+            temperature: 0.55,
+            chat_template_kwargs: { enable_thinking: false, clear_thinking: true }
+          });
 
       const answer = result && (
         result.response ||
