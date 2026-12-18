@@ -130,32 +130,28 @@ $("#voiceChatButton").addEventListener("click",()=>{
 });
 // Normal microphone questions are text-only. Talk R alone uses spoken replies.
 let talkModeActive=false, talkListening=false, talkRecognition=null;
+let talkPendingText="", talkQuestionSubmitted=false;
 const talkRoom=$("#talkRoom");
 function setTalkStatus(text,state=""){ $("#talkStatus").textContent=text;talkRoom.classList.remove("listening","speaking");if(state)talkRoom.classList.add(state); }
 function openTalk(){talkRoom.classList.add("open");talkRoom.setAttribute("aria-hidden","false");startTalk();}
 function closeTalk(){stopTalk();talkRoom.classList.remove("open");talkRoom.setAttribute("aria-hidden","true");}
 function speakMohammad(text,next){
  if(!("speechSynthesis" in window)){setTalkStatus("এই ব্রাউজারে কণ্ঠস্বর চালু নেই। Chrome ব্যবহার করুন।");return;}
- const synth=window.speechSynthesis;
- synth.cancel();
+ const synth=window.speechSynthesis;synth.cancel();
  const utterance=new SpeechSynthesisUtterance(text);
  const isBangla=/[\u0980-\u09FF]/.test(text);
- utterance.lang=isBangla?"bn-BD":"en-US";
- utterance.rate=0.88;utterance.pitch=1;
+ utterance.lang=isBangla?"bn-BD":"en-US";utterance.rate=0.88;utterance.pitch=1;
  const chooseVoice=()=>{
-   const voices=synth.getVoices();
-   const chosen=isBangla
-     ? voices.find(v=>/^bn([_-]|$)/i.test(v.lang)||/bengali|bangla/i.test(v.name))
-     : voices.find(v=>/^en([_-]|$)/i.test(v.lang));
-   // Never force an unrelated default voice to read Bengali text.
-   if(chosen)utterance.voice=chosen;
+  const voices=synth.getVoices();
+  const chosen=isBangla?voices.find(v=>/^bn([_-]|$)/i.test(v.lang)||/bengali|bangla/i.test(v.name)):voices.find(v=>/^en([_-]|$)/i.test(v.lang));
+  if(chosen)utterance.voice=chosen;
  };
  chooseVoice();
  let finished=false;
  const finish=()=>{if(finished)return;finished=true;if(next&&talkModeActive)next();};
  utterance.onstart=()=>setTalkStatus("মোহাম্মদ কথা বলছে…","speaking");
  utterance.onend=finish;
- utterance.onerror=()=>{setTalkStatus("বাংলা কণ্ঠস্বর পাওয়া যাচ্ছে না। Chrome/Windows-এ Bengali voice যোগ করতে হবে।");};
+ utterance.onerror=()=>setTalkStatus("বাংলা কণ্ঠস্বর পাওয়া যাচ্ছে না। Chrome/Windows-এ Bengali voice যোগ করতে হবে।");
  synth.speak(utterance);
  if(!synth.getVoices().length)synth.onvoiceschanged=chooseVoice;
 }
@@ -167,18 +163,28 @@ function startTalk(){
  $("#talkTranscript").textContent=" ";
  speakMohammad(greeting,()=>listenTalkTurn());
 }
+function submitTalkQuestion(words){
+ if(!talkModeActive||talkQuestionSubmitted||!words.trim())return;
+ talkQuestionSubmitted=true;talkListening=false;
+ const bye=/\b(bye|goodbye|good bye|tata|see you)\b|বিদায়|বিদায়|আল্লাহ হাফেজ|আল্লাহ হাফিজ|খোদা হাফেজ|বাই বাই|বাই$/i.test(words);
+ if(bye){sayGoodbye();return;}
+ $("#prompt").value=words.trim();
+ setTalkStatus("উত্তর তৈরি হচ্ছে…","speaking");
+ $("#chatForm").requestSubmit();
+}
 function listenTalkTurn(){
  if(!talkModeActive)return;
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  talkRecognition=new SR();talkRecognition.lang="bn-BD";talkRecognition.interimResults=true;talkRecognition.continuous=false;talkRecognition.maxAlternatives=1;
+ talkPendingText="";talkQuestionSubmitted=false;
  talkRecognition.onstart=()=>{talkListening=true;setTalkStatus(lang==="bn"?"শুনছি… কথা বলুন":"Listening… speak now","listening");};
- talkRecognition.onresult=e=>{let words="";for(let i=e.resultIndex;i<e.results.length;i++)words+=e.results[i][0].transcript;$("#talkTranscript").textContent=words;if(e.results[e.results.length-1].isFinal){talkListening=false;
- const bye=/\b(bye|goodbye|good bye|tata|see you)\b|বিদায়|বিদায়|আল্লাহ হাফেজ|আল্লাহ হাফিজ|খোদা হাফেজ|বাই বাই|বাই$/i.test(words);
- if(bye){sayGoodbye();return;}
- try{talkRecognition.stop()}catch(err){}
- $("#prompt").value=words;setTalkStatus("উত্তর তৈরি হচ্ছে…","speaking");$("#chatForm").requestSubmit();}};
- talkRecognition.onerror=()=>{talkListening=false;if(talkModeActive)setTalkStatus(lang==="bn"?"শোনা যায়নি। আবার Start চাপুন।":"Could not hear you. Tap Start again.");};
- talkRecognition.onend=()=>{talkListening=false;};
+ talkRecognition.onresult=e=>{
+  let words="";for(let i=0;i<e.results.length;i++)words+=e.results[i][0].transcript;
+  talkPendingText=words;$("#talkTranscript").textContent=words;
+  if(e.results[e.results.length-1].isFinal)submitTalkQuestion(words);
+ };
+ talkRecognition.onerror=()=>{talkListening=false;if(talkModeActive&&!talkQuestionSubmitted)setTalkStatus(lang==="bn"?"শোনা যায়নি। আবার কথা বলুন।":"Could not hear you. Please speak again.");};
+ talkRecognition.onend=()=>{talkListening=false;if(talkModeActive&&!talkQuestionSubmitted&&talkPendingText.trim())submitTalkQuestion(talkPendingText);};
  try{talkRecognition.start();}catch(e){setTalkStatus(lang==="bn"?"মাইক্রোফোন চালু করা যায়নি।":"Could not start microphone.");}
 }
 function speakTalkReply(text){
