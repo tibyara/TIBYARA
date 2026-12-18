@@ -21,7 +21,12 @@ main{padding:35px 0 60px}.hero{text-align:center;padding:24px 12px 25px}.mark{wi
 .chat-head{padding:17px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}.identity{display:flex;align-items:center;gap:11px}.avatar{width:39px;height:39px;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:var(--primary);font-size:20px}.identity strong{display:block;font-size:14px}.identity small{color:var(--muted);font-size:11px}.status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:#c49a52}
 .messages{min-height:310px;max-height:55vh;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:15px}.msg{max-width:85%;padding:13px 15px;border-radius:15px;font-size:13px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}.msg.ai{align-self:flex-start;background:var(--soft);border:1px solid var(--border);border-top-left-radius:5px}.msg.user{align-self:flex-end;background:var(--primary);color:#fff;border-top-right-radius:5px}.msg .who{display:block;font-size:10px;font-weight:800;letter-spacing:.5px;margin-bottom:5px;opacity:.72}
 .suggestions{padding:0 20px 17px;display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:8px 12px;font-size:11px;cursor:pointer}.chip:hover{border-color:var(--gold)}
-.composer{padding:15px 17px 17px;border-top:1px solid var(--border);background:var(--bg)}.compose-box{display:flex;gap:10px;align-items:flex-end;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:9px}.compose-box textarea{width:100%;resize:vertical;min-height:44px;max-height:130px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:13px;padding:10px 8px}.send{width:44px;height:44px;flex:0 0 44px;border:0;border-radius:12px;background:var(--primary);color:white;font-size:18px;cursor:pointer}.send:disabled{opacity:.5;cursor:not-allowed}.hint{text-align:center;color:var(--muted);font-size:10px;line-height:1.7;margin:10px 8px 0}
+.composer{padding:15px 17px 17px;border-top:1px solid var(--border);background:var(--bg)}.compose-box{display:flex;gap:10px;align-items:flex-end;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:9px}.compose-box textarea{width:100%;resize:vertical;min-height:44px;max-height:130px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:13px;padding:10px 8px}.send{width:44px;height:44px;flex:0 0 44px;border:0;border-radius:12px;background:var(--primary);color:white;font-size:18px;cursor:pointer}.send:disabled{opacity:.5;cursor:not-allowed}
+.attach{width:42px;height:42px;flex:0 0 42px;border:1px solid var(--border);border-radius:12px;background:var(--soft);color:var(--primary);font-size:19px;cursor:pointer;display:grid;place-items:center}
+.attach:hover{border-color:var(--gold)}
+.image-preview{display:none;align-items:center;gap:10px;padding:9px 12px;margin:0 0 9px;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-size:12px;color:var(--muted)}
+.image-preview.show{display:flex}.image-preview img{width:48px;height:48px;object-fit:cover;border-radius:8px}.image-preview button{margin-left:auto;border:0;background:transparent;color:var(--muted);font-size:20px;cursor:pointer}
+.hint{text-align:center;color:var(--muted);font-size:10px;line-height:1.7;margin:10px 8px 0}
 .notice strong{color:var(--text)}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
 @media(max-width:560px){.wrap{width:93%}.chat-head{padding:14px}.messages{padding:15px;min-height:290px}.suggestions{padding:0 14px 15px}.msg{max-width:94%}.hero{padding-top:12px}}
@@ -35,7 +40,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
 <div class="chat-head"><div class="identity"><div class="avatar">✧</div><div><strong>TIBYARA AI</strong><small data-en="Islamic learning companion" data-bn="ইসলামিক জ্ঞান ও আইডিয়ার সহকারী">ইসলামিক জ্ঞান ও আইডিয়ার সহকারী</small></div></div><div class="status"><span class="dot"></span><span data-en="AI service" data-bn="AI সার্ভিস">AI সার্ভিস</span></div></div>
 <div class="messages" id="messages" aria-live="polite"><div class="msg ai"><span class="who">TIBYARA AI</span><span data-en="Assalamu Alaikum! I am TIBYARA AI. Ask me about Islamic learning, content ideas, writing and everyday questions." data-bn="আসসালামু আলাইকুম! আমি TIBYARA AI। ইসলামিক জ্ঞান, কনটেন্টের আইডিয়া, লেখালেখি ও দৈনন্দিন প্রশ্ন করুন।">আসসালামু আলাইকুম! আমি TIBYARA AI। ইসলামিক জ্ঞান, কনটেন্টের আইডিয়া, লেখালেখি ও দৈনন্দিন প্রশ্ন করুন।</span></div></div>
 <div class="suggestions"><button class="chip" data-en="Give me an Islamic content idea" data-bn="একটি ইসলামিক কনটেন্ট আইডিয়া দাও">একটি ইসলামিক কনটেন্ট আইডিয়া দাও</button><button class="chip" data-en="Explain a daily dua" data-bn="একটি দৈনন্দিন দোয়া বুঝিয়ে দাও">একটি দৈনন্দিন দোয়া বুঝিয়ে দাও</button><button class="chip" data-en="Make a Quran reading plan" data-bn="কুরআন পড়ার রুটিন বানাও">কুরআন পড়ার রুটিন বানাও</button></div>
-<form class="composer" id="chatForm"><div class="compose-box"><textarea id="prompt" rows="1" placeholder="আপনার প্রশ্ন লিখুন..." data-placeholder-en="Ask TIBYARA AI anything..." data-placeholder-bn="আপনার প্রশ্ন লিখুন..." aria-label="Your message"></textarea><button class="send" type="submit" aria-label="Send message">➤</button></div><p class="hint" data-en="AI-generated answers can be wrong. Verify Quran and Hadith references; ask qualified scholars about religious rulings." data-bn="AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।">AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।</p></form>
+<form class="composer" id="chatForm"><div class="image-preview" id="imagePreview"><img id="previewImage" alt="Selected image"><span id="imageName"></span><button type="button" id="removeImage" aria-label="Remove image">×</button></div><div class="compose-box"><input type="file" id="imageInput" accept="image/*" hidden><button class="attach" type="button" id="attachImage" aria-label="Upload image" title="Upload image">＋</button><textarea id="prompt" rows="1" placeholder="আপনার প্রশ্ন লিখুন..." data-placeholder-en="Ask TIBYARA AI anything..." data-placeholder-bn="আপনার প্রশ্ন লিখুন..." aria-label="Your message"></textarea><button class="send" type="submit" aria-label="Send message">➤</button></div><p class="hint" data-en="AI-generated answers can be wrong. Verify Quran and Hadith references; ask qualified scholars about religious rulings." data-bn="AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।">AI-এর উত্তর ভুল হতে পারে। কুরআন-হাদিসের সূত্র যাচাই করুন এবং ধর্মীয় বিধানের বিষয়ে যোগ্য আলেমের পরামর্শ নিন।</p></form>
 </section>
 </main><footer class="wrap">© <span id="year"></span> TIBYARA • A World of Islamic Knowledge</footer>
 <script>
@@ -54,17 +59,28 @@ function addMessage(role, content) {
   $("#messages").append(node);$("#messages").scrollTop=$("#messages").scrollHeight;
   return node;
 }
+let selectedImage=null;
+$("#attachImage").addEventListener("click",()=>$("#imageInput").click());
+$("#imageInput").addEventListener("change",()=>{
+  const file=$("#imageInput").files[0];if(!file)return;
+  if(!file.type.startsWith("image/")){alert(lang==="bn"?"শুধু ছবি নির্বাচন করুন।":"Please choose an image.");return;}
+  if(file.size>5*1024*1024){alert(lang==="bn"?"ছবিটি ৫ MB-এর ছোট হতে হবে।":"Image must be smaller than 5 MB.");$("#imageInput").value="";return;}
+  selectedImage=file;$("#previewImage").src=URL.createObjectURL(file);$("#imageName").textContent=file.name;$("#imagePreview").classList.add("show");
+});
+function clearImage(){selectedImage=null;$("#imageInput").value="";$("#previewImage").removeAttribute("src");$("#imagePreview").classList.remove("show");}
+$("#removeImage").addEventListener("click",clearImage);
 $("#chatForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const value=$("#prompt").value.trim();if(!value)return;
-  $("#prompt").value="";$("#prompt").disabled=true;$(".send").disabled=true;
-  addMessage("user",value);
-  conversation.push({role:"user",content:value});
+  const value=$("#prompt").value.trim();if(!value&&!selectedImage)return;
+  const imageFile=selectedImage;
+  $("#prompt").value="";$("#prompt").disabled=true;$(".send").disabled=true;$("#attachImage").disabled=true;
+  addMessage("user",(value|| (lang==="bn"?"এই ছবিটি সম্পর্কে বলো।":"Please describe this image."))+(imageFile?"\n📷 "+imageFile.name:""));
+  conversation.push({role:"user",content:value||"Please describe the attached image."});
   const pending=addMessage("ai",lang==="bn"?"উত্তর তৈরি হচ্ছে…":"Thinking…");
   try {
     if(!AI_ENDPOINT.startsWith("https://")) throw new Error(lang==="bn"?"AI সার্ভার এখনো যুক্ত হয়নি। Cloudflare Worker একবার Deploy করে তার URL বসাতে হবে।":"The AI server is not connected yet. Deploy the Cloudflare Worker and add its URL first.");
     const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),35000);
-    let response;try{response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:conversation.slice(-8)}),signal:controller.signal});}finally{clearTimeout(timeout)}
+    let response;try{response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:conversation.slice(-8),image:imageFile?await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(imageFile);}):null}),signal:controller.signal});}finally{clearTimeout(timeout)}
     const data=await response.json();
     if(!response.ok) throw new Error(data.error||"Request failed");
     pending.lastChild.textContent=data.answer;
@@ -74,7 +90,7 @@ $("#chatForm").addEventListener("submit",async e=>{
     pending.lastChild.textContent=error.name==="AbortError"?(lang==="bn"?"উত্তর আসতে বেশি সময় লাগছে। আবার চেষ্টা করুন।":"That took too long. Please try again."): (error.message|| (lang==="bn"?"দুঃখিত, এখন উত্তর দেওয়া যাচ্ছে না।":"Sorry, I could not answer right now."));
     conversation.pop();
   } finally {
-    $("#prompt").disabled=false;$(".send").disabled=false;$("#prompt").focus();
+    $("#prompt").disabled=false;$(".send").disabled=false;$("#attachImage").disabled=false;if(imageFile)clearImage();$("#prompt").focus();
     $("#messages").scrollTop=$("#messages").scrollHeight;
   }
 });
