@@ -54,7 +54,7 @@ export default {
 
     try {
       const length = Number(request.headers.get("Content-Length") || 0);
-      if (length > 16000) return json({ error: "Message is too large." }, 413, ALLOWED_ORIGIN);
+      if (length > 7_000_000) return json({ error: "Request is too large. Images must be smaller than 5 MB." }, 413, ALLOWED_ORIGIN);
 
       const body = await request.json();
       if (!Array.isArray(body.messages)) {
