@@ -159,6 +159,8 @@ header{
 .home-ai-search input{font-size:15px!important}
 .home-ai-search button{padding:13px 20px!important}
 .ai-mode-button{background:linear-gradient(135deg,#b58a4e,#8d2935)!important;color:#fff!important;border:1px solid rgba(255,224,177,.75)!important;font-weight:800!important}
+.ai-mode-button.is-ai-close{width:44px;min-width:44px;height:44px;padding:0!important;border-radius:50%!important;font-size:27px!important;line-height:1!important;background:linear-gradient(135deg,#8d2935,#6e1d2a)!important}
+#searchButton[hidden]{display:none!important}
 .home-search-results{display:none;width:100%;max-width:760px;text-align:left;background:rgba(255,248,238,.97);color:#56202a;border:1px solid rgba(232,202,157,.88);border-radius:13px;overflow:hidden;box-shadow:0 12px 30px rgba(43,5,12,.18)}
 .home-search-results.show{display:block}
 .home-search-results a{display:block;padding:11px 15px;border-bottom:1px solid rgba(121,35,48,.12);font-size:13px;font-weight:700}
@@ -673,7 +675,7 @@ body.dark .hero-wallpaper{
           <input type="search" id="globalSearch" placeholder="Search Quran, Nasheed, Books, Dua..." aria-label="Search TIBYARA" autocomplete="off">
           <button type="button" class="voice-search-button" id="voiceSearchButton" aria-label="Voice search" title="Voice search">🎙</button>
           <button type="submit" id="searchButton">Search</button>
-          <button type="button" id="aiModeButton" class="ai-mode-button">✧ AI Mode</button>
+          <button type="button" id="aiModeButton" class="ai-mode-button" aria-label="Enable AI Mode" title="AI Mode">✧ AI Mode</button>
         </form>
         <div id="homeSearchResults" class="home-search-results" aria-live="polite"></div>
         <p class="home-ai-caption" id="homeSearchCaption" data-en="Search TIBYARA normally, or choose AI Mode to chat." data-bn="স্বাভাবিকভাবে সার্চ করুন, অথবা AI মোড বেছে নিয়ে কথা বলুন।">Search TIBYARA normally, or choose AI Mode to chat.</p>
@@ -852,7 +854,10 @@ function toggleLanguage(){
 
   document.getElementById("globalSearch").placeholder=data.searchPlaceholder;
   document.getElementById("searchButton").textContent=data.searchButton;
-  document.getElementById("aiModeButton").textContent=data.aiModeButton;
+  document.getElementById("aiModeButton").textContent=aiMode?"×":data.aiModeButton;
+  document.getElementById("searchButton").hidden=aiMode;
+  document.getElementById("aiModeButton").classList.toggle("is-ai-close",aiMode);
+  document.getElementById("aiModeButton").setAttribute("aria-label",aiMode?(currentLanguage==="bn"?"AI মোড বন্ধ করুন":"Exit AI Mode"):(currentLanguage==="bn"?"AI মোড চালু করুন":"Enable AI Mode"));
   document.getElementById("searchModeLabel").textContent=data.searchModeLabel;
   document.getElementById("homeSearchCaption").textContent=data.searchCaption;
   document.getElementById("languageBtn").textContent=
@@ -904,7 +909,13 @@ document.getElementById("aiModeButton").addEventListener("click",function(){
   document.getElementById("searchModeIcon").textContent=aiMode?"✧":"⌕";
   input.placeholder=aiMode?(bn?"যেকোনো প্রশ্ন লিখুন...":"Ask anything..."):(bn?"কুরআন, নাশিদ, বই, দোয়া খুঁজুন...":"Search Quran, Nasheed, Books, Dua...");
   document.getElementById("searchButton").textContent=aiMode?(bn?"AI-কে জিজ্ঞেস করুন":"Ask AI"):(bn?"খুঁজুন":"Search");
-  document.getElementById("aiModeButton").textContent=aiMode?(bn?"⌕ সাধারণ সার্চ":"⌕ Normal Search"):(bn?"✧ AI Mode":"✧ AI মোড");
+  const modeButton=document.getElementById("aiModeButton");
+  const normalSearchButton=document.getElementById("searchButton");
+  normalSearchButton.hidden=aiMode;
+  modeButton.classList.toggle("is-ai-close",aiMode);
+  modeButton.textContent=aiMode?"×":(bn?"✧ AI মোড":"✧ AI Mode");
+  modeButton.setAttribute("aria-label",aiMode?(bn?"AI মোড বন্ধ করুন":"Exit AI Mode"):(bn?"AI মোড চালু করুন":"Enable AI Mode"));
+  modeButton.title=modeButton.getAttribute("aria-label");
   document.getElementById("homeSearchCaption").textContent=aiMode?(bn?"প্রশ্ন লিখে Enter চাপুন—TIBYARA AI উত্তর দেবে।":"Type a question and press Enter to chat with TIBYARA AI."):(bn?"সাধারণ সার্চে ওয়েবসাইটের বিষয় খুঁজুন।":"Search content across TIBYARA.");
   document.getElementById("homeSearchResults").classList.remove("show");
   input.focus();
