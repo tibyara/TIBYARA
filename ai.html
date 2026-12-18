@@ -150,7 +150,8 @@ function listenTalkTurn(){
  talkRecognition.onresult=e=>{let words="";for(let i=e.resultIndex;i<e.results.length;i++)words+=e.results[i][0].transcript;$("#talkTranscript").textContent=words;if(e.results[e.results.length-1].isFinal){talkListening=false;
  const bye=/\b(bye|goodbye|good bye|tata|see you)\b|বিদায়|বিদায়|আল্লাহ হাফেজ|আল্লাহ হাফিজ|খোদা হাফেজ|বাই বাই|বাই$/i.test(words);
  if(bye){sayGoodbye();return;}
- $("#prompt").value=words;setTalkStatus(lang==="bn"?"উত্তর তৈরি হচ্ছে…":"Thinking…");$("#chatForm").requestSubmit();}};
+ try{talkRecognition.stop()}catch(err){}
+ $("#prompt").value=words;setTalkStatus("উত্তর তৈরি হচ্ছে…","speaking");$("#chatForm").requestSubmit();}};
  talkRecognition.onerror=()=>{talkListening=false;if(talkModeActive)setTalkStatus(lang==="bn"?"শোনা যায়নি। আবার Start চাপুন।":"Could not hear you. Tap Start again.");};
  talkRecognition.onend=()=>{talkListening=false;};
  try{talkRecognition.start();}catch(e){setTalkStatus(lang==="bn"?"মাইক্রোফোন চালু করা যায়নি।":"Could not start microphone.");}
@@ -181,21 +182,24 @@ $("#chatForm").addEventListener("submit",async e=>{
   const value=$("#prompt").value.trim();if(!value&&!selectedImage)return;
   const imageFile=selectedImage;
   $("#prompt").value="";$("#prompt").disabled=true;$(".send").disabled=true;$("#attachImage").disabled=true;
-  addMessage("user",(value|| (lang==="bn"?"এই ছবিটি সম্পর্কে বলো।":"Please describe this image."))+(imageFile?"\n📷 "+imageFile.name:""));
+  const inTalkMode=talkModeActive;
+  if(!inTalkMode)addMessage("user",(value|| (lang==="bn"?"এই ছবিটি সম্পর্কে বলো।":"Please describe this image."))+(imageFile?"\n📷 "+imageFile.name:""));
   conversation.push({role:"user",content:value||"Please describe the attached image."});
-  const pending=addMessage("ai",lang==="bn"?"উত্তর তৈরি হচ্ছে…":"Thinking…");
+  const pending=inTalkMode?null:addMessage("ai",lang==="bn"?"উত্তর তৈরি হচ্ছে…":"Thinking…");
   try {
     if(!AI_ENDPOINT.startsWith("https://")) throw new Error(lang==="bn"?"AI সার্ভার এখনো যুক্ত হয়নি। Cloudflare Worker একবার Deploy করে তার URL বসাতে হবে।":"The AI server is not connected yet. Deploy the Cloudflare Worker and add its URL first.");
     const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),35000);
     let response;try{response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:conversation.slice(-8),image:imageFile?await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(imageFile);}):null}),signal:controller.signal});}finally{clearTimeout(timeout)}
     const data=await response.json();
     if(!response.ok) throw new Error(data.error||"Request failed");
-    pending.lastChild.textContent=data.answer;
-    if(talkModeActive){speakTalkReply(data.answer);}
+    if(pending)pending.lastChild.textContent=data.answer;
+    if(inTalkMode&&talkModeActive){$("#talkTranscript").textContent=data.answer;speakTalkReply(data.answer);}
     conversation.push({role:"assistant",content:data.answer});
     if(conversation.length>12) conversation.splice(0,conversation.length-12);
   } catch(error) {
-    pending.lastChild.textContent=error.name==="AbortError"?(lang==="bn"?"উত্তর আসতে বেশি সময় লাগছে। আবার চেষ্টা করুন।":"That took too long. Please try again."): (error.message|| (lang==="bn"?"দুঃখিত, এখন উত্তর দেওয়া যাচ্ছে না।":"Sorry, I could not answer right now."));
+    const errorText=error.name==="AbortError"?(lang==="bn"?"উত্তর আসতে বেশি সময় লাগছে। আবার চেষ্টা করুন।":"That took too long. Please try again."): (error.message|| (lang==="bn"?"দুঃখিত, এখন উত্তর দেওয়া যাচ্ছে না।":"Sorry, I could not answer right now."));
+    if(pending)pending.lastChild.textContent=errorText;
+    if(inTalkMode&&talkModeActive){$("#talkTranscript").textContent=errorText;setTalkStatus("উত্তর পাওয়া যায়নি");}
     conversation.pop();
   } finally {
     $("#prompt").disabled=false;$(".send").disabled=false;$("#attachImage").disabled=false;if(imageFile)clearImage();$("#prompt").focus();
