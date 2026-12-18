@@ -158,6 +158,14 @@ header{
 .home-ai-search{max-width:760px}
 .home-ai-search input{font-size:15px!important}
 .home-ai-search button{padding:13px 20px!important}
+.ai-mode-button{background:linear-gradient(135deg,#b58a4e,#8d2935)!important;color:#fff!important;border:1px solid rgba(255,224,177,.75)!important;font-weight:800!important}
+.home-search-results{display:none;width:100%;max-width:760px;text-align:left;background:rgba(255,248,238,.97);color:#56202a;border:1px solid rgba(232,202,157,.88);border-radius:13px;overflow:hidden;box-shadow:0 12px 30px rgba(43,5,12,.18)}
+.home-search-results.show{display:block}
+.home-search-results a{display:block;padding:11px 15px;border-bottom:1px solid rgba(121,35,48,.12);font-size:13px;font-weight:700}
+.home-search-results a:last-child{border-bottom:0}
+.home-search-results a:hover{background:#f6eadb}
+.home-search-results small{display:block;font-size:11px;font-weight:400;opacity:.72;margin-top:3px}
+@media(max-width:520px){.home-ai-search{flex-wrap:wrap}.home-ai-search input{flex:1 1 calc(100% - 40px)}.home-ai-search button{flex:1;padding:11px 8px!important;font-size:11px!important}.home-search-results{max-width:100%}}
 .search-box input{
   width:100%;
   min-width:0;
@@ -559,19 +567,15 @@ body.dark .hero-wallpaper{
           A World of Islamic Knowledge
         </p>
 
-        <div class="home-ai-label"><span class="home-ai-spark">✧</span><span data-en="ASK TIBYARA AI" data-bn="TIBYARA AI-কে জিজ্ঞেস করুন">ASK TIBYARA AI</span></div>
+        <div class="home-ai-label"><span class="home-ai-spark">⌕</span><span id="searchModeLabel" data-en="SEARCH TIBYARA" data-bn="TIBYARA-তে খুঁজুন">SEARCH TIBYARA</span></div>
         <form class="search-box home-ai-search" id="searchForm">
-          <span class="search-icon">✧</span>
-          <input
-            type="search"
-            id="globalSearch"
-            placeholder="Ask TIBYARA AI anything..."
-            aria-label="Ask TIBYARA AI"
-            autocomplete="off"
-          >
-          <button type="submit" id="searchButton">Ask AI&nbsp; ↗</button>
+          <span class="search-icon" id="searchModeIcon">⌕</span>
+          <input type="search" id="globalSearch" placeholder="Search Quran, Nasheed, Books, Dua..." aria-label="Search TIBYARA" autocomplete="off">
+          <button type="submit" id="searchButton">Search</button>
+          <button type="button" id="aiModeButton" class="ai-mode-button">✧ AI Mode</button>
         </form>
-        <p class="home-ai-caption" data-en="Islamic knowledge • Daily questions • Ideas" data-bn="ইসলামিক জ্ঞান • দৈনন্দিন প্রশ্ন • নতুন আইডিয়া">Islamic knowledge • Daily questions • Ideas</p>
+        <div id="homeSearchResults" class="home-search-results" aria-live="polite"></div>
+        <p class="home-ai-caption" id="homeSearchCaption" data-en="Search the website or switch to AI Mode to ask anything." data-bn="ওয়েবসাইটে খুঁজুন অথবা AI Mode চালু করে যেকোনো প্রশ্ন করুন।">Search the website or switch to AI Mode to ask anything.</p>
 
         <p class="hero-note" id="heroNote">
           Explore • Learn • Discover
@@ -682,8 +686,11 @@ body.dark .hero-wallpaper{
 const translations = {
   en:{
     heroSubtitle:"A World of Islamic Knowledge",
-    searchPlaceholder:"Ask TIBYARA AI anything...",
-    searchButton:"Ask AI",
+    searchPlaceholder:"Search Quran, Nasheed, Books, Dua...",
+    searchButton:"Search",
+    aiModeButton:"✧ AI Mode",
+    searchModeLabel:"SEARCH TIBYARA",
+    searchCaption:"Search the website or switch to AI Mode to ask anything.",
     heroNote:"Explore • Learn • Discover",
     exploreTitle:"Explore TIBYARA",
     exploreText:"Everything you need, in one peaceful place.",
@@ -703,8 +710,11 @@ const translations = {
   },
   bn:{
     heroSubtitle:"ইসলামিক জ্ঞানের এক বিশ্ব",
-    searchPlaceholder:"TIBYARA AI-কে যেকোনো প্রশ্ন করুন...",
-    searchButton:"AI-কে জিজ্ঞেস করুন",
+    searchPlaceholder:"কুরআন, নাশিদ, বই, দোয়া খুঁজুন...",
+    searchButton:"খুঁজুন",
+    aiModeButton:"✧ AI মোড",
+    searchModeLabel:"TIBYARA-তে খুঁজুন",
+    searchCaption:"ওয়েবসাইটে খুঁজুন অথবা AI মোড চালু করে যেকোনো প্রশ্ন করুন।",
     heroNote:"অন্বেষণ • শিক্ষা • আবিষ্কার",
     exploreTitle:"TIBYARA অন্বেষণ করুন",
     exploreText:"আপনার প্রয়োজনীয় সবকিছু, একটি শান্ত পরিবেশে।",
@@ -740,6 +750,10 @@ function toggleLanguage(){
   });
 
   document.getElementById("globalSearch").placeholder=data.searchPlaceholder;
+  document.getElementById("searchButton").textContent=data.searchButton;
+  document.getElementById("aiModeButton").textContent=data.aiModeButton;
+  document.getElementById("searchModeLabel").textContent=data.searchModeLabel;
+  document.getElementById("homeSearchCaption").textContent=data.searchCaption;
   document.getElementById("languageBtn").textContent=
     currentLanguage==="en"?"বাংলা":"English";
 
@@ -772,10 +786,48 @@ function loadPreferences(){
 
 document.getElementById("year").textContent=new Date().getFullYear();
 
+let aiMode=false;
+const siteSearchItems=[
+  {title:"Al-Quran",bn:"আল-কুরআন",desc:"Read, listen and learn",bnDesc:"পড়ুন, শুনুন ও শিখুন",url:"./quran.html",keys:"quran koran কুরআন কোরআন"},
+  {title:"Nasheed",bn:"নাশিদ",desc:"Discover Nasheeds",bnDesc:"নাশিদ শুনুন",url:"./nasheed.html",keys:"nasheed নাশিদ"},
+  {title:"Islamic Books",bn:"ইসলামিক বই",desc:"Explore Islamic books",bnDesc:"ইসলামিক বই পড়ুন",url:"./books.html",keys:"book books বই কিতাব"},
+  {title:"Dua & Ayah",bn:"দোয়া ও আয়াত",desc:"Daily duas and verses",bnDesc:"দৈনন্দিন দোয়া ও আয়াত",url:"./dua.html",keys:"dua doa দোয়া দুআ ayah আয়াত"},
+  {title:"Waz & Lectures",bn:"ওয়াজ ও লেকচার",desc:"Islamic talks and lessons",bnDesc:"ইসলামিক আলোচনা",url:"./lectures.html",keys:"waz lecture bayan ওয়াজ লেকচার বয়ান"},
+  {title:"Islamic Tools",bn:"ইসলামিক টুলস",desc:"Useful everyday tools",bnDesc:"দৈনন্দিন প্রয়োজনীয় টুলস",url:"./tools.html",keys:"tools tool টুলস"}
+];
+document.getElementById("aiModeButton").addEventListener("click",function(){
+  aiMode=!aiMode;
+  const bn=currentLanguage==="bn";
+  document.getElementById("searchModeLabel").textContent=aiMode?(bn?"TIBYARA AI মোড":"TIBYARA AI MODE"):(bn?"TIBYARA-তে খুঁজুন":"SEARCH TIBYARA");
+  document.getElementById("searchModeIcon").textContent=aiMode?"✧":"⌕";
+  document.getElementById("globalSearch").placeholder=aiMode?(bn?"TIBYARA AI-কে প্রশ্ন করুন...":"Ask TIBYARA AI anything..."):(bn?"কুরআন, নাশিদ, বই, দোয়া খুঁজুন...":"Search Quran, Nasheed, Books, Dua...");
+  document.getElementById("searchButton").textContent=aiMode?(bn?"AI-কে জিজ্ঞেস করুন":"Ask AI"):(bn?"খুঁজুন":"Search");
+  document.getElementById("aiModeButton").textContent=aiMode?(bn?"⌕ সাধারণ সার্চ":"⌕ Normal Search"):(bn?"✧ AI মোড":"✧ AI Mode");
+  document.getElementById("homeSearchCaption").textContent=aiMode?(bn?"আপনার প্রশ্ন লিখে AI-এর উত্তর নিন।":"Type your question and get an AI answer."):(bn?"ওয়েবসাইটে খুঁজুন অথবা AI মোড চালু করে যেকোনো প্রশ্ন করুন।":"Search the website or switch to AI Mode to ask anything.");
+  document.getElementById("homeSearchResults").classList.remove("show");
+});
 document.getElementById("searchForm").addEventListener("submit",function(event){
   event.preventDefault();
   const query=document.getElementById("globalSearch").value.trim();
-  if(query) window.location.href="./ai.html?q="+encodeURIComponent(query);
+  if(!query)return;
+  if(aiMode){window.location.href="./ai.html?q="+encodeURIComponent(query);return;}
+  const q=query.toLocaleLowerCase();
+  const matches=siteSearchItems.filter(item=>(item.title+" "+item.bn+" "+item.desc+" "+item.bnDesc+" "+item.keys).toLocaleLowerCase().includes(q));
+  const results=document.getElementById("homeSearchResults");
+  results.innerHTML="";
+  if(!matches.length){
+    const msg=document.createElement("a");
+    msg.textContent=currentLanguage==="bn"?"কোনো বিভাগ মেলেনি। AI Mode চালু করে প্রশ্ন করতে পারেন।":"No matching section found. Try AI Mode for an answer.";
+    results.appendChild(msg);
+  }else{
+    matches.forEach(item=>{
+      const link=document.createElement("a");link.href=item.url;
+      link.textContent=currentLanguage==="bn"?item.bn:item.title;
+      const small=document.createElement("small");small.textContent=currentLanguage==="bn"?item.bnDesc:item.desc;
+      link.appendChild(small);results.appendChild(link);
+    });
+  }
+  results.classList.add("show");
 });
 
 loadPreferences();
