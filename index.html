@@ -152,6 +152,12 @@ header{
   font-size:21px;
   color:#527363;
 }
+.home-ai-label{display:flex;align-items:center;gap:8px;color:#fff0dc;font-size:11px;font-weight:800;letter-spacing:2px;text-shadow:0 2px 8px rgba(45,0,8,.65)}
+.home-ai-spark{font-size:19px;color:#f0cf91}
+.home-ai-caption{font-size:11px;color:#fff0dc;letter-spacing:.4px;text-shadow:0 2px 8px rgba(45,0,8,.65);margin-top:-8px}
+.home-ai-search{max-width:760px}
+.home-ai-search input{font-size:15px!important}
+.home-ai-search button{padding:13px 20px!important}
 .search-box input{
   width:100%;
   min-width:0;
@@ -268,6 +274,9 @@ footer strong{color:var(--primary);font-size:19px}
   .search-box{gap:8px;padding-left:12px}
   .search-box input{font-size:12px}
   .search-box button{padding:11px 12px;font-size:12px}
+  .home-ai-search input{font-size:12px!important}
+  .home-ai-search button{padding:11px 12px!important;font-size:12px!important}
+  .home-ai-caption{font-size:10px}
   .category-grid{gap:10px}
   .category{padding:18px 13px}
   .section-head h2{font-size:23px}
@@ -550,16 +559,19 @@ body.dark .hero-wallpaper{
           A World of Islamic Knowledge
         </p>
 
-        <form class="search-box" id="searchForm">
-          <span class="search-icon">⌕</span>
+        <div class="home-ai-label"><span class="home-ai-spark">✧</span><span data-en="ASK TIBYARA AI" data-bn="TIBYARA AI-কে জিজ্ঞেস করুন">ASK TIBYARA AI</span></div>
+        <form class="search-box home-ai-search" id="searchForm">
+          <span class="search-icon">✧</span>
           <input
             type="search"
             id="globalSearch"
-            placeholder="Search Quran, Nasheed, Books, Dua..."
-            aria-label="Search TIBYARA"
+            placeholder="Ask TIBYARA AI anything..."
+            aria-label="Ask TIBYARA AI"
+            autocomplete="off"
           >
-          <button type="submit" id="searchButton">Search</button>
+          <button type="submit" id="searchButton">Ask AI&nbsp; ↗</button>
         </form>
+        <p class="home-ai-caption" data-en="Islamic knowledge • Daily questions • Ideas" data-bn="ইসলামিক জ্ঞান • দৈনন্দিন প্রশ্ন • নতুন আইডিয়া">Islamic knowledge • Daily questions • Ideas</p>
 
         <p class="hero-note" id="heroNote">
           Explore • Learn • Discover
@@ -670,8 +682,8 @@ body.dark .hero-wallpaper{
 const translations = {
   en:{
     heroSubtitle:"A World of Islamic Knowledge",
-    searchPlaceholder:"Search Quran, Nasheed, Books, Dua...",
-    searchButton:"Search",
+    searchPlaceholder:"Ask TIBYARA AI anything...",
+    searchButton:"Ask AI",
     heroNote:"Explore • Learn • Discover",
     exploreTitle:"Explore TIBYARA",
     exploreText:"Everything you need, in one peaceful place.",
@@ -691,8 +703,8 @@ const translations = {
   },
   bn:{
     heroSubtitle:"ইসলামিক জ্ঞানের এক বিশ্ব",
-    searchPlaceholder:"কুরআন, নাশিদ, বই, দোয়া খুঁজুন...",
-    searchButton:"খুঁজুন",
+    searchPlaceholder:"TIBYARA AI-কে যেকোনো প্রশ্ন করুন...",
+    searchButton:"AI-কে জিজ্ঞেস করুন",
     heroNote:"অন্বেষণ • শিক্ষা • আবিষ্কার",
     exploreTitle:"TIBYARA অন্বেষণ করুন",
     exploreText:"আপনার প্রয়োজনীয় সবকিছু, একটি শান্ত পরিবেশে।",
@@ -763,11 +775,7 @@ document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("searchForm").addEventListener("submit",function(event){
   event.preventDefault();
   const query=document.getElementById("globalSearch").value.trim();
-  if(query){
-    alert(currentLanguage==="bn"
-      ?"সার্চ সিস্টেম পরবর্তী ধাপে চালু করা হবে।"
-      :"Search functionality will be activated in the next phase.");
-  }
+  if(query) window.location.href="./ai.html?q="+encodeURIComponent(query);
 });
 
 loadPreferences();
