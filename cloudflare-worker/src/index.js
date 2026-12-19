@@ -1,5 +1,6 @@
 const ALLOWED_ORIGIN = "https://tibyara.github.io";
 const MODEL = "@cf/zai-org/glm-4.7-flash";
+let sonexVoicePromise = null;
 
 const SYSTEM_PROMPT = `You are TIBYARA AI, a helpful bilingual assistant for the TIBYARA Islamic knowledge website.
 Reply in the same language as the user's latest message (Bangla or English). Be very concise and fast. Answer directly in a few short paragraphs unless detail is requested.
@@ -57,20 +58,26 @@ export default {
         const text = typeof body.text === "string" ? body.text.trim() : "";
         if (!text || text.length > 5000) return json({ error: "Speech text must be between 1 and 5,000 characters." }, 400, ALLOWED_ORIGIN);
         const auth = { Authorization: "Bearer " + env.SONEX_API_KEY };
-        const voicesResponse = await fetch("https://api.sonexlabs.com/v1/voices", { headers: auth });
-        if (!voicesResponse.ok) return json({ error: "Sonex voice list could not be loaded. Check the API key." }, 502, ALLOWED_ORIGIN);
-        const voiceData = await voicesResponse.json();
-        const voices = Array.isArray(voiceData) ? voiceData : (voiceData.voices || voiceData.data || []);
-        const bengaliMale = voices.filter(v => {
-          const language = [v.language, ...(Array.isArray(v.languages) ? v.languages : [])].join(" ").toLowerCase();
-          return language.includes("bengali") && String(v.gender || "").toLowerCase() === "male";
-        });
-        const selectedVoice = bengaliMale.find(v => /arindam/i.test(String(v.name || ""))) || bengaliMale[0];
-        if (!selectedVoice || !selectedVoice.id) return json({ error: "Sonex workspace-এ Bengali male voice পাওয়া যায়নি।" }, 404, ALLOWED_ORIGIN);
+        if (!sonexVoicePromise) {
+          sonexVoicePromise = (async () => {
+            const voicesResponse = await fetch("https://api.sonexlabs.com/v1/voices", { headers: auth });
+            if (!voicesResponse.ok) throw new Error("Sonex voice list unavailable");
+            const voiceData = await voicesResponse.json();
+            const voices = Array.isArray(voiceData) ? voiceData : (voiceData.voices || voiceData.data || []);
+            const bengaliMale = voices.filter(v => {
+              const language = [v.language, ...(Array.isArray(v.languages) ? v.languages : [])].join(" ").toLowerCase();
+              return language.includes("bengali") && String(v.gender || "").toLowerCase() === "male";
+            });
+            const voice = bengaliMale.find(v => /arindam/i.test(String(v.name || ""))) || bengaliMale[0];
+            if (!voice || !voice.id) throw new Error("Bengali male voice unavailable");
+            return voice;
+          })().catch(error => { sonexVoicePromise = null; throw error; });
+        }
+        const selectedVoice = await sonexVoicePromise;
         const speechResponse = await fetch("https://api.sonexlabs.com/v1/speech", {
           method: "POST",
           headers: { ...auth, "Content-Type": "application/json" },
-          body: JSON.stringify({ text, voice_id: selectedVoice.id, language: "auto", speed: 0.92, output_format: "mp3", sample_rate: 24000 })
+          body: JSON.stringify({ text, voice_id: selectedVoice.id, language: "auto", speed: 1.0, output_format: "mp3", sample_rate: 24000 })
         });
         if (!speechResponse.ok) {
           const detail = await speechResponse.text();
