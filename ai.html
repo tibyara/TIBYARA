@@ -136,13 +136,21 @@ function setTalkStatus(text,state=""){ $("#talkStatus").textContent=text;talkRoo
 function openTalk(){talkRoom.classList.add("open");talkRoom.setAttribute("aria-hidden","false");startTalk();}
 function closeTalk(){stopTalk();talkRoom.classList.remove("open");talkRoom.setAttribute("aria-hidden","true");}
 let talkAudio=null;
+function prepareBengaliSpeech(text){
+ return text
+  .replace(/ﷺ|صلى\\s*الله\\s*عليه\\s*وسلم/g,"সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম")
+  .replace(/মুহাম্ম(?:া|া)দ\\s*\\(?(?:সা\\.?|সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম)\\)?/gi,"মুহাম্মাদ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম")
+  .replace(/রাসূলুল্লাহ\\s*\\(সা\\.?\\)/gi,"রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম")
+  .replace(/\\(সা\\.?\\)|\\bসা\\.\\b/g,"সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম")
+  .replace(/সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম/g,"সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম");
+}
 async function speakMohammad(text,next){
  const isBangla=/[\\u0980-\\u09FF]/.test(text);
  if(talkAudio){talkAudio.pause();talkAudio=null;}
  if(isBangla){
   try{
    setTalkStatus("মোহাম্মদ বাংলা কণ্ঠে কথা বলছে…","speaking");
-   const response=await fetch(AI_ENDPOINT+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text})});
+   const response=await fetch(AI_ENDPOINT+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:prepareBengaliSpeech(text)})});
    if(!response.ok){let message="বাংলা ভয়েস তৈরি করা যায়নি।";try{const data=await response.json();if(data.error)message=data.error;}catch(e){}throw new Error(message);}
    const audioBlob=await response.blob();const audioUrl=URL.createObjectURL(audioBlob);talkAudio=new Audio(audioUrl);
    talkAudio.onended=()=>{URL.revokeObjectURL(audioUrl);talkAudio=null;if(next&&talkModeActive)next();};
