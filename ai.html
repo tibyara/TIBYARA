@@ -134,12 +134,14 @@ $("#voiceChatButton").addEventListener("click",()=>{
 });
 // Normal microphone questions are text-only. Talk R alone uses spoken replies.
 let talkModeActive=false, talkListening=false, talkRecognition=null, talkProcessing=false, talkRecognizerStarting=false;
-let talkPendingText="", talkQuestionSubmitted=false;
+let talkPendingText="", talkQuestionSubmitted=false, talkSilenceTimer=null;
 const talkRoom=$("#talkRoom");
 function setTalkStatus(text,state=""){ $("#talkStatus").textContent=text;talkRoom.classList.remove("listening","speaking");if(state)talkRoom.classList.add(state); }
 function openTalk(){talkRoom.classList.add("open");talkRoom.setAttribute("aria-hidden","false");startTalk();}
 function closeTalk(){stopTalk();talkRoom.classList.remove("open");talkRoom.setAttribute("aria-hidden","true");}
 let talkAudio=null;
+const talkGreetingText="আসসালামু আলাইকুম! আমি মোহাম্মদ। বলুন, কীভাবে সাহায্য করতে পারি?";
+let talkGreetingBlobPromise=null;
 function prepareBengaliSpeech(text){
  return text
   .replace(/হযরত\s+মুহাম্মদ\s*(?:সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম|সা\.?|ﷺ)?/gi,"হযরত মুহাম্মাদ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম")
@@ -155,9 +157,14 @@ async function speakMohammad(text,next){
  if(isBangla){
   try{
    setTalkStatus("মোহাম্মদ বাংলা কণ্ঠে কথা বলছে…","speaking");
-   const response=await fetch(AI_ENDPOINT+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:prepareBengaliSpeech(text)})});
-   if(!response.ok){let message="বাংলা ভয়েস তৈরি করা যায়নি।";try{const data=await response.json();if(data.error)message=data.error;}catch(e){}throw new Error(message);}
-   const audioBlob=await response.blob();const audioUrl=URL.createObjectURL(audioBlob);talkAudio=new Audio(audioUrl);
+   let audioBlob;
+   if(text===talkGreetingText && talkGreetingBlobPromise){audioBlob=await talkGreetingBlobPromise;}
+   else {
+    const response=await fetch(AI_ENDPOINT+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:prepareBengaliSpeech(text)})});
+    if(!response.ok){let message="বাংলা ভয়েস তৈরি করা যায়নি।";try{const data=await response.json();if(data.error)message=data.error;}catch(e){}throw new Error(message);}
+    audioBlob=await response.blob();
+   }
+   const audioUrl=URL.createObjectURL(audioBlob);talkAudio=new Audio(audioUrl);
    talkAudio.onended=()=>{URL.revokeObjectURL(audioUrl);talkAudio=null;if(next&&talkModeActive)next();};
    talkAudio.onerror=()=>{URL.revokeObjectURL(audioUrl);talkAudio=null;setTalkStatus("বাংলা অডিও চালানো যায়নি। আবার চেষ্টা করুন।");};
    await talkAudio.play();
@@ -175,13 +182,14 @@ function startTalk(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){setTalkStatus("ভয়েস কথোপকথনের জন্য Chrome ব্যবহার করুন।");return;}
  talkModeActive=true;talkProcessing=true;
- const greeting="আসসালামু আলাইকুম! আমি মোহাম্মদ। বলুন, কীভাবে সাহায্য করতে পারি?";
+ const greeting=talkGreetingText;
  $("#talkTranscript").textContent=" ";
  speakMohammad(greeting,()=>{talkProcessing=false;listenTalkTurn();});
 }
 function submitTalkQuestion(words){
  if(!talkModeActive||talkQuestionSubmitted||!words.trim())return;
  talkQuestionSubmitted=true;talkListening=false;talkProcessing=true;
+ if(talkSilenceTimer){clearTimeout(talkSilenceTimer);talkSilenceTimer=null;}
  if(talkAudio){talkAudio.pause();talkAudio=null;}
  if(talkRecognition){try{talkRecognition.stop()}catch(e){}}
  const bye=/\b(bye|goodbye|good bye|tata|see you)\b|বিদায়|বিদায়|আল্লাহ হাফেজ|আল্লাহ হাফিজ|খোদা হাফেজ|বাই বাই|বাই$/i.test(words);
@@ -197,19 +205,19 @@ function listenTalkTurn(){
  talkRecognizerStarting=true;
  talkRecognition=new SR();talkRecognition.lang="bn-BD";talkRecognition.interimResults=true;talkRecognition.continuous=false;talkRecognition.maxAlternatives=1;
  talkPendingText="";talkQuestionSubmitted=false;
+ talkRecognition.continuous=true;
  talkRecognition.onstart=()=>{talkRecognizerStarting=false;talkListening=true;if(!talkAudio&&!talkProcessing)setTalkStatus("শুনছি… কথা বলুন","listening");};
  talkRecognition.onresult=e=>{
-  let finalWords="";
-  for(let i=e.resultIndex;i<e.results.length;i++){
-   const words=e.results[i][0].transcript;
-   if(e.results[i].isFinal)finalWords+=words;
-   else talkPendingText=words;
-  }
-  if(finalWords.trim()){
-   const combined=finalWords.trim();
-   talkPendingText="";
-   submitTalkQuestion(combined);
-  }else if(talkPendingText.trim())$("#talkTranscript").textContent=talkPendingText;
+  let combined="";
+  for(let i=0;i<e.results.length;i++)combined+=e.results[i][0].transcript+" ";
+  talkPendingText=combined.trim();
+  if(talkPendingText)$("#talkTranscript").textContent=talkPendingText;
+  if(talkSilenceTimer)clearTimeout(talkSilenceTimer);
+  if(talkPendingText)talkSilenceTimer=setTimeout(()=>{
+   const finished=talkPendingText.trim();
+   talkSilenceTimer=null;
+   if(finished&&!talkQuestionSubmitted)submitTalkQuestion(finished);
+  },1000);
  };
  talkRecognition.onerror=e=>{
   talkRecognizerStarting=false;talkListening=false;
@@ -217,7 +225,7 @@ function listenTalkTurn(){
  };
  talkRecognition.onend=()=>{
   talkRecognizerStarting=false;talkListening=false;
-  if(talkModeActive&&!talkProcessing&&!talkQuestionSubmitted)setTimeout(()=>listenTalkTurn(),250);
+  if(talkModeActive&&!talkProcessing&&!talkQuestionSubmitted&&!talkSilenceTimer)setTimeout(()=>listenTalkTurn(),250);
  };
  try{talkRecognition.start();}catch(e){talkRecognizerStarting=false;setTimeout(()=>{if(talkModeActive&&!talkProcessing)listenTalkTurn()},500);}
 }
@@ -244,11 +252,13 @@ function askTalkNow(){
  if(talkAudio){talkAudio.pause();talkAudio=null;}
  if("speechSynthesis"in window)window.speechSynthesis.cancel();
  talkProcessing=false;talkQuestionSubmitted=false;talkListening=false;
+ if(talkSilenceTimer){clearTimeout(talkSilenceTimer);talkSilenceTimer=null;}
+ talkPendingText="";
  if(talkRecognition){try{talkRecognition.stop()}catch(e){}}
  setTalkStatus("শুনছি… আপনার প্রশ্ন বলুন","listening");
  setTimeout(()=>listenTalkTurn(),180);
 }
-function stopTalk(){talkModeActive=false;talkListening=false;talkProcessing=false;talkRecognizerStarting=false;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}if(talkAudio){talkAudio.pause();talkAudio=null;}if("speechSynthesis"in window)window.speechSynthesis.cancel();setTalkStatus(lang==="bn"?"কথোপকথন শেষ":"Conversation ended");}
+function stopTalk(){if(talkSilenceTimer){clearTimeout(talkSilenceTimer);talkSilenceTimer=null;}talkPendingText="";talkModeActive=false;talkListening=false;talkProcessing=false;talkRecognizerStarting=false;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}if(talkAudio){talkAudio.pause();talkAudio=null;}if("speechSynthesis"in window)window.speechSynthesis.cancel();setTalkStatus(lang==="bn"?"কথোপকথন শেষ":"Conversation ended");}
 $("#openTalk").addEventListener("click",openTalk);
 $("#endTalk").addEventListener("click",closeTalk);
 $("#askTalk").addEventListener("click",askTalkNow);
@@ -283,6 +293,10 @@ $("#chatForm").addEventListener("submit",async e=>{
   }
 });
 $("#year").textContent=new Date().getFullYear();setLang(lang);setTheme();
+// Prepare the Bengali greeting before Talk is opened, so the first greeting can play without waiting for TTS generation.
+talkGreetingBlobPromise=fetch(AI_ENDPOINT+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:prepareBengaliSpeech(talkGreetingText)})})
+ .then(response=>{if(!response.ok)throw new Error("Greeting TTS unavailable");return response.blob();})
+ .catch(()=>null);
 const initialQuestion=new URLSearchParams(location.search).get("q");
 if(initialQuestion){$("#prompt").value=initialQuestion;history.replaceState(null,"",location.pathname);$("#chatForm").requestSubmit();}
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}));
