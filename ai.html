@@ -212,8 +212,15 @@ function listenTalkTurn(){
   for(let i=0;i<e.results.length;i++)combined+=e.results[i][0].transcript+" ";
   talkPendingText=combined.trim();
   if(talkPendingText)$("#talkTranscript").textContent=talkPendingText;
+ };
+ // Start the one-second countdown only when the browser detects actual speech has ended,
+ // not merely when interim transcription pauses while the user is still speaking.
+ talkRecognition.onspeechstart=()=>{
+  if(talkSilenceTimer){clearTimeout(talkSilenceTimer);talkSilenceTimer=null;}
+ };
+ talkRecognition.onspeechend=()=>{
   if(talkSilenceTimer)clearTimeout(talkSilenceTimer);
-  if(talkPendingText)talkSilenceTimer=setTimeout(()=>{
+  talkSilenceTimer=setTimeout(()=>{
    const finished=talkPendingText.trim();
    talkSilenceTimer=null;
    if(finished&&!talkQuestionSubmitted)submitTalkQuestion(finished);
