@@ -144,7 +144,7 @@ function prepareBengaliSpeech(text){
   .replace(/\(সা\.?\)|\bসা\./g,"সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম");
 }
 async function speakMohammad(text,next){
- const isBangla=/[\\u0980-\\u09FF]/.test(text);
+ const isBangla=/[\u0980-\u09FF]/.test(text);
  if(talkAudio){talkAudio.pause();talkAudio=null;}
  if(isBangla){
   try{
