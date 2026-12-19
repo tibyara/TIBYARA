@@ -47,6 +47,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
 .talk-controls{display:none}
 .talk-end{margin-top:22px;border:0;border-radius:999px;padding:12px 34px;background:#a94343;color:#fff;font-weight:800;letter-spacing:.3px;cursor:pointer;box-shadow:0 6px 18px rgba(169,67,67,.18)}
 .talk-end:hover{background:#913737}
+.talk-ask{margin-top:12px;border:0;border-radius:999px;padding:12px 34px;background:#315d49;color:#fff;font-weight:800;letter-spacing:.3px;cursor:pointer;box-shadow:0 6px 18px rgba(49,93,73,.18)}
+.talk-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .talk-foot{margin-top:18px;font-size:10px;color:#87968c;text-align:center;line-height:1.6}
 @media(max-width:560px){.talk-panel{min-height:90vh;padding:20px 18px}.talk-orb{width:190px;height:190px;margin:30px auto 22px}.talk-panel h2{font-size:26px}}
 </style>
@@ -68,7 +70,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
   <div class="talk-kicker">TIBYARA</div><h2>Mohammad</h2>
   <div class="talk-orb" aria-hidden="true"><img src="./favicon.svg" alt=""></div>
   <div class="talk-status" id="talkStatus">আসসালামু আলাইকুম</div><div class="talk-transcript" id="talkTranscript">কথা বলুন—বিদায় জানালে কথোপকথন শেষ হবে।</div>
-  <button type="button" class="talk-end" id="endTalk">End</button><div class="talk-foot">কথোপকথন শেষ করতে End চাপুন। কথা বলার সময় Mohammad-কে থামিয়েও বলতে পারবেন।</div>
+  <div class="talk-actions"><button type="button" class="talk-ask" id="askTalk">Ask</button><button type="button" class="talk-end" id="endTalk">End</button></div><div class="talk-foot">কথা বলতে Ask চাপুন। কথোপকথন শেষ করতে End চাপুন।</div>
  </div>
 </section>
 <footer class="wrap">© <span id="year"></span> TIBYARA • A World of Islamic Knowledge</footer>
@@ -140,6 +142,8 @@ function closeTalk(){stopTalk();talkRoom.classList.remove("open");talkRoom.setAt
 let talkAudio=null;
 function prepareBengaliSpeech(text){
  return text
+  .replace(/হযরত\s+মুহাম্মদ\s*(?:সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম|সা\.?|ﷺ)?/gi,"হযরত মুহাম্মাদ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম")
+  .replace(/নবী\s+মুহাম্মদ\s*(?:সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম|সা\.?|ﷺ)?/gi,"নবী মুহাম্মাদ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম")
   .replace(/ﷺ|صلى\s*الله\s*عليه\s*وسلم/g,"সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম")
   .replace(/মুহাম্মদ\s*\(?(?:সা\.?|সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম)\)?/gi,"মুহাম্মাদ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম")
   .replace(/রাসূলুল্লাহ\s*\(সা\.?\)/gi,"রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম")
@@ -170,10 +174,10 @@ async function speakMohammad(text,next){
 function startTalk(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){setTalkStatus("ভয়েস কথোপকথনের জন্য Chrome ব্যবহার করুন।");return;}
- talkModeActive=true;talkProcessing=false;
+ talkModeActive=true;talkProcessing=true;
  const greeting="আসসালামু আলাইকুম! আমি মোহাম্মদ। বলুন, কীভাবে সাহায্য করতে পারি?";
  $("#talkTranscript").textContent=" ";
- speakMohammad(greeting,()=>listenTalkTurn());
+ speakMohammad(greeting,()=>{talkProcessing=false;listenTalkTurn();});
 }
 function submitTalkQuestion(words){
  if(!talkModeActive||talkQuestionSubmitted||!words.trim())return;
@@ -235,9 +239,19 @@ function sayGoodbye(){
  const farewell=lang==="bn"?"ওয়া আলাইকুমুস সালাম। আল্লাহ হাফেজ! আবার কথা হবে, ইনশাআল্লাহ।":"Wa Alaikum Assalam. Goodbye! Talk to you again, InshaAllah.";
  speakMohammad(farewell,()=>closeTalk());
 }
+function askTalkNow(){
+ if(!talkModeActive)return;
+ if(talkAudio){talkAudio.pause();talkAudio=null;}
+ if("speechSynthesis"in window)window.speechSynthesis.cancel();
+ talkProcessing=false;talkQuestionSubmitted=false;talkListening=false;
+ if(talkRecognition){try{talkRecognition.stop()}catch(e){}}
+ setTalkStatus("শুনছি… আপনার প্রশ্ন বলুন","listening");
+ setTimeout(()=>listenTalkTurn(),180);
+}
 function stopTalk(){talkModeActive=false;talkListening=false;talkProcessing=false;talkRecognizerStarting=false;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}if(talkAudio){talkAudio.pause();talkAudio=null;}if("speechSynthesis"in window)window.speechSynthesis.cancel();setTalkStatus(lang==="bn"?"কথোপকথন শেষ":"Conversation ended");}
 $("#openTalk").addEventListener("click",openTalk);
 $("#endTalk").addEventListener("click",closeTalk);
+$("#askTalk").addEventListener("click",askTalkNow);
 
 $("#chatForm").addEventListener("submit",async e=>{
   e.preventDefault();
