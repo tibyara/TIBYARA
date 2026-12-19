@@ -195,8 +195,10 @@ function speakTalkReply(text){
  speakMohammad(text,()=>{setTalkStatus("আমি শুনছি…","listening");setTimeout(()=>listenTalkTurn(),500);});
 }
 function sayGoodbye(){
- talkModeActive=false;talkListening=false;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}
- if("speechSynthesis"in window){speechSynthesis.cancel();const bye=new SpeechSynthesisUtterance(lang==="bn"?"ওয়া আলাইকুমুস সালাম। আল্লাহ হাফেজ! আবার কথা হবে, ইনশাআল্লাহ।":"Wa Alaikum Assalam. Goodbye! Talk to you again, InshaAllah.");bye.lang="bn-BD";bye.onend=()=>closeTalk();speechSynthesis.speak(bye);}else closeTalk();
+ talkListening=false;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}
+ talkModeActive=true;
+ const farewell=lang==="bn"?"ওয়া আলাইকুমুস সালাম। আল্লাহ হাফেজ! আবার কথা হবে, ইনশাআল্লাহ।":"Wa Alaikum Assalam. Goodbye! Talk to you again, InshaAllah.";
+ speakMohammad(farewell,()=>closeTalk());
 }
 function stopTalk(){talkModeActive=false;talkListening=false;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}if(talkAudio){talkAudio.pause();talkAudio=null;}if("speechSynthesis"in window)window.speechSynthesis.cancel();setTalkStatus(lang==="bn"?"কথোপকথন শেষ":"Conversation ended");}
 $("#openTalk").addEventListener("click",openTalk);
