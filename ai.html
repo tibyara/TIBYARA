@@ -45,6 +45,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
 @keyframes orbFloat{50%{transform:translateY(-9px) rotate(3deg)}}@keyframes orbRing{0%{transform:scale(.88);opacity:.8}100%{transform:scale(1.22);opacity:0}}@keyframes orbListen{50%{transform:scale(1.06);filter:saturate(1.2)}}@keyframes orbSpeak{50%{transform:scale(1.09);filter:brightness(1.13)}}
 .talk-status{min-height:28px;color:#587263;font-weight:700;font-size:14px;text-align:center}.talk-transcript{width:100%;min-height:65px;max-height:110px;overflow:auto;margin-top:10px;text-align:center;color:#718078;font-size:13px;line-height:1.7}
 .talk-controls{display:none}
+.talk-end{margin-top:22px;border:0;border-radius:999px;padding:12px 34px;background:#a94343;color:#fff;font-weight:800;letter-spacing:.3px;cursor:pointer;box-shadow:0 6px 18px rgba(169,67,67,.18)}
+.talk-end:hover{background:#913737}
 .talk-foot{margin-top:18px;font-size:10px;color:#87968c;text-align:center;line-height:1.6}
 @media(max-width:560px){.talk-panel{min-height:90vh;padding:20px 18px}.talk-orb{width:190px;height:190px;margin:30px auto 22px}.talk-panel h2{font-size:26px}}
 </style>
@@ -66,7 +68,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
   <div class="talk-kicker">TIBYARA</div><h2>Mohammad</h2>
   <div class="talk-orb" aria-hidden="true"><img src="./favicon.svg" alt=""></div>
   <div class="talk-status" id="talkStatus">আসসালামু আলাইকুম</div><div class="talk-transcript" id="talkTranscript">কথা বলুন—বিদায় জানালে কথোপকথন শেষ হবে।</div>
-  <div class="talk-foot">কথোপকথন শেষ করতে বলুন: “আল্লাহ হাফেজ” বা “Bye”</div>
+  <button type="button" class="talk-end" id="endTalk">End</button><div class="talk-foot">কথোপকথন শেষ করতে End চাপুন। কথা বলার সময় Mohammad-কে থামিয়েও বলতে পারবেন।</div>
  </div>
 </section>
 <footer class="wrap">© <span id="year"></span> TIBYARA • A World of Islamic Knowledge</footer>
@@ -129,7 +131,7 @@ $("#voiceChatButton").addEventListener("click",()=>{
   try{voiceRecognition.start();}catch(e){stopVoiceInput();voiceMessage(lang==="bn"?"মাইক্রোফোন চালু করা যায়নি।":"Could not start the microphone.");}
 });
 // Normal microphone questions are text-only. Talk R alone uses spoken replies.
-let talkModeActive=false, talkListening=false, talkRecognition=null;
+let talkModeActive=false, talkListening=false, talkRecognition=null, talkProcessing=false, talkRecognizerStarting=false;
 let talkPendingText="", talkQuestionSubmitted=false;
 const talkRoom=$("#talkRoom");
 function setTalkStatus(text,state=""){ $("#talkStatus").textContent=text;talkRoom.classList.remove("listening","speaking");if(state)talkRoom.classList.add(state); }
@@ -168,14 +170,16 @@ async function speakMohammad(text,next){
 function startTalk(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){setTalkStatus("ভয়েস কথোপকথনের জন্য Chrome ব্যবহার করুন।");return;}
- talkModeActive=true;
+ talkModeActive=true;talkProcessing=false;
  const greeting="আসসালামু আলাইকুম! আমি মোহাম্মদ। বলুন, কীভাবে সাহায্য করতে পারি?";
  $("#talkTranscript").textContent=" ";
  speakMohammad(greeting,()=>listenTalkTurn());
 }
 function submitTalkQuestion(words){
  if(!talkModeActive||talkQuestionSubmitted||!words.trim())return;
- talkQuestionSubmitted=true;talkListening=false;
+ talkQuestionSubmitted=true;talkListening=false;talkProcessing=true;
+ if(talkAudio){talkAudio.pause();talkAudio=null;}
+ if(talkRecognition){try{talkRecognition.stop()}catch(e){}}
  const bye=/\b(bye|goodbye|good bye|tata|see you)\b|বিদায়|বিদায়|আল্লাহ হাফেজ|আল্লাহ হাফিজ|খোদা হাফেজ|বাই বাই|বাই$/i.test(words);
  if(bye){sayGoodbye();return;}
  $("#prompt").value=words.trim();
@@ -183,32 +187,51 @@ function submitTalkQuestion(words){
  $("#chatForm").requestSubmit();
 }
 function listenTalkTurn(){
- if(!talkModeActive)return;
+ if(!talkModeActive||talkProcessing||talkRecognizerStarting)return;
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- talkRecognition=new SR();talkRecognition.lang="bn-BD";talkRecognition.interimResults=true;talkRecognition.continuous=false;talkRecognition.maxAlternatives=1;
+ if(!SR){setTalkStatus("ভয়েস কথোপকথনের জন্য Chrome ব্যবহার করুন।");return;}
+ talkRecognizerStarting=true;
+ talkRecognition=new SR();talkRecognition.lang="bn-BD";talkRecognition.interimResults=true;talkRecognition.continuous=true;talkRecognition.maxAlternatives=1;
  talkPendingText="";talkQuestionSubmitted=false;
- talkRecognition.onstart=()=>{talkListening=true;setTalkStatus(lang==="bn"?"শুনছি… কথা বলুন":"Listening… speak now","listening");};
+ talkRecognition.onstart=()=>{talkRecognizerStarting=false;talkListening=true;if(!talkAudio&&!talkProcessing)setTalkStatus("শুনছি… কথা বলুন","listening");};
  talkRecognition.onresult=e=>{
-  let words="";for(let i=0;i<e.results.length;i++)words+=e.results[i][0].transcript;
-  talkPendingText=words;$("#talkTranscript").textContent=words;
-  if(e.results[e.results.length-1].isFinal)submitTalkQuestion(words);
+  let finalWords="";
+  for(let i=e.resultIndex;i<e.results.length;i++){
+   const words=e.results[i][0].transcript;
+   if(e.results[i].isFinal)finalWords+=words;
+   else talkPendingText=words;
+  }
+  if(finalWords.trim()){
+   const combined=(talkPendingText+" "+finalWords).trim();
+   talkPendingText="";
+   submitTalkQuestion(combined);
+  }else if(talkPendingText.trim())$("#talkTranscript").textContent=talkPendingText;
  };
- talkRecognition.onerror=()=>{talkListening=false;if(talkModeActive&&!talkQuestionSubmitted)setTalkStatus(lang==="bn"?"শোনা যায়নি। আবার কথা বলুন।":"Could not hear you. Please speak again.");};
- talkRecognition.onend=()=>{talkListening=false;if(talkModeActive&&!talkQuestionSubmitted&&talkPendingText.trim())submitTalkQuestion(talkPendingText);};
- try{talkRecognition.start();}catch(e){setTalkStatus(lang==="bn"?"মাইক্রোফোন চালু করা যায়নি।":"Could not start microphone.");}
+ talkRecognition.onerror=e=>{
+  talkRecognizerStarting=false;talkListening=false;
+  if(talkModeActive&&!talkProcessing&&e.error!=="aborted")setTalkStatus("শোনা যাচ্ছে—কথা বলুন।");
+ };
+ talkRecognition.onend=()=>{
+  talkRecognizerStarting=false;talkListening=false;
+  if(talkModeActive&&!talkProcessing&&!talkQuestionSubmitted)setTimeout(()=>listenTalkTurn(),250);
+ };
+ try{talkRecognition.start();}catch(e){talkRecognizerStarting=false;setTimeout(()=>{if(talkModeActive&&!talkProcessing)listenTalkTurn()},500);}
 }
 function speakTalkReply(text){
  if(!talkModeActive)return;
- speakMohammad(text,()=>{setTalkStatus("আমি শুনছি…","listening");setTimeout(()=>listenTalkTurn(),500);});
+ talkProcessing=false;talkQuestionSubmitted=false;
+ speakMohammad(text,()=>{setTalkStatus("আমি শুনছি…","listening");if(!talkListening)listenTalkTurn();});
+ if(!talkListening)listenTalkTurn();
 }
 function sayGoodbye(){
- talkListening=false;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}
+ talkListening=false;talkProcessing=true;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}
  talkModeActive=true;
  const farewell=lang==="bn"?"ওয়া আলাইকুমুস সালাম। আল্লাহ হাফেজ! আবার কথা হবে, ইনশাআল্লাহ।":"Wa Alaikum Assalam. Goodbye! Talk to you again, InshaAllah.";
  speakMohammad(farewell,()=>closeTalk());
 }
-function stopTalk(){talkModeActive=false;talkListening=false;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}if(talkAudio){talkAudio.pause();talkAudio=null;}if("speechSynthesis"in window)window.speechSynthesis.cancel();setTalkStatus(lang==="bn"?"কথোপকথন শেষ":"Conversation ended");}
+function stopTalk(){talkModeActive=false;talkListening=false;talkProcessing=false;talkRecognizerStarting=false;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}if(talkAudio){talkAudio.pause();talkAudio=null;}if("speechSynthesis"in window)window.speechSynthesis.cancel();setTalkStatus(lang==="bn"?"কথোপকথন শেষ":"Conversation ended");}
 $("#openTalk").addEventListener("click",openTalk);
+$("#endTalk").addEventListener("click",closeTalk);
 
 $("#chatForm").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -232,7 +255,7 @@ $("#chatForm").addEventListener("submit",async e=>{
   } catch(error) {
     const errorText=error.name==="AbortError"?(lang==="bn"?"উত্তর আসতে বেশি সময় লাগছে। আবার চেষ্টা করুন।":"That took too long. Please try again."): (error.message|| (lang==="bn"?"দুঃখিত, এখন উত্তর দেওয়া যাচ্ছে না।":"Sorry, I could not answer right now."));
     if(pending)pending.lastChild.textContent=errorText;
-    if(inTalkMode&&talkModeActive){$("#talkTranscript").textContent=errorText;setTalkStatus("উত্তর পাওয়া যায়নি");}
+    if(inTalkMode&&talkModeActive){talkProcessing=false;$("#talkTranscript").textContent=errorText;setTalkStatus("উত্তর পাওয়া যায়নি");setTimeout(()=>{if(talkModeActive)listenTalkTurn()},300);}
     conversation.pop();
   } finally {
     $("#prompt").disabled=false;$(".send").disabled=false;$("#attachImage").disabled=false;if(imageFile)clearImage();$("#prompt").focus();
