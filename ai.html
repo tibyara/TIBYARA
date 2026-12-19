@@ -158,8 +158,8 @@ async function speakMohammad(text,next){
   try{
    setTalkStatus("মোহাম্মদ বাংলা কণ্ঠে কথা বলছে…","speaking");
    let audioBlob;
-   if(text===talkGreetingText && talkGreetingBlobPromise){audioBlob=await talkGreetingBlobPromise;}
-   else {
+   if(text===talkGreetingText && talkGreetingBlobPromise)audioBlob=await talkGreetingBlobPromise;
+   if(!audioBlob){
     const response=await fetch(AI_ENDPOINT+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:prepareBengaliSpeech(text)})});
     if(!response.ok){let message="বাংলা ভয়েস তৈরি করা যায়নি।";try{const data=await response.json();if(data.error)message=data.error;}catch(e){}throw new Error(message);}
     audioBlob=await response.blob();
