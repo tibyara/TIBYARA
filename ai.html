@@ -191,7 +191,7 @@ function listenTalkTurn(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){setTalkStatus("ভয়েস কথোপকথনের জন্য Chrome ব্যবহার করুন।");return;}
  talkRecognizerStarting=true;
- talkRecognition=new SR();talkRecognition.lang="bn-BD";talkRecognition.interimResults=true;talkRecognition.continuous=true;talkRecognition.maxAlternatives=1;
+ talkRecognition=new SR();talkRecognition.lang="bn-BD";talkRecognition.interimResults=true;talkRecognition.continuous=false;talkRecognition.maxAlternatives=1;
  talkPendingText="";talkQuestionSubmitted=false;
  talkRecognition.onstart=()=>{talkRecognizerStarting=false;talkListening=true;if(!talkAudio&&!talkProcessing)setTalkStatus("শুনছি… কথা বলুন","listening");};
  talkRecognition.onresult=e=>{
@@ -202,7 +202,7 @@ function listenTalkTurn(){
    else talkPendingText=words;
   }
   if(finalWords.trim()){
-   const combined=(talkPendingText+" "+finalWords).trim();
+   const combined=finalWords.trim();
    talkPendingText="";
    submitTalkQuestion(combined);
   }else if(talkPendingText.trim())$("#talkTranscript").textContent=talkPendingText;
@@ -219,9 +219,15 @@ function listenTalkTurn(){
 }
 function speakTalkReply(text){
  if(!talkModeActive)return;
- talkProcessing=false;talkQuestionSubmitted=false;
- speakMohammad(text,()=>{setTalkStatus("আমি শুনছি…","listening");if(!talkListening)listenTalkTurn();});
- if(!talkListening)listenTalkTurn();
+ talkProcessing=true;
+ talkQuestionSubmitted=false;
+ if(talkRecognition){try{talkRecognition.stop()}catch(e){}}
+ speakMohammad(text,()=>{
+  if(!talkModeActive)return;
+  talkProcessing=false;
+  setTalkStatus("শুনছি… কথা বলুন","listening");
+  listenTalkTurn();
+ });
 }
 function sayGoodbye(){
  talkListening=false;talkProcessing=true;if(talkRecognition){try{talkRecognition.stop()}catch(e){}}
@@ -244,7 +250,7 @@ $("#chatForm").addEventListener("submit",async e=>{
   const pending=inTalkMode?null:addMessage("ai",lang==="bn"?"উত্তর তৈরি হচ্ছে…":"Thinking…");
   try {
     if(!AI_ENDPOINT.startsWith("https://")) throw new Error(lang==="bn"?"AI সার্ভার এখনো যুক্ত হয়নি। Cloudflare Worker একবার Deploy করে তার URL বসাতে হবে।":"The AI server is not connected yet. Deploy the Cloudflare Worker and add its URL first.");
-    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),35000);
+    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),90000);
     let response;try{response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:conversation.slice(-8),image:imageFile?await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(imageFile);}):null}),signal:controller.signal});}finally{clearTimeout(timeout)}
     const data=await response.json();
     if(!response.ok) throw new Error(data.error||"Request failed");
