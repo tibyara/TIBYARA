@@ -48,6 +48,47 @@ export default {
       });
     }
 
+    const url = new URL(request.url);
+    if (url.pathname === "/tts") {
+      if (request.method !== "POST") return json({ error: "Method not allowed." }, 405, ALLOWED_ORIGIN);
+      if (!env.SONEX_API_KEY) return json({ error: "বাংলা ভয়েস সার্ভারের API key সেট করা নেই।" }, 503, ALLOWED_ORIGIN);
+      try {
+        const body = await request.json();
+        const text = typeof body.text === "string" ? body.text.trim() : "";
+        if (!text || text.length > 5000) return json({ error: "Speech text must be between 1 and 5,000 characters." }, 400, ALLOWED_ORIGIN);
+        const auth = { Authorization: "Bearer " + env.SONEX_API_KEY };
+        const voicesResponse = await fetch("https://api.sonexlabs.com/v1/voices", { headers: auth });
+        if (!voicesResponse.ok) return json({ error: "Sonex voice list could not be loaded. Check the API key." }, 502, ALLOWED_ORIGIN);
+        const voiceData = await voicesResponse.json();
+        const voices = Array.isArray(voiceData) ? voiceData : (voiceData.voices || voiceData.data || []);
+        const bengaliMale = voices.filter(v => {
+          const language = [v.language, ...(Array.isArray(v.languages) ? v.languages : [])].join(" ").toLowerCase();
+          return language.includes("bengali") && String(v.gender || "").toLowerCase() === "male";
+        });
+        const selectedVoice = bengaliMale.find(v => /arindam/i.test(String(v.name || ""))) || bengaliMale[0];
+        if (!selectedVoice || !selectedVoice.id) return json({ error: "Sonex workspace-এ Bengali male voice পাওয়া যায়নি।" }, 404, ALLOWED_ORIGIN);
+        const speechResponse = await fetch("https://api.sonexlabs.com/v1/speech", {
+          method: "POST",
+          headers: { ...auth, "Content-Type": "application/json" },
+          body: JSON.stringify({ text, voice_id: selectedVoice.id, language: "auto", speed: 0.92, output_format: "mp3", sample_rate: 24000 })
+        });
+        if (!speechResponse.ok) {
+          const detail = await speechResponse.text();
+          return json({ error: "Sonex speech generation failed (" + speechResponse.status + "). " + detail.slice(0, 240) }, 502, ALLOWED_ORIGIN);
+        }
+        const headers = new Headers({
+          "content-type": "audio/mpeg", "cache-control": "no-store",
+          "access-control-allow-origin": ALLOWED_ORIGIN,
+          "access-control-allow-methods": "POST, OPTIONS",
+          "access-control-allow-headers": "Content-Type", "vary": "Origin",
+          "x-tts-voice": String(selectedVoice.name || "Bengali male")
+        });
+        return new Response(speechResponse.body, { status: 200, headers });
+      } catch (error) {
+        return json({ error: "বাংলা ভয়েস তৈরি করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।" }, 503, ALLOWED_ORIGIN);
+      }
+    }
+
     if (request.method !== "POST") {
       return json({ error: "Method not allowed." }, 405, ALLOWED_ORIGIN);
     }
