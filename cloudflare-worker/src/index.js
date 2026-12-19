@@ -58,7 +58,14 @@ export default {
         const text = typeof body.text === "string" ? body.text.trim() : "";
         if (!text || text.length > 5000) return json({ error: "Speech text must be between 1 and 5,000 characters." }, 400, ALLOWED_ORIGIN);
         const auth = { Authorization: "Bearer " + env.SONEX_API_KEY };
-        if (!sonexVoicePromise) {
+        if (env.SONEX_VOICE_ID) {
+          // A user-cloned, Bangladesh-accented Bengali voice can be selected
+          // without changing website code or exposing the Sonex API key.
+          sonexVoicePromise = Promise.resolve({
+            id: String(env.SONEX_VOICE_ID).trim(),
+            name: "Custom Bengali voice"
+          });
+        } else if (!sonexVoicePromise) {
           sonexVoicePromise = (async () => {
             const voicesResponse = await fetch("https://api.sonexlabs.com/v1/voices", { headers: auth });
             if (!voicesResponse.ok) throw new Error("Sonex voice list unavailable");
