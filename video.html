@@ -1,4 +1,17 @@
-<!DOCTYPE html>
-<link rel="stylesheet" href="./assets/soft-green-glow.css?v=1">
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ভিডিও নাশিদ | TIBYARA</title>
+<script>
+const params = new URLSearchParams(location.search);
+const category = params.get("category") === "ar" ? "ar" : "bn";
+location.replace("./nasheed.html?category=" + encodeURIComponent(category) + "&format=video");
+</script>
 </head>
-<body><iframe id="nasheedPage" title="Video Nasheeds" allow="autoplay; fullscreen"></iframe><script>const p=new URLSearchParams(location.search);const c=p.get("category")==="ar"?"ar":"bn";document.getElementById("nasheedPage").src="./nasheed.html?category="+c+"&format=video";</script></body></html>
+<body>
+<p>নাশিদ প্লেয়ার খোলা হচ্ছে…</p>
+</body>
+</html>
