@@ -103,6 +103,62 @@ body.dark .lecture-emblem{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 18
  .lecture-card:hover{transform:translateY(-5px);box-shadow:0 24px 52px rgba(39,47,60,.17),inset 0 1px 0 rgba(255,255,255,.95)}
 }
 
+
+/* TIBYARA LIGHT SAGE MEDIA PLAYER — refreshed audio/video experience */
+.lecture-player-overlay{
+ background:rgba(27,48,38,.48);
+ backdrop-filter:blur(16px) saturate(125%);
+}
+.lecture-player-shell{
+ border:1px solid rgba(115,151,124,.32);
+ border-radius:28px;
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(220,237,222,.88),transparent 48%),
+  linear-gradient(145deg,#fbfdf9 0%,#f1f7f0 58%,#e8f1e8 100%);
+ color:#203b2c;
+ box-shadow:0 30px 90px rgba(20,48,31,.28),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.lecture-player-brand{border-bottom:1px solid rgba(93,130,101,.2)}
+.lecture-player-brand strong{color:#244c35}
+.lecture-player-brand strong span{color:#789b7d}
+.lecture-player-brand small{color:#718777}
+.lecture-player-close{
+ border:1px solid #cbdccc;
+ background:rgba(255,255,255,.78);
+ color:#315b3e;
+ box-shadow:0 5px 16px rgba(40,76,48,.09);
+ transition:transform .2s,background .2s;
+}
+.lecture-player-close:hover{transform:rotate(90deg);background:#e4f0e4}
+.lecture-player-heading small{color:#78947c}
+.lecture-player-heading h2{color:#203b2c}
+.lecture-player-heading p{color:#718477}
+.lecture-player-stage{
+ padding:12px;
+ border:1px solid #d5e3d5;
+ border-radius:20px;
+ background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(231,242,231,.86));
+ box-shadow:0 14px 34px rgba(42,76,48,.10),inset 0 1px 0 #fff;
+}
+.lecture-player-stage audio{
+ display:block;width:100%;margin:16px 0;
+ accent-color:#668d70;
+ border-radius:14px;
+}
+.lecture-player-stage video,.lecture-player-stage iframe{
+ display:block;width:100%;max-height:calc(100dvh - 270px);
+ aspect-ratio:16/9;border:1px solid rgba(120,151,124,.22);
+ border-radius:15px;background:#142019;object-fit:contain;
+ box-shadow:0 10px 28px rgba(17,37,23,.16);
+}
+.lecture-player-footer{color:#78907d}
+@media(max-width:600px){
+ .lecture-player-overlay{padding:10px}
+ .lecture-player-shell{padding:18px 13px;border-radius:22px}
+ .lecture-player-stage{padding:7px;border-radius:15px}
+ .lecture-player-stage video,.lecture-player-stage iframe{border-radius:11px}
+}
+
 </style>
 <link rel="stylesheet" href="./assets/soft-green-glow.css?v=1">
 </head><body><header><div class="container nav"><a href="./index.html" class="logo">TIBY<span>ARA</span></a><div class="actions"><a class="control" href="./index.html" id="homeBtn">← হোম</a><button class="control" id="langBtn">English</button><button class="control" id="themeBtn" aria-label="Toggle theme">☾</button></div></div></header>
