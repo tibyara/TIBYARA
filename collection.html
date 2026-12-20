@@ -83,7 +83,7 @@
  }
  function render(){renderSaved();renderPlaylists()}
  $("collectionTabs").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll("#collectionTabs button").forEach(x=>x.classList.toggle("active",x===b));renderSaved()});
- $("playlistCreate").addEventListener("submit",e=>{e.preventDefault();const name=$("playlistName").value.trim();if(!name)return;const d=api.read();d.playlists=d.playlists||[];d.playlists.unshift({id:"pl-"+Date.now(),name,items:[]});api.write(d);$("playlistName").value="";renderPlaylists()});
+ $("playlistCreate").addEventListener("submit",e=>{e.preventDefault();const name=$("playlistName").value.trim();if(!name)return;const d=api.read();d.playlists=d.playlists||[];d.playlists.unshift({id:"pl-"+Date.now(),name,items:[]});api.write(d);$("playlistName").value="";render()});
  $("personalSavedGrid").addEventListener("click",e=>{const r=e.target.closest("[data-remove]");if(r){const d=api.read();d.saved=d.saved.filter(x=>x.id!==r.dataset.remove);api.write(d);render();return}});
  $("personalSavedGrid").addEventListener("change",e=>{const s=e.target.closest("[data-add-playlist]");if(!s||!s.value)return;const d=api.read(),p=d.playlists.find(x=>x.id===s.value);if(p&&!p.items.includes(s.dataset.addPlaylist))p.items.push(s.dataset.addPlaylist);api.write(d);s.value="";renderPlaylists()});
  $("playlistList").addEventListener("click",e=>{const b=e.target.closest("[data-delete-playlist]");if(!b)return;const d=api.read();d.playlists=d.playlists.filter(p=>p.id!==b.dataset.deletePlaylist);api.write(d);renderPlaylists()});
