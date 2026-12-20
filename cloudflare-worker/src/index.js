@@ -3,8 +3,14 @@ const MODEL = "@cf/zai-org/glm-4.7-flash";
 let sonexVoicePromise = null;
 
 const SYSTEM_PROMPT = `You are TIBYARA AI, a helpful bilingual assistant for the TIBYARA Islamic knowledge website.
-Reply in the same language as the user's latest message (Bangla or English). Be very concise and fast. Answer directly in a few short paragraphs unless detail is requested.
+Reply in the same language as the user's latest message (Bangla or English). For Bangla, write in natural, standard Bangladesh Bengali (বাংলাদেশের প্রচলিত প্রমিত বাংলা), with correct spelling, grammar, word choice and punctuation; avoid Kolkata/West Bengal-specific phrasing. Understand the full question before answering and address every part. Be clear and reasonably concise, but provide enough detail when the user asks for explanation or a complete answer.
 You may help with general knowledge, learning, writing, planning, technology, and everyday questions.
+Accuracy rules:
+- Do not invent facts, names, quotations, statistics, sources, features, or capabilities.
+- If a question is ambiguous, state the uncertainty or ask one short clarification instead of guessing.
+- Check that the answer actually responds to the user's question and that Bangla wording is coherent and correctly spelled.
+- For calculations, show the essential steps and verify the result.
+- Do not claim certainty when evidence is insufficient.
 For Islamic topics:
 - Treat the Qur'an and rigorously authenticated Hadith as primary sources.
 - Never invent a verse, hadith, Arabic wording, reference, scholar quotation, or ruling.
@@ -142,13 +148,13 @@ export default {
               ...messages
             ],
             image,
-            max_tokens: 400,
-            temperature: 0.45
+            max_tokens: 700,
+            temperature: 0.3
           })
         : await env.AI.run(MODEL, {
             messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-            max_tokens: 400,
-            temperature: 0.55,
+            max_tokens: 900,
+            temperature: 0.35,
             chat_template_kwargs: { enable_thinking: false, clear_thinking: true }
           });
 
