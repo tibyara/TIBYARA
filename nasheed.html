@@ -510,12 +510,23 @@ function changeAudioTrack(direction){
  openAudioPlayer(tracks[next]);
 }
 function openVideoPlayer(item){
+ document.getElementById("premiumVideo").dataset.autoPlaylist="true";
  const overlay=document.getElementById("videoPlayerOverlay"),video=document.getElementById("premiumVideo");
  document.getElementById("videoTrackTitle").textContent=item.title+(item.latin?" · "+item.latin:"");
  document.getElementById("videoTrackArtist").textContent=item.artist;
  video.pause();video.src=item.videoFile;video.load();overlay.hidden=false;document.body.style.overflow="hidden";
  video.play().catch(()=>{});
 }
+
+document.getElementById("premiumVideo").addEventListener("ended",()=>{
+ const video=document.getElementById("premiumVideo");
+ if(video.dataset.autoPlaylist!=="true"||!activeCategory)return;
+ const tracks=nasheeds[activeCategory].filter(item=>Boolean(item.videoFile));
+ const current=tracks.findIndex(item=>item.videoFile===video.currentSrc||item.videoFile===video.src);
+ if(current>=0&&current<tracks.length-1)openVideoPlayer(tracks[current+1]);
+ else{video.dataset.autoPlaylist="false";document.getElementById("videoTrackTitle").textContent=lang==="bn"?"প্লেলিস্ট শেষ":"Playlist finished";}
+});
+
 function closeVideoPlayer(){
  const overlay=document.getElementById("videoPlayerOverlay"),video=document.getElementById("premiumVideo");
  video.pause();video.removeAttribute("src");video.load();overlay.hidden=true;document.body.style.overflow="";
