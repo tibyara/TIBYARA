@@ -71,6 +71,10 @@ export default {
             if (!voicesResponse.ok) throw new Error("Sonex voice list unavailable");
             const voiceData = await voicesResponse.json();
             const voices = Array.isArray(voiceData) ? voiceData : (voiceData.voices || voiceData.data || []);
+            // Prefer the account's custom cloned voice named Mohammad.
+            // Custom clones may not expose the same language/gender metadata as platform voices.
+            const customMohammad = voices.find(v => /^(mohammad|muhammad)$/i.test(String(v.name || "").trim()));
+            if (customMohammad && customMohammad.id) return customMohammad;
             const bengaliMale = voices.filter(v => {
               const language = [v.language, ...(Array.isArray(v.languages) ? v.languages : [])].join(" ").toLowerCase();
               return language.includes("bengali") && String(v.gender || "").toLowerCase() === "male";
