@@ -220,3 +220,21 @@ a:focus-visible,button:focus-visible{outline:2px solid #c7aa67;outline-offset:3p
   .lecture-card,.chat-shell,.talk-panel{border-radius:16px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Light-first refinement: soft sage and champagne, not dark green */
+:root{--bg:#f1f5ef;--surface:#fbfaf4;--surface2:#eaf1e8;--paper:#fbfaf4;--text:#294436;--ink:#294436;--muted:#718075;--primary:#64896c;--primary2:#45694e;--green:#64896c;--green2:#e3eee2;--soft:#edf3e9;--mint:#e5eee3;--border:#dbe5d8;--line:#dbe5d8;--gold:#b99b5d;--sand:#f2eddf;--cream:#f7f4e9;--shadow:0 10px 28px rgba(51,82,59,.065);--tibyara-panel:linear-gradient(145deg,#fffef9,#edf3eb);--tibyara-strong:linear-gradient(135deg,#64896c,#789b7d)}
+html,body{background:#f1f5ef;color:#294436}
+body{background:radial-gradient(ellipse at 5% 0%,rgba(194,176,123,.10),transparent 34%),#f1f5ef}
+header,.topbar,.auth-top,.section-nav{background:linear-gradient(105deg,#e5eee3,#edf3e9 58%,#f5f1e5)!important;border-color:#d9e3d6!important;box-shadow:0 5px 18px rgba(51,82,59,.055)!important}
+.logo,.brand,.footer-logo{color:#315640!important}.logo span,.brand span,.footer-logo span{color:#ae9151!important}
+.navlinks,.top-actions,.navlinks a,.top-actions a{color:#567160!important}
+.control,.nav-btn,.tool-btn,.top-link,.icon-btn,.back,.back-link{color:#45664f!important;background:rgba(255,255,255,.72)!important;border:1px solid #d7e2d3!important;box-shadow:0 2px 8px rgba(51,82,59,.04)!important}
+.section-nav a{color:#597362!important}.section-nav a.active,.section-nav a:hover{color:#42664d!important;background:#dce9da!important;border-color:#d0ddcd!important}
+h1,h2,h3,h4{color:#294b37}
+.panel,.feature,.library,.workspace,.auth-card,.chat-shell,.talk-panel,.module,.category,.category-card,.book-card,.lecture-card,.feature-mini,.panel-card,.tool,.box,.reader,.surah-list,.entry,.item-row,.stat-card,.book-detail,.library-card,.profile-card,.content-card,.prayer-card,.tracker-card,.calendar-card,.goal-card,.journal-card,.quiz-card,.lesson-card,.settings-card,.section-card,.feature-card{background:linear-gradient(145deg,#fffef9,#edf3eb)!important;border-color:#dce6d9!important;box-shadow:0 9px 25px rgba(51,82,59,.055)!important}
+button.primary,button.primary-btn,.primary,.primary-book,.submit-btn,.send,.ask-button,.module-cta,.action-btn:not(.secondary):not(.danger),.btn:not(.secondary):not(.danger),.account-link.primary,.search-box button,.lecture-link,.talk-ask,.talk-launch,.talk-end{background:linear-gradient(120deg,#64896c,#789b7d)!important;color:#fff!important;border:1px solid #6b906f!important;box-shadow:0 5px 14px rgba(75,116,82,.13)!important}
+.secondary,.action-btn.secondary,.btn.secondary,.small-btn,.secondary-book,.secondary-btn,.tool-action,.copy,.back-button{background:linear-gradient(135deg,#edf3e9,#f8f5e9)!important;color:#45694e!important;border:1px solid #d9e4d5!important}
+input,textarea,select,.searchbox,.field input,.field textarea,.field select,.search-box input,.compose-box,.composer textarea{background:#fffef9!important;color:#294436!important;border-color:#d9e4d6!important}
+footer,.site-footer{background:linear-gradient(135deg,#e4eee2,#edf3e9 55%,#f4efdf)!important;color:#5d7463!important;border-color:#d9e3d6!important}
+footer a,.site-footer a{color:#52745b!important}footer h2,footer h3,.site-footer h2,.site-footer h3{color:#355a40!important}footer p,.site-footer p{color:#718075!important}
+/* The homepage About, Founder and Contact sections keep their existing custom design. */
