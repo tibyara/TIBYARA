@@ -92,6 +92,8 @@ header{
   border-radius:10px;
   padding:9px 12px;
 }
+.display-toggle{width:38px;height:38px;display:inline-grid;place-items:center;padding:0;font-size:18px;font-weight:800;border-radius:11px;color:var(--primary);}
+.display-toggle:hover{border-color:var(--gold);box-shadow:0 0 16px rgba(135,180,133,.18)}
 
 /* HERO */
 .hero{
@@ -110,9 +112,12 @@ header{
     url("./assets/Gemini_Generated_Image_dk0ilcdk0ilcdk0i.jpeg");
   background-position:center;
   background-size:cover;
+  isolation:isolate;
   padding:55px 7%;
 }
+.hero-wallpaper::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 8% 12%,rgba(151,202,145,.34),transparent 36%),radial-gradient(ellipse at 92% 88%,rgba(168,207,153,.29),transparent 39%),radial-gradient(ellipse at 50% 50%,rgba(108,158,111,.10),transparent 62%);mix-blend-mode:screen;}
 .hero-content{
+  position:relative;z-index:1;
   width:100%;
   max-width:790px;
   margin:auto;
@@ -1086,8 +1091,9 @@ function toggleLanguage(){
   document.getElementById("aiModeButton").setAttribute("aria-label",aiMode?(currentLanguage==="bn"?"AI মোড বন্ধ করুন":"Exit AI Mode"):(currentLanguage==="bn"?"AI মোড চালু করুন":"Enable AI Mode"));
   document.getElementById("searchModeLabel").textContent=data.searchModeLabel;
   document.getElementById("homeSearchCaption").textContent=data.searchCaption;
-  document.getElementById("languageBtn").textContent=
-    currentLanguage==="en"?"বাংলা":"English";
+  document.getElementById("languageBtn").textContent="文";
+  document.getElementById("languageBtn").setAttribute("aria-label",currentLanguage==="en"?"Switch to Bangla":"Switch to English");
+  document.getElementById("languageBtn").title=currentLanguage==="en"?"বাংলা":"English";
 
   document.documentElement.lang=currentLanguage;
   localStorage.setItem("tibyara-language",currentLanguage);
@@ -1098,6 +1104,7 @@ function toggleTheme(){
   const isDark=document.body.classList.contains("dark");
 
   document.getElementById("themeBtn").textContent=isDark?"☀":"☾";
+  document.getElementById("themeBtn").setAttribute("aria-label",isDark?"Switch to light mode":"Switch to dark mode");
   document.querySelector('meta[name="theme-color"]').content=
     isDark?"#101a16":"#f6f8f3";
 
@@ -1108,6 +1115,7 @@ function loadPreferences(){
   if(localStorage.getItem("tibyara-theme")==="dark"){
     document.body.classList.add("dark");
     document.getElementById("themeBtn").textContent="☀";
+    document.getElementById("themeBtn").setAttribute("aria-label","Switch to light mode");
     document.querySelector('meta[name="theme-color"]').content="#101a16";
   }
 
