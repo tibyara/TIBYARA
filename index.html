@@ -267,6 +267,18 @@ footer{
 }
 footer strong{color:var(--primary);font-size:19px}
 
+
+/* Founder profile and homepage contact details */
+.founder-card{display:flex;align-items:center;gap:18px;margin-top:16px;padding:22px 25px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:0 10px 28px rgba(34,65,47,.045)}
+.founder-avatar{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#e9f0e9,#d9e5d8);color:#315d49;font-size:23px;font-weight:800;border:1px solid var(--border)}
+.founder-copy{min-width:0}.founder-copy .founder-role{display:block;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1.5px;margin-bottom:4px}.founder-copy h3{font-size:18px;color:var(--primary);margin-bottom:4px}.founder-copy p{font-size:12px;line-height:1.7;color:var(--muted)}
+.contact-panel{margin-top:16px;padding:23px 25px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(125deg,rgba(233,240,233,.72),rgba(255,255,255,.82))}
+.contact-panel h3{font-size:17px;color:var(--primary);margin-bottom:6px}.contact-panel>p{font-size:12px;line-height:1.7;color:var(--muted);margin-bottom:15px}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px}.contact-link{display:inline-flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--primary);font-size:12px;font-weight:700;overflow-wrap:anywhere}.contact-link span{color:var(--gold);font-size:16px}
+.footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:11px}.footer-contact a{color:var(--muted);font-size:12px;overflow-wrap:anywhere}.footer-contact a:hover{color:var(--primary)}
+body.dark .founder-card,body.dark .contact-panel{background:rgba(31,49,39,.88)}body.dark .founder-avatar{background:#253a2e;color:#d5bc87}
+@media(max-width:760px){.founder-card{align-items:flex-start;padding:19px}.contact-panel{padding:20px}.contact-links{flex-direction:column;align-items:stretch}.contact-link{justify-content:flex-start}}
+
 /* RESPONSIVE */
 @media(max-width:850px){
   .navlinks{display:none}
@@ -817,6 +829,22 @@ body.dark .site-footer{background:linear-gradient(180deg,rgba(37,58,46,.55),rgba
       <article class="about-value"><span>02</span><h3 id="aboutValueTwoTitle">Practice every day</h3><p id="aboutValueTwoText">Use thoughtful tools to support remembrance, planning and learning habits.</p></article>
       <article class="about-value"><span>03</span><h3 id="aboutValueThreeTitle">A peaceful experience</h3><p id="aboutValueThreeText">A simple, welcoming place designed to help you focus on what matters.</p></article>
     </div>
+    <div class="founder-card">
+      <div class="founder-avatar" aria-hidden="true">MA</div>
+      <div class="founder-copy">
+        <span class="founder-role" id="founderRole">FOUNDER &amp; CREATOR</span>
+        <h3>MD Abdullah</h3>
+        <p id="founderText">Founder of TIBYARA, created to make beneficial Islamic knowledge and helpful digital resources easier to access.</p>
+      </div>
+    </div>
+    <div class="contact-panel" id="contact">
+      <h3 id="contactTitle">Contact TIBYARA</h3>
+      <p id="contactText">For feedback, suggestions or collaboration, feel free to get in touch.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:jubaeralmahmud52@gmail.com"><span aria-hidden="true">✉</span> jubaeralmahmud52@gmail.com</a>
+        <a class="contact-link" href="tel:+8801315488070"><span aria-hidden="true">☎</span> 01315488070</a>
+      </div>
+    </div>
     <div class="about-note"><span aria-hidden="true">❝</span><p id="aboutNote">Our aim is to make beneficial knowledge easier to explore. For religious rulings, verify important matters with qualified scholars and original sources.</p></div>
   </div>
 </section>
@@ -852,6 +880,14 @@ body.dark .site-footer{background:linear-gradient(180deg,rgba(37,58,46,.55),rgba
         <a href="#about" id="footerAbout">About TIBYARA</a>
         <a href="#explore" id="footerTop">Explore sections</a>
       </div>
+      <div class="footer-column">
+        <h3 id="footerContactTitle">Contact</h3>
+        <div class="footer-contact">
+          <a href="mailto:jubaeralmahmud52@gmail.com">jubaeralmahmud52@gmail.com</a>
+          <a href="tel:+8801315488070">01315488070</a>
+          <a href="#contact" id="footerContactLink">Send us a message</a>
+        </div>
+      </div>
     </div>
     <div class="footer-bottom">
       <span id="footerCopyright">© 2026 TIBYARA. All rights reserved.</span>
@@ -883,6 +919,9 @@ const translations = {
     aboutValueTwoTitle:"Practice every day",aboutValueTwoText:"Use thoughtful tools to support remembrance, planning and learning habits.",
     aboutValueThreeTitle:"A peaceful experience",aboutValueThreeText:"A simple, welcoming place designed to help you focus on what matters.",
     aboutNote:"Our aim is to make beneficial knowledge easier to explore. For religious rulings, verify important matters with qualified scholars and original sources.",
+    founderRole:"FOUNDER & CREATOR",founderText:"MD Abdullah founded TIBYARA to make beneficial Islamic knowledge and helpful digital resources easier to access.",
+    contactTitle:"Contact TIBYARA",contactText:"For feedback, suggestions or collaboration, feel free to get in touch.",
+    footerContactTitle:"Contact",footerContactLink:"Send us a message",
     footerText:"A World of Islamic Knowledge",footerDescription:"Explore • Learn • Reflect • Grow",
     footerExploreTitle:"Explore",footerQuran:"Al-Quran",footerNasheed:"Nasheed Library",footerBooks:"Islamic Books",footerDua:"Dua & Ayah",
     footerDiscoverTitle:"Discover",footerLectures:"Waz & Lectures",footerAI:"TIBYARA AI",footerTools:"Islamic Tools",footerCollection:"My Collection",
@@ -917,6 +956,9 @@ const translations = {
     aboutValueTwoTitle:"প্রতিদিন আমল করুন",aboutValueTwoText:"জিকির, পরিকল্পনা ও শেখার অভ্যাস গড়ে তুলতে প্রয়োজনীয় টুলস ব্যবহার করুন।",
     aboutValueThreeTitle:"শান্ত ও সহজ অভিজ্ঞতা",aboutValueThreeText:"গুরুত্বপূর্ণ বিষয়ের প্রতি মনোযোগ দিতে তৈরি একটি সহজ ও স্বাগতপূর্ণ জায়গা।",
     aboutNote:"উপকারী জ্ঞান সহজে খুঁজে পেতে সাহায্য করাই আমাদের লক্ষ্য। ধর্মীয় ফতোয়া বা গুরুত্বপূর্ণ বিষয়ে যোগ্য আলেম ও মূল তথ্যসূত্রের মাধ্যমে যাচাই করুন।",
+    founderRole:"প্রতিষ্ঠাতা ও নির্মাতা",founderText:"MD Abdullah উপকারী ইসলামিক জ্ঞান ও প্রয়োজনীয় ডিজিটাল সেবা সহজে সবার কাছে পৌঁছে দিতে TIBYARA তৈরি করেছেন।",
+    contactTitle:"যোগাযোগ করুন",contactText:"আপনার মতামত, পরামর্শ বা সহযোগিতার জন্য আমাদের সঙ্গে যোগাযোগ করুন।",
+    footerContactTitle:"যোগাযোগ",footerContactLink:"আমাদের লিখুন",
     footerText:"ইসলামিক জ্ঞানের এক বিশ্ব",footerDescription:"অন্বেষণ • শিক্ষা • চিন্তা • অগ্রগতি",
     footerExploreTitle:"অন্বেষণ",footerQuran:"আল-কুরআন",footerNasheed:"নাশিদ লাইব্রেরি",footerBooks:"ইসলামিক বই",footerDua:"দোয়া ও আয়াত",
     footerDiscoverTitle:"আরও জানুন",footerLectures:"ওয়াজ ও লেকচার",footerAI:"তিবিয়ারা এআই",footerTools:"ইসলামিক টুলস",footerCollection:"আমার সংগ্রহ",
