@@ -469,6 +469,7 @@ function showCategories(){
 }
 function openAudioPlayer(item){
  const overlay=document.getElementById("audioPlayerOverlay"),audio=document.getElementById("premiumAudio");
+ audio.dataset.autoPlaylist="true";
  document.getElementById("playerTrackTitle").textContent=item.title+(item.latin?" · "+item.latin:"");
  document.getElementById("playerTrackArtist").textContent=item.artist;
  audio.pause();audio.src=item.audio;audio.dataset.trackId=item.id;audio.load();overlay.hidden=false;document.body.style.overflow="hidden";
@@ -519,6 +520,16 @@ function closeVideoPlayer(){
  const overlay=document.getElementById("videoPlayerOverlay"),video=document.getElementById("premiumVideo");
  video.pause();video.removeAttribute("src");video.load();overlay.hidden=true;document.body.style.overflow="";
 }
+
+document.getElementById("premiumAudio").addEventListener("ended",()=>{
+ const audio=document.getElementById("premiumAudio");
+ if(audio.dataset.autoPlaylist!=="true"||!activeCategory)return;
+ const tracks=nasheeds[activeCategory].filter(item=>Boolean(item.audio));
+ const current=tracks.findIndex(item=>item.id===audio.dataset.trackId);
+ if(current>=0&&current<tracks.length-1)openAudioPlayer(tracks[current+1]);
+ else{document.getElementById("playerTrackTitle").textContent=lang==="bn"?"প্লেলিস্ট শেষ":"Playlist finished";audio.dataset.autoPlaylist="false";}
+});
+
 function closeAudioPlayer(){
  const overlay=document.getElementById("audioPlayerOverlay"),audio=document.getElementById("premiumAudio");
  audio.pause();audio.removeAttribute("src");audio.load();overlay.hidden=true;document.body.style.overflow="";
