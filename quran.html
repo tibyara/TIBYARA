@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<style>@font-face{font-family:"Amiri Quran";src:url("https://cdn.globalquran.com/fonts/AmiriQuran-Regular.ttf") format("truetype");font-display:swap}</style>
+<style>@font-face{font-family:"Amiri Quran";src:url("https://cdn.globalquran.com/fonts/AmiriQuran-Regular.ttf") format("truetype");font-display:swap}.quran-audio-player{margin:16px 0;padding:16px;border:1px solid var(--border);border-radius:15px;background:linear-gradient(135deg,var(--soft),var(--surface));display:grid;gap:10px}.quran-audio-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.quran-audio-head strong{font-size:14px}.quran-audio-head small{color:var(--muted);font-size:11px}.quran-audio-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.quran-audio-controls button{border:1px solid var(--border);background:var(--surface);color:var(--primary);border-radius:10px;padding:9px 13px;font-weight:800}.quran-audio-controls button.main{background:var(--primary);color:#fff;border-color:var(--primary)}.quran-audio-controls input{flex:1;min-width:100px;accent-color:var(--primary)}.quran-audio-status{font-size:11px;color:var(--muted)}.quran-audio-player[hidden]{display:none}@media(max-width:560px){.quran-audio-controls button{padding:9px 10px}}</style>
 <style>
 :root{--bg:#f6f8f3;--surface:#fff;--text:#193b30;--muted:#718078;--primary:#205b43;--soft:#e9f0e9;--border:#e5ebe5;--gold:#c4a66b;--shadow:0 12px 35px rgba(25,59,48,.06)}
 body.dark{--bg:#101a16;--surface:#192720;--text:#edf4ee;--muted:#aab9ae;--primary:#b5d3bc;--soft:#253a2e;--border:#304137;--gold:#d5bc87;--shadow:0 12px 35px rgba(0,0,0,.14)}
@@ -139,6 +139,7 @@ body.dark .basmala-heading small{color:#d7c18e}
 <span class="mode" id="translationMode">আরবি + বাংলা অর্থ</span>
 </div>
 <div class="reader-tools" aria-label="Font size controls"><span class="font-label" id="fontLabel">লেখার আকার</span><button class="font-btn" id="fontDecrease" type="button" aria-label="Decrease font size">A−</button><span class="font-size-value" id="fontSizeValue">100%</span><button class="font-btn" id="fontIncrease" type="button" aria-label="Increase font size">A+</button><button class="font-btn" id="fontReset" type="button">↺</button></div>
+<div class="quran-audio-player" id="quranAudioPanel" hidden><div class="quran-audio-head"><strong>কুরআন তিলাওয়াত · মিশারি আল-আফাসি</strong><small id="quranAudioTrack">সূরা নির্বাচন করুন</small></div><div class="quran-audio-controls"><button type="button" id="quranAudioPrev">⏮ আগের সূরা</button><button type="button" class="main" id="quranAudioToggle">▶ চালু</button><button type="button" id="quranAudioNext">পরের সূরা ⏭</button><input type="range" id="quranAudioProgress" min="0" max="1000" value="0" aria-label="অডিও অগ্রগতি"></div><div class="quran-audio-status" id="quranAudioStatus">একটি সূরা চালু করলে শেষ হলে পরের সূরা স্বয়ংক্রিয়ভাবে বাজবে।</div><audio id="quranAudio" preload="none"></audio></div>
 <div class="empty-state" id="readingContent"><div class="empty-icon">۞</div><h3 id="emptyTitle">আপনার পাঠ শুরু করুন</h3><p id="emptyText">বাম পাশের তালিকা থেকে একটি সূরা নির্বাচন করুন। আরবি সবসময় মূল অবস্থায় থাকবে এবং আপনার নির্বাচিত ভাষা অনুযায়ী অনুবাদ দেখানো হবে।</p></div>
 <div class="notice" id="accuracyNote">কুরআনের আরবি পাঠ ও অনুবাদ নির্ভুল ও নির্ভরযোগ্য উৎস থেকে যুক্ত করার কাজ পরবর্তী ধাপে করা হবে। আপাতত এটি পাঠ-ইন্টারফেসের প্রাথমিক সংস্করণ।</div>
 </section>
@@ -189,6 +190,7 @@ btn.addEventListener("click",()=>{
 document.querySelectorAll(".surah-item").forEach(x=>x.classList.remove("active"));
 btn.classList.add("active");
 selectedSurahNumber=s.number;
+qLoadAudio(s.number,false);
 $("readerHeading").textContent=localName;
 $("readerSub").textContent=type+" • "+s.numberOfAyahs.toLocaleString(lang==="bn"?"bn-BD":"en-US")+" "+t.ayah+" • "+number;
 loadSurahVerses(s);
@@ -196,6 +198,29 @@ loadSurahVerses(s);
 list.appendChild(btn);
 });
 }
+
+
+const qAudio=$("quranAudio"),qPanel=$("quranAudioPanel");
+let qAutoAdvance=true;
+function qName(number){const item=surahs.find(s=>s.number===number);return item?(lang==="bn"?bnNames[number-1]:item.englishName):"Surah "+number;}
+function qLoadAudio(number,autoplay=true){
+ if(number<1||number>114)return;
+ selectedSurahNumber=number;
+ qPanel.hidden=false;
+ $("quranAudioTrack").textContent=number+". "+qName(number);
+ $("quranAudioStatus").textContent="সূরা "+qName(number)+" চালু হচ্ছে…";
+ qAudio.src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/"+number+".mp3";
+ qAudio.load();
+ if(autoplay)qAudio.play().then(()=>{$("quranAudioToggle").textContent="Ⅱ বিরতি";$("quranAudioStatus").textContent="শেষ হলে পরের সূরা নিজে থেকেই চালু হবে।"}).catch(()=>{$("quranAudioStatus").textContent="অডিও চালাতে প্লে বাটনে চাপ দিন।";$("quranAudioToggle").textContent="▶ চালু";});
+}
+$("quranAudioToggle").addEventListener("click",()=>{if(!qAudio.src){if(selectedSurahNumber)qLoadAudio(selectedSurahNumber,true);return;}if(qAudio.paused)qAudio.play().then(()=>$("quranAudioToggle").textContent="Ⅱ বিরতি").catch(()=>{});else qAudio.pause();});
+$("quranAudioPrev").addEventListener("click",()=>qLoadAudio(Math.max(1,(selectedSurahNumber||1)-1),true));
+$("quranAudioNext").addEventListener("click",()=>qLoadAudio(Math.min(114,(selectedSurahNumber||1)+1),true));
+qAudio.addEventListener("ended",()=>{if(qAutoAdvance&&selectedSurahNumber<114)qLoadAudio(selectedSurahNumber+1,true);else{$("quranAudioToggle").textContent="▶ আবার চালু";$("quranAudioStatus").textContent="শেষ সূরা সম্পন্ন হয়েছে।";}});
+qAudio.addEventListener("play",()=>$("quranAudioToggle").textContent="Ⅱ বিরতি");
+qAudio.addEventListener("pause",()=>$("quranAudioToggle").textContent="▶ চালু");
+qAudio.addEventListener("timeupdate",()=>{if(qAudio.duration)$("quranAudioProgress").value=Math.round(qAudio.currentTime/qAudio.duration*1000)});
+$("quranAudioProgress").addEventListener("input",e=>{if(qAudio.duration)qAudio.currentTime=qAudio.duration*Number(e.target.value)/1000;});
 
 function showReaderMessage(kind,message){
 const box=document.createElement("div");box.className=kind==="error"?"reader-error":"reader-loading";box.textContent=message;
@@ -278,7 +303,7 @@ surahs=payload.data;
 renderSurahs($("surahSearch").value);
 }catch(error){$("surahList").textContent=copy[lang].error;}
 }
-$("languageBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);setText();renderSurahs($("surahSearch").value);if(selectedSurahNumber){const chosen=surahs.find(s=>s.number===selectedSurahNumber);if(chosen){$("readerHeading").textContent=lang==="bn"?bnNames[chosen.number-1]:chosen.englishName;loadSurahVerses(chosen);}}});
+$("languageBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);setText();renderSurahs($("surahSearch").value);if(selectedSurahNumber){const chosen=surahs.find(s=>s.number===selectedSurahNumber);if(chosen){$("readerHeading").textContent=lang==="bn"?bnNames[chosen.number-1]:chosen.englishName;loadSurahVerses(chosen);$("quranAudioTrack").textContent=selectedSurahNumber+". "+qName(selectedSurahNumber);}}});
 $("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");$("themeBtn").textContent=dark?"☀":"☾";localStorage.setItem("tibyara-theme",dark?"dark":"light");document.querySelector('meta[name="theme-color"]').content=dark?"#101a16":"#f6f8f3"});
 $("surahSearch").addEventListener("input",e=>renderSurahs(e.target.value));
 if(localStorage.getItem("tibyara-theme")==="dark"){$("themeBtn").textContent="☀";document.body.classList.add("dark");document.querySelector('meta[name="theme-color"]').content="#101a16"}
