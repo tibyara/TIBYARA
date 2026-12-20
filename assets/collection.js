@@ -14,7 +14,7 @@ function categoryFor(card){
  return "other";
 }
 function getItem(card){
- const cat=categoryFor(card),title=card.querySelector("h3")?.innerText?.trim()||card.querySelector(".nasheed-title")?.innerText?.trim()||"সংরক্ষিত কনটেন্ট";
+ const cat=categoryFor(card),title=card.querySelector("h3")?.innerText?.trim()||card.querySelector(".nasheed-title")?.innerText?.trim()||card.querySelector(".meaning")?.innerText?.trim()||card.querySelector(".verse-translation")?.innerText?.trim()||"সংরক্ষিত কনটেন্ট";
  const artist=card.querySelector(".lecture-speaker,.artist-credit,.book-author")?.innerText?.trim()||"";
  let url="",kind="page";
  if(cat==="waz_bn"){url=card.querySelector("[data-lecture-player]")?.dataset.lecturePlayer||"";kind=/youtube|\.mp4|\.webm/i.test(url)?"video":"audio";}
@@ -35,10 +35,10 @@ function actionButtons(card){
  card.appendChild(wrap);
 }
 function decorate(){
- document.querySelectorAll(".lecture-card,.nasheed-list-card,.book-card,.verse-card,.entry-card").forEach(actionButtons);
+ document.querySelectorAll(".lecture-card,.nasheed-list-card,.book-card,.verse-card,.entry,.entry-card").forEach(actionButtons);
 }
 function addCss(){if(document.getElementById("tc-style"))return;const s=document.createElement("style");s.id="tc-style";s.textContent='.tc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.tc-actions button{border:1px solid var(--border,#e5ebe5);border-radius:10px;padding:8px 12px;background:var(--soft,#e9f0e9);color:var(--primary,#205b43);font-size:12px;font-weight:700;cursor:pointer}.tc-actions button[aria-pressed=true]{background:var(--primary,#205b43);color:#fff;border-color:var(--primary,#205b43)}.tc-actions button:hover{border-color:var(--gold,#c4a66b)}';document.head.appendChild(s)}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-tc]");if(!b)return;const card=b.closest(".lecture-card,.nasheed-list-card,.book-card,.verse-card,.entry-card");if(!card)return;const item=getItem(card),d=read(),field=b.dataset.tc==="like"?"liked":"saved",i=d[field].findIndex(x=>x.id===item.id);if(i>=0)d[field].splice(i,1);else d[field].unshift(item);write(d);b.setAttribute("aria-pressed",String(i<0));b.textContent=field==="saved"?(i<0?"✓ সংরক্ষিত":"＋ সেভ"):(i<0?"♥ লাইকড":"♡ লাইক")});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tc]");if(!b)return;const card=b.closest(".lecture-card,.nasheed-list-card,.book-card,.verse-card,.entry,.entry-card");if(!card)return;const item=getItem(card),d=read(),field=b.dataset.tc==="like"?"liked":"saved",i=d[field].findIndex(x=>x.id===item.id);if(i>=0)d[field].splice(i,1);else d[field].unshift(item);write(d);b.setAttribute("aria-pressed",String(i<0));b.textContent=field==="saved"?(i<0?"✓ সংরক্ষিত":"＋ সেভ"):(i<0?"♥ লাইকড":"♡ লাইক")});
 window.TIBYARACollection={read,write,labels,refresh:decorate};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{addCss();decorate()});else{addCss();decorate()}
 new MutationObserver(()=>decorate()).observe(document.documentElement,{childList:true,subtree:true});
