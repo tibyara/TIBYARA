@@ -457,8 +457,8 @@ function openCategory(category){
 }
 function openFormat(format){
  if(!activeCategory)return;
- const page=format==="audio"?"audio.html":"video.html";
- window.location.href=page+"?category="+encodeURIComponent(activeCategory);
+ const target="./nasheed.html?category="+encodeURIComponent(activeCategory)+"&format="+encodeURIComponent(format);
+ window.location.href=target;
 }
 function showFormats(){
  document.getElementById("categoryLibrary").hidden=true;document.getElementById("formatGrid").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
