@@ -223,10 +223,13 @@ function listenTalkTurn(){
  recognition.onresult=e=>{
   let finalText="",interimText="";
   for(let i=0;i<e.results.length;i++){
-   const result=e.results[i],spoken=result[0]&&result[0].transcript?result[0].transcript.trim():"";
-   if(!spoken)continue;if(result.isFinal)finalText+=spoken+" ";else interimText+=spoken+" ";
+   const result=e.results[i];let best=result[0];
+   for(let j=1;j<result.length;j++){if((result[j].confidence||0)>(best.confidence||0))best=result[j];}
+   const spoken=best&&best.transcript?best.transcript.trim():"";
+   if(!spoken)continue;
+   if(result.isFinal)finalText+=spoken+" ";else interimText+=spoken+" ";
   }
-  const combined=(finalText+interimText).trim();
+  const combined=(finalText+" "+interimText).replace(/\s+/g," ").trim();
   if(combined){talkPendingText=combined;$("#talkTranscript").textContent=combined;
    if(talkSilenceTimer)clearTimeout(talkSilenceTimer);
    talkSilenceTimer=setTimeout(()=>{const finished=talkPendingText.trim();talkSilenceTimer=null;if(finished&&!talkQuestionSubmitted)submitTalkQuestion(finished);},3000);
@@ -295,8 +298,8 @@ $("#chatForm").addEventListener("submit",async e=>{
   const pending=inTalkMode?null:addMessage("ai",lang==="bn"?"উত্তর তৈরি হচ্ছে…":"Thinking…");
   try {
     if(!AI_ENDPOINT.startsWith("https://")) throw new Error(lang==="bn"?"AI সার্ভার এখনো যুক্ত হয়নি। Cloudflare Worker একবার Deploy করে তার URL বসাতে হবে।":"The AI server is not connected yet. Deploy the Cloudflare Worker and add its URL first.");
-    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),90000);
-    let response;try{response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:conversation.slice(-8),image:imageFile?await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(imageFile);}):null}),signal:controller.signal});}finally{clearTimeout(timeout)}
+    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),45000);
+    let response;try{response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:conversation.slice(-8),mode:inTalkMode?"talk":"chat",image:imageFile?await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(imageFile);}):null}),signal:controller.signal});}finally{clearTimeout(timeout)}
     const data=await response.json();
     if(!response.ok) throw new Error(data.error||"Request failed");
     if(pending)pending.lastChild.textContent=data.answer;
