@@ -164,22 +164,33 @@ function speakBrowserFallback(text,next){
  synth.speak(utterance);
 }
 async function speakMohammad(text,next){
- if(talkAudio){talkAudio.pause();talkAudio=null;}
+ if(talkAudio){try{talkAudio.pause();}catch(e){}talkAudio=null;}
  if(/[\u0980-\u09FF]/.test(text)){
+  let audioUrl=null;
   try{
    setTalkStatus("মোহাম্মদ বাংলা কণ্ঠে কথা বলছে…","speaking");
-   let audioBlob=text===talkGreetingText&&talkGreetingBlobPromise?await talkGreetingBlobPromise:null;
-   if(!audioBlob){
-    const response=await fetch(AI_ENDPOINT+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:prepareBengaliSpeech(text)})});
-    if(!response.ok)throw new Error("TTS request failed");
-    audioBlob=await response.blob();
-   }
+   // Do not wait on a page-load prefetch: it can remain pending and block both
+   // the greeting and the start of listening. Give each TTS request a firm limit.
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),10000);
+   let response;
+   try{
+    response=await fetch(AI_ENDPOINT+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:prepareBengaliSpeech(text)}),signal:controller.signal});
+   }finally{clearTimeout(timeout);}
+   if(!response.ok)throw new Error("TTS request failed: "+response.status);
+   const audioBlob=await response.blob();
    if(!audioBlob||!audioBlob.size)throw new Error("Empty speech audio");
-   const audioUrl=URL.createObjectURL(audioBlob);talkAudio=new Audio(audioUrl);
-   talkAudio.onended=()=>{URL.revokeObjectURL(audioUrl);talkAudio=null;if(next&&talkModeActive)next();};
-   talkAudio.onerror=()=>{URL.revokeObjectURL(audioUrl);talkAudio=null;speakBrowserFallback(prepareBengaliSpeech(text),next);};
-   await talkAudio.play();
-  }catch(error){setTalkStatus("বাংলা ভয়েসে সমস্যা—বিকল্প কণ্ঠ চালু হচ্ছে…");speakBrowserFallback(prepareBengaliSpeech(text),next);}
+   audioUrl=URL.createObjectURL(audioBlob);
+   const audio=new Audio(audioUrl);talkAudio=audio;
+   audio.onended=()=>{URL.revokeObjectURL(audioUrl);if(talkAudio===audio)talkAudio=null;if(next&&talkModeActive)next();};
+   audio.onerror=()=>{URL.revokeObjectURL(audioUrl);if(talkAudio===audio)talkAudio=null;speakBrowserFallback(prepareBengaliSpeech(text),next);};
+   await audio.play();
+  }catch(error){
+   if(audioUrl)URL.revokeObjectURL(audioUrl);
+   talkAudio=null;
+   setTalkStatus("বাংলা ভয়েসে সমস্যা—বিকল্প কণ্ঠ চালু হচ্ছে…");
+   speakBrowserFallback(prepareBengaliSpeech(text),next);
+  }
   return;
  }
  speakBrowserFallback(text,next);
@@ -317,10 +328,8 @@ $("#chatForm").addEventListener("submit",async e=>{
   }
 });
 $("#year").textContent=new Date().getFullYear();setLang(lang);setTheme();
-// Prepare the Bengali greeting before Talk is opened, so the first greeting can play without waiting for TTS generation.
-talkGreetingBlobPromise=fetch(AI_ENDPOINT+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:prepareBengaliSpeech(talkGreetingText)})})
- .then(response=>{if(!response.ok)throw new Error("Greeting TTS unavailable");return response.blob();})
- .catch(()=>null);
+// Greeting audio is requested only after the user opens Talk. This avoids a
+// stalled background prefetch preventing the greeting and microphone flow.
 const initialQuestion=new URLSearchParams(location.search).get("q");
 if(initialQuestion){$("#prompt").value=initialQuestion;history.replaceState(null,"",location.pathname);$("#chatForm").requestSubmit();}
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}));
