@@ -19,8 +19,7 @@ function getItem(card){
  let url="",kind="page";
  if(cat==="waz_bn"){url=card.querySelector("[data-lecture-player]")?.dataset.lecturePlayer||"";kind=/youtube|\.mp4|\.webm/i.test(url)?"video":"audio";}
  else if(cat==="nasheed_bn"||cat==="arabic_audio"||cat==="arabic_video"){
-  const id=card.dataset.nasheedId;const item=(window.nasheeds?.[window.activeCategory]||[]).find(x=>String(x.id)===String(id));
-  if(item){url=cat==="arabic_audio"||cat==="nasheed_bn"?(item.audio||""):(item.videoFile||("https://www.youtube-nocookie.com/embed/"+item.video));kind=cat.endsWith("audio")?"audio":"video";}
+  url=card.dataset.collectionUrl||"";kind=card.dataset.collectionKind||(cat.endsWith("audio")?"audio":"video");
  }else if(cat==="book"){url=card.querySelector("a[href]")?.getAttribute("href")||"books.html";}
  else if(cat==="quran"){url=location.href;kind="reading";}
  else if(cat==="dua"){url=location.href;kind="reading";}
