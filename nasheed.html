@@ -534,7 +534,7 @@ function cardMarkup(item,index,category){
  const play=lang==="bn"?"▶ নাশিদ দেখুন (ভিডিও)":"▶ Watch Nasheed (Video)";
  const audio=lang==="bn"?"অডিও চালান":"Play Audio";
  const frameTitle=(item.latin||item.title).replace(/"/g,"");
- return '<article class="video-card nasheed-list-card" data-nasheed-id="'+item.id+'">'+
+ return '<article class="video-card nasheed-list-card" data-nasheed-id="'+item.id+'" data-collection-url="'+(activeFormat==="audio"?(item.audio||""):(item.videoFile||("https://www.youtube-nocookie.com/embed/"+item.video)))+'" data-collection-kind="'+(activeFormat==="audio"?"audio":"video")+'">'+
   '<div class="cover-art '+(isArabic?"cover-arabic":"cover-bangla")+'"><span class="cover-brand">TIBYARA</span>'+
   '<span class="cover-ornament botanical-emblem" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M60 96 C58 74 62 48 60 22 M60 70 C43 68 31 57 25 43 C42 43 54 52 60 70 M60 56 C76 54 88 43 94 29 C77 29 66 39 60 56 M59 83 C45 82 35 75 29 64 C43 63 53 70 59 83 M61 83 C75 82 85 75 91 64 C77 63 67 70 61 83" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 22 C55 16 56 10 60 6 C64 10 65 16 60 22Z" fill="currentColor"/></svg></span>'+
   '<span class="cover-language">'+(isArabic?"ARABIC / URDU NASHEED":"BANGLA NASHEED")+'</span><span class="cover-index">'+String(index+1).padStart(2,"0")+'</span></div>'+
