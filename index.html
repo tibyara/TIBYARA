@@ -618,6 +618,38 @@ body.dark .hero-wallpaper{
 }
 .home-ai-search .voice-search-button.listening{animation:voicePulse 1s ease-in-out infinite!important}
 @keyframes voicePulse{0%,100%{box-shadow:0 0 0 0 rgba(75,132,104,.24)!important}50%{box-shadow:0 0 0 7px rgba(75,132,104,.08)!important}}
+
+/* Premium About and footer */
+.about-section{padding-top:48px;padding-bottom:64px}
+.about-heading{max-width:720px;margin:0 auto 28px;text-align:center}
+.about-eyebrow{display:inline-block;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2.5px;margin-bottom:10px}
+.about-heading h2{font-size:clamp(27px,4vw,36px);color:var(--primary);margin-bottom:9px}
+.about-heading p{color:var(--muted);font-size:15px;line-height:1.8}
+.about-intro{display:flex;align-items:center;gap:22px;padding:28px 30px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(125deg,rgba(255,255,255,.86),rgba(233,240,233,.72));box-shadow:0 14px 38px rgba(34,65,47,.06)}
+.about-mark{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:18px;background:var(--soft);color:var(--gold);font-size:30px;border:1px solid var(--border)}
+.about-intro h3{font-size:20px;line-height:1.5;color:var(--primary);margin-bottom:7px}
+.about-intro p,.about-value p,.about-note p{color:var(--muted);font-size:13px;line-height:1.85}
+.about-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:16px}
+.about-value{padding:22px;border:1px solid var(--border);border-radius:17px;background:var(--surface);box-shadow:0 10px 28px rgba(34,65,47,.045)}
+.about-value>span{display:inline-flex;margin-bottom:14px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.5px}
+.about-value h3{font-size:15px;color:var(--primary);margin-bottom:7px}
+.about-note{display:flex;gap:13px;align-items:flex-start;margin-top:16px;padding:17px 20px;border-left:3px solid var(--gold);border-radius:0 13px 13px 0;background:var(--soft)}
+.about-note>span{color:var(--gold);font-size:27px;line-height:1}
+.site-footer{margin-top:5px;padding:48px 0 20px;text-align:left;border-top:1px solid var(--border);background:linear-gradient(180deg,rgba(233,240,233,.48),rgba(255,255,255,.72))}
+.footer-main{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding-bottom:34px}
+.footer-logo{display:inline-block;color:var(--primary);font-size:25px;font-weight:800;letter-spacing:1.5px;margin-bottom:10px}
+.footer-logo span{color:var(--gold)}
+.footer-brand>p{color:var(--muted);font-size:13px;line-height:1.7}
+.footer-brand .footer-description{font-size:11px;margin-top:12px;letter-spacing:.5px}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+.footer-column h3{color:var(--primary);font-size:13px;margin-bottom:5px}
+.footer-column a{color:var(--muted);font-size:12px;transition:color .2s}
+.footer-column a:hover{color:var(--primary)}
+.footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
+body.dark .about-intro{background:linear-gradient(125deg,rgba(31,49,39,.92),rgba(37,58,46,.82))}
+body.dark .site-footer{background:linear-gradient(180deg,rgba(37,58,46,.55),rgba(16,26,22,.9))}
+@media(max-width:760px){.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}.footer-brand{grid-column:1/-1}.about-values{grid-template-columns:1fr}.about-intro{align-items:flex-start;padding:22px;gap:15px}.about-intro h3{font-size:17px}}
+@media(max-width:420px){.footer-main{gap:22px 15px}.footer-column a{font-size:11px}.about-mark{width:46px;height:46px;flex-basis:46px;border-radius:14px;font-size:24px}}
 </style>
 </head>
 
@@ -766,22 +798,65 @@ body.dark .hero-wallpaper{
   </div>
 </section>
 
-<section class="section" id="about">
+<section class="section about-section" id="about">
   <div class="container">
-    <div class="section-head">
+    <div class="about-heading">
+      <span class="about-eyebrow" id="aboutEyebrow">OUR PURPOSE</span>
       <h2 id="aboutTitle">About TIBYARA</h2>
       <p id="aboutText">A peaceful digital space for Islamic learning, discovery and inspiration.</p>
     </div>
+    <div class="about-intro">
+      <div class="about-mark" aria-hidden="true">✦</div>
+      <div>
+        <h3 id="aboutPromise">Knowledge, reflection and everyday practice — in one place.</h3>
+        <p id="aboutStory">TIBYARA brings together helpful Islamic learning resources and practical tools in a calm, accessible digital space. Explore at your own pace, learn with care and make room for beneficial knowledge in daily life.</p>
+      </div>
+    </div>
+    <div class="about-values">
+      <article class="about-value"><span>01</span><h3 id="aboutValueOneTitle">Learn with care</h3><p id="aboutValueOneText">Explore Quran, duas, books and talks with attention to reliable references.</p></article>
+      <article class="about-value"><span>02</span><h3 id="aboutValueTwoTitle">Practice every day</h3><p id="aboutValueTwoText">Use thoughtful tools to support remembrance, planning and learning habits.</p></article>
+      <article class="about-value"><span>03</span><h3 id="aboutValueThreeTitle">A peaceful experience</h3><p id="aboutValueThreeText">A simple, welcoming place designed to help you focus on what matters.</p></article>
+    </div>
+    <div class="about-note"><span aria-hidden="true">❝</span><p id="aboutNote">Our aim is to make beneficial knowledge easier to explore. For religious rulings, verify important matters with qualified scholars and original sources.</p></div>
   </div>
 </section>
 
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="container">
-    <strong>TIBYARA</strong>
-    <p id="footerText">A World of Islamic Knowledge</p>
-    <p style="margin-top:10px">© <span id="year"></span> TIBYARA. All rights reserved.</p>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="./index.html" class="footer-logo">TIBY<span>ARA</span></a>
+        <p id="footerText">A World of Islamic Knowledge</p>
+        <p class="footer-description" id="footerDescription">Explore • Learn • Reflect • Grow</p>
+      </div>
+      <div class="footer-column">
+        <h3 id="footerExploreTitle">Explore</h3>
+        <a href="./quran.html" id="footerQuran">Al-Quran</a>
+        <a href="./nasheed.html" id="footerNasheed">Nasheed Library</a>
+        <a href="./books.html" id="footerBooks">Islamic Books</a>
+        <a href="./dua.html" id="footerDua">Dua &amp; Ayah</a>
+      </div>
+      <div class="footer-column">
+        <h3 id="footerDiscoverTitle">Discover</h3>
+        <a href="./lectures.html" id="footerLectures">Waz &amp; Lectures</a>
+        <a href="./ai.html" id="footerAI">TIBYARA AI</a>
+        <a href="./tools.html" id="footerTools">Islamic Tools</a>
+        <a href="./collection.html" id="footerCollection">My Collection</a>
+      </div>
+      <div class="footer-column">
+        <h3 id="footerAccountTitle">Your account</h3>
+        <a href="./login.html" id="footerLogin">Sign in</a>
+        <a href="./signup.html" id="footerSignup">Create an account</a>
+        <a href="#about" id="footerAbout">About TIBYARA</a>
+        <a href="#explore" id="footerTop">Explore sections</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="footerCopyright">© <span id="year"></span> TIBYARA. All rights reserved.</span>
+      <span id="footerMade">Made with care for beneficial learning.</span>
+    </div>
   </div>
 </footer>
 
@@ -802,7 +877,17 @@ const translations = {
     verseMeaning:"For indeed, with hardship comes ease.",
     aboutTitle:"About TIBYARA",
     aboutText:"A peaceful digital space for Islamic learning, discovery and inspiration.",
-    footerText:"A World of Islamic Knowledge",
+    aboutEyebrow:"OUR PURPOSE",aboutPromise:"Knowledge, reflection and everyday practice — in one place.",
+    aboutStory:"TIBYARA brings together helpful Islamic learning resources and practical tools in a calm, accessible digital space. Explore at your own pace, learn with care and make room for beneficial knowledge in daily life.",
+    aboutValueOneTitle:"Learn with care",aboutValueOneText:"Explore Quran, duas, books and talks with attention to reliable references.",
+    aboutValueTwoTitle:"Practice every day",aboutValueTwoText:"Use thoughtful tools to support remembrance, planning and learning habits.",
+    aboutValueThreeTitle:"A peaceful experience",aboutValueThreeText:"A simple, welcoming place designed to help you focus on what matters.",
+    aboutNote:"Our aim is to make beneficial knowledge easier to explore. For religious rulings, verify important matters with qualified scholars and original sources.",
+    footerText:"A World of Islamic Knowledge",footerDescription:"Explore • Learn • Reflect • Grow",
+    footerExploreTitle:"Explore",footerQuran:"Al-Quran",footerNasheed:"Nasheed Library",footerBooks:"Islamic Books",footerDua:"Dua & Ayah",
+    footerDiscoverTitle:"Discover",footerLectures:"Waz & Lectures",footerAI:"TIBYARA AI",footerTools:"Islamic Tools",footerCollection:"My Collection",
+    footerAccountTitle:"Your account",footerLogin:"Sign in",footerSignup:"Create an account",footerAbout:"About TIBYARA",footerTop:"Explore sections",
+    footerCopyright:"© "+new Date().getFullYear()+" TIBYARA. All rights reserved.",footerMade:"Made with care for beneficial learning.",
     nasheedTitle:"Nasheed Library",nasheedText:"Listen to Nasheeds directly on TIBYARA.",nasheedInfo:"An in-site audio player will let you play, pause and browse permitted Nasheed recordings without leaving TIBYARA. Audio will be added with appropriate usage permission.",nasheedStatus:"Library setup",
     booksTitle:"Islamic Books",booksText:"A growing library of Islamic books and reading resources.",booksInfo:"Books will be organized by language, author and topic, with online reading options where the publication allows it.",booksStatus:"Library setup",
     duaTitle:"Dua & Ayah",duaText:"A carefully referenced collection of duas and Quranic verses.",duaInfo:"Duas will include Arabic text, Bangla pronunciation, meanings and references. Quranic verses will be linked to their Surah and Ayah references.",duaStatus:"Content setup",
@@ -824,9 +909,19 @@ const translations = {
     dailyTitle:"দৈনিক স্মরণ",
     dailySubtitle:"একটু ভাবুন, একটু শিখুন।",
     verseMeaning:"নিশ্চয়ই কষ্টের সাথে স্বস্তি রয়েছে।",
-    aboutTitle:"TIBYARA সম্পর্কে",
+    aboutTitle:"তিবিয়ারা সম্পর্কে",
     aboutText:"ইসলামিক শিক্ষা, জ্ঞান ও অনুপ্রেরণার একটি শান্ত ডিজিটাল ঠিকানা।",
-    footerText:"ইসলামিক জ্ঞানের এক বিশ্ব",
+    aboutEyebrow:"আমাদের উদ্দেশ্য",aboutPromise:"জ্ঞান, চিন্তা ও দৈনন্দিন আমল—একটি জায়গায়।",
+    aboutStory:"তিবিয়ারা ইসলামিক শিক্ষা, প্রয়োজনীয় জ্ঞান ও দৈনন্দিন জীবনের উপকারী টুলসকে একটি শান্ত ও সহজ ডিজিটাল পরিবেশে একত্র করেছে। নিজের সুবিধামতো অন্বেষণ করুন, যত্নসহকারে শিখুন এবং উপকারী জ্ঞানের জন্য প্রতিদিন কিছু সময় রাখুন।",
+    aboutValueOneTitle:"যত্নসহকারে শিখুন",aboutValueOneText:"নির্ভরযোগ্য তথ্যসূত্রের প্রতি গুরুত্ব দিয়ে কুরআন, দোয়া, বই ও আলোচনা অন্বেষণ করুন।",
+    aboutValueTwoTitle:"প্রতিদিন আমল করুন",aboutValueTwoText:"জিকির, পরিকল্পনা ও শেখার অভ্যাস গড়ে তুলতে প্রয়োজনীয় টুলস ব্যবহার করুন।",
+    aboutValueThreeTitle:"শান্ত ও সহজ অভিজ্ঞতা",aboutValueThreeText:"গুরুত্বপূর্ণ বিষয়ের প্রতি মনোযোগ দিতে তৈরি একটি সহজ ও স্বাগতপূর্ণ জায়গা।",
+    aboutNote:"উপকারী জ্ঞান সহজে খুঁজে পেতে সাহায্য করাই আমাদের লক্ষ্য। ধর্মীয় ফতোয়া বা গুরুত্বপূর্ণ বিষয়ে যোগ্য আলেম ও মূল তথ্যসূত্রের মাধ্যমে যাচাই করুন।",
+    footerText:"ইসলামিক জ্ঞানের এক বিশ্ব",footerDescription:"অন্বেষণ • শিক্ষা • চিন্তা • অগ্রগতি",
+    footerExploreTitle:"অন্বেষণ",footerQuran:"আল-কুরআন",footerNasheed:"নাশিদ লাইব্রেরি",footerBooks:"ইসলামিক বই",footerDua:"দোয়া ও আয়াত",
+    footerDiscoverTitle:"আরও জানুন",footerLectures:"ওয়াজ ও লেকচার",footerAI:"তিবিয়ারা এআই",footerTools:"ইসলামিক টুলস",footerCollection:"আমার সংগ্রহ",
+    footerAccountTitle:"আপনার অ্যাকাউন্ট",footerLogin:"লগইন",footerSignup:"অ্যাকাউন্ট তৈরি করুন",footerAbout:"তিবিয়ারা সম্পর্কে",footerTop:"বিভাগগুলো দেখুন",
+    footerCopyright:"© "+new Date().getFullYear()+" তিবিয়ারা। সর্বস্বত্ব সংরক্ষিত।",footerMade:"উপকারী জ্ঞানের জন্য যত্নসহকারে তৈরি।",
     nasheedTitle:"নাশিদ লাইব্রেরি",nasheedText:"TIBYARA ওয়েবসাইটেই নাশিদ শুনুন।",nasheedInfo:"TIBYARA না ছেড়েই অনুমতিপ্রাপ্ত নাশিদ Play ও Pause করে শোনার জন্য ওয়েব অডিও প্লেয়ার থাকবে। যথাযথ অনুমতি থাকা অডিও যুক্ত করা হবে।",nasheedStatus:"লাইব্রেরি প্রস্তুতি",
     booksTitle:"ইসলামিক বই",booksText:"ইসলামিক বই ও পাঠ্যসামগ্রীর সংগ্রহ।",booksInfo:"বইগুলো ভাষা, লেখক ও বিষয় অনুযায়ী সাজানো হবে। প্রকাশনার অনুমতি থাকলে অনলাইনেও পড়া যাবে।",booksStatus:"লাইব্রেরি প্রস্তুতি",
     duaTitle:"দোয়া ও আয়াত",duaText:"তথ্যসূত্রসহ দোয়া ও কুরআনের আয়াতের সংগ্রহ।",duaInfo:"দোয়ায় আরবি, বাংলা উচ্চারণ, অর্থ ও তথ্যসূত্র থাকবে। কুরআনের আয়াত সূরা ও আয়াত নম্বরসহ দেখানো হবে।",duaStatus:"কনটেন্ট প্রস্তুতি",
