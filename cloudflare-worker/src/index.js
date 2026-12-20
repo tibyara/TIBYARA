@@ -137,6 +137,7 @@ export default {
       }
 
       const image = typeof body.image === "string" ? body.image : null;
+      const talkMode = body.mode === "talk";
       if (image && (!image.startsWith("data:image/") || image.length > 7_000_000)) {
         return json({ error: "Please upload a valid image smaller than 5 MB." }, 413, ALLOWED_ORIGIN);
       }
@@ -152,9 +153,9 @@ export default {
             temperature: 0.3
           })
         : await env.AI.run(MODEL, {
-            messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-            max_tokens: 900,
-            temperature: 0.35,
+            messages: [{ role: "system", content: SYSTEM_PROMPT + (talkMode ? "\nFor voice conversation, answer in natural spoken Bangladesh Bengali (or match the user's language), in 1-4 short clear sentences. Answer the exact question directly. Avoid long introductions, repeated phrases, and uncertain guesses; ask one brief clarification if needed." : "") }, ...messages],
+            max_tokens: talkMode ? 360 : 900,
+            temperature: 0.25,
             chat_template_kwargs: { enable_thinking: false, clear_thinking: true }
           });
 
