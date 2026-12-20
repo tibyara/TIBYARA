@@ -1,10 +1,10 @@
-const CACHE_NAME = "tibyara-offline-v13";
+const CACHE_NAME = "tibyara-offline-v14";
 const BASE = self.registration.scope;
 const PAGES = [
   "", "index.html", "theme.css", "assets/soft-green-glow.css", "ai.html", "offline.html", "account.html", "admin.html", "admin-section.html", "articles.html",
   "audio.html", "books.html", "collection.html", "dua.html",
   "khalid-reading.html", "lectures.html", "login.html", "nasheed.html",
-  "quran.html", "signup.html", "tools.html", "video.html", "favicon.svg", "account-nav.js", "admin.js", "admin-section.js"
+  "quran.html", "signup.html", "tools.html", "video.html", "favicon.svg", "account-nav.js", "auth.css", "auth.js", "admin.js", "admin-section.js"
 ].map(path => BASE + path);
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(PAGES)).then(() => self.skipWaiting()));
