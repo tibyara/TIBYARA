@@ -522,9 +522,9 @@ document.getElementById("premiumVideo").addEventListener("ended",()=>{
  const video=document.getElementById("premiumVideo");
  if(video.dataset.autoPlaylist!=="true"||!activeCategory)return;
  const tracks=nasheeds[activeCategory].filter(item=>Boolean(item.videoFile));
- const current=tracks.findIndex(item=>item.videoFile===video.currentSrc||item.videoFile===video.src);
+ const current=tracks.findIndex(item=>new URL(item.videoFile,document.baseURI).href===video.currentSrc);
  if(current>=0&&current<tracks.length-1)openVideoPlayer(tracks[current+1]);
- else{video.dataset.autoPlaylist="false";document.getElementById("videoTrackTitle").textContent=lang==="bn"?"প্লেলিস্ট শেষ":"Playlist finished";}
+ else video.dataset.autoPlaylist="false";
 });
 
 function closeVideoPlayer(){
@@ -538,7 +538,7 @@ document.getElementById("premiumAudio").addEventListener("ended",()=>{
  const tracks=nasheeds[activeCategory].filter(item=>Boolean(item.audio));
  const current=tracks.findIndex(item=>item.id===audio.dataset.trackId);
  if(current>=0&&current<tracks.length-1)openAudioPlayer(tracks[current+1]);
- else{document.getElementById("playerTrackTitle").textContent=lang==="bn"?"প্লেলিস্ট শেষ":"Playlist finished";audio.dataset.autoPlaylist="false";}
+ else audio.dataset.autoPlaylist="false";
 });
 
 function closeAudioPlayer(){
@@ -608,7 +608,7 @@ premiumAudio.addEventListener("timeupdate",updateAudioUI);
 premiumAudio.addEventListener("loadedmetadata",updateAudioUI);
 premiumAudio.addEventListener("play",updateAudioUI);
 premiumAudio.addEventListener("pause",updateAudioUI);
-premiumAudio.addEventListener("ended",()=>{updateAudioUI();changeAudioTrack(1);});
+premiumAudio.addEventListener("ended",updateAudioUI);
 document.getElementById("audioProgress").addEventListener("input",event=>{
  if(Number.isFinite(premiumAudio.duration))premiumAudio.currentTime=(Number(event.target.value)/1000)*premiumAudio.duration;
 });
