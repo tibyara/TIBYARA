@@ -854,7 +854,7 @@ body.dark .site-footer{background:linear-gradient(180deg,rgba(37,58,46,.55),rgba
       </div>
     </div>
     <div class="footer-bottom">
-      <span id="footerCopyright">© <span id="year"></span> TIBYARA. All rights reserved.</span>
+      <span id="footerCopyright">© 2026 TIBYARA. All rights reserved.</span>
       <span id="footerMade">Made with care for beneficial learning.</span>
     </div>
   </div>
@@ -985,7 +985,8 @@ function loadPreferences(){
   }
 }
 
-document.getElementById("year").textContent=new Date().getFullYear();
+const yearElement=document.getElementById("year");
+if(yearElement) yearElement.textContent=new Date().getFullYear();
 
 let aiMode=false;
 const siteSearchItems=[
