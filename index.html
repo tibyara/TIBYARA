@@ -309,28 +309,27 @@ body.dark .founder-card,body.dark .contact-panel{background:rgba(31,49,39,.88)}b
   .section-head h2{font-size:23px}
 }
 
-/* TIBYARA INTRO LOADER — calm orbital emblem */
-#tibyara-loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#ffffff 0%,#f3f7f1 48%,#e7efe6 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+/* TIBYARA INTRO LOADER — full-screen flowing canvas */
+#tibyara-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:linear-gradient(125deg,#e7efe7 0%,#f8faf6 38%,#dce9df 72%,#eef3e9 100%);opacity:1;visibility:visible;transition:opacity .7s ease,visibility .7s ease}
+#tibyara-loader:before,#tibyara-loader:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(1px)}
+#tibyara-loader:before{width: min(105vw,1100px);height:min(105vw,1100px);border:1px solid rgba(48,105,75,.10);box-shadow:0 0 0 42px rgba(48,105,75,.025),0 0 0 96px rgba(48,105,75,.022),0 0 0 160px rgba(48,105,75,.018);animation:canvasDrift 14s ease-in-out infinite alternate}
+#tibyara-loader:after{width:min(78vw,780px);height:min(78vw,780px);background:radial-gradient(circle,rgba(255,255,255,.72) 0%,rgba(255,255,255,.18) 48%,transparent 72%);animation:softGlow 5s ease-in-out infinite}
 #tibyara-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-.loader-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:15px;padding:38px 24px}
-.loader-emblem{position:relative;width:72px;height:72px;margin-bottom:5px;border:1px solid rgba(47,111,79,.2);border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.58);box-shadow:0 10px 30px rgba(32,91,67,.08),inset 0 0 0 7px rgba(47,111,79,.035);animation:emblemBreathe 2.4s ease-in-out infinite}
-.loader-emblem:before{content:"";width:27px;height:27px;border-radius:50%;background:#c6a86c;box-shadow:0 0 0 5px rgba(198,168,108,.10);transform:translateX(-3px)}
-.loader-emblem:after{content:"";position:absolute;width:25px;height:25px;border-radius:50%;background:#f4f7f1;transform:translate(6px,-5px)}
-.loader-orbit{position:absolute;inset:-7px;border:1px solid transparent;border-top-color:#3c805e;border-right-color:rgba(60,128,94,.25);border-radius:50%;animation:orbitSpin 2.1s linear infinite}
-.loader-orbit:after{content:"";position:absolute;width:7px;height:7px;right:7px;top:8px;border-radius:50%;background:#c6a86c;box-shadow:0 0 10px rgba(198,168,108,.55)}
-.loader-brand{color:#205b43;font-size:clamp(35px,8vw,51px);line-height:1.1;font-weight:800;letter-spacing:4px;opacity:0;animation:brandArrive .75s .2s cubic-bezier(.2,.75,.25,1) forwards}
+.loader-inner{position:relative;z-index:1;width:min(88vw,680px);min-height:min(58vh,390px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:48px 28px;text-align:center}
+.loader-brand{color:#205b43;font-size:clamp(48px,10vw,82px);line-height:1;font-weight:850;letter-spacing:8px;opacity:0;animation:brandArrive .85s .12s cubic-bezier(.2,.75,.25,1) forwards;text-shadow:0 8px 30px rgba(32,91,67,.09)}
 .loader-brand span{color:#b99b60}
-.loader-tagline{color:#718078;font-size:10px;letter-spacing:2.6px;text-transform:uppercase;opacity:0;animation:taglineArrive .65s .55s ease forwards}
-.loader-progress{width:104px;height:3px;margin-top:7px;border-radius:9px;background:rgba(47,111,79,.12);overflow:hidden}
-.loader-progress:after{content:"";display:block;width:38%;height:100%;border-radius:9px;background:linear-gradient(90deg,#7ba58a,#c6a86c);animation:progressSweep 1.45s ease-in-out infinite}
-@keyframes orbitSpin{to{transform:rotate(360deg)}}
-@keyframes emblemBreathe{0%,100%{transform:scale(.96);box-shadow:0 10px 30px rgba(32,91,67,.07),inset 0 0 0 7px rgba(47,111,79,.035)}50%{transform:scale(1.04);box-shadow:0 13px 34px rgba(32,91,67,.13),inset 0 0 0 7px rgba(47,111,79,.06)}}
-@keyframes brandArrive{from{opacity:0;transform:translateY(9px);letter-spacing:9px}to{opacity:1;transform:translateY(0);letter-spacing:4px}}
-@keyframes taglineArrive{to{opacity:1;letter-spacing:2.6px}}
+.loader-tagline{color:#718078;font-size:clamp(10px,1.4vw,12px);letter-spacing:3.5px;text-transform:uppercase;opacity:0;animation:taglineArrive .7s .55s ease forwards}
+.loader-progress{position:relative;width:min(52vw,290px);height:4px;margin-top:22px;border-radius:20px;background:rgba(32,91,67,.12);overflow:hidden;opacity:0;animation:fadeUp .5s .65s ease forwards}
+.loader-progress:after{content:"";position:absolute;inset:0 auto 0 0;width:38%;border-radius:20px;background:linear-gradient(90deg,#7da58b,#c6a86c,#7da58b);animation:progressSweep 1.6s ease-in-out infinite}
+@keyframes canvasDrift{from{transform:translate(-4%,-2%) scale(.94) rotate(-8deg)}to{transform:translate(4%,2%) scale(1.06) rotate(8deg)}}
+@keyframes softGlow{0%,100%{transform:scale(.9);opacity:.62}50%{transform:scale(1.12);opacity:1}}
+@keyframes brandArrive{from{opacity:0;transform:translateY(18px);letter-spacing:18px}to{opacity:1;transform:translateY(0);letter-spacing:8px}}
+@keyframes taglineArrive{to{opacity:1;letter-spacing:3.5px}}
+@keyframes fadeUp{to{opacity:1}}
 @keyframes progressSweep{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
-@media(prefers-reduced-motion:reduce){#tibyara-loader{transition:none}.loader-emblem,.loader-orbit,.loader-brand,.loader-tagline,.loader-progress:after{animation:none;opacity:1;transform:none}}
-
-
+@media(max-width:600px){.loader-inner{min-height:48vh;padding:34px 18px}.loader-brand{letter-spacing:5px}.loader-tagline{letter-spacing:2px}}
+@media(prefers-reduced-motion:reduce){#tibyara-loader,#tibyara-loader:before,#tibyara-loader:after,.loader-brand,.loader-tagline,.loader-progress,.loader-progress:after{animation:none;transition:none}.loader-brand,.loader-tagline,.loader-progress{opacity:1;transform:none}}
+ 
 .feature-section{padding-top:12px}
 .feature-panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .feature-panel h3{font-size:17px;margin-bottom:7px}
@@ -782,7 +781,6 @@ body.dark .site-footer{background:linear-gradient(135deg,#0d1e17,#173526 55%,#0e
 
 <div id="tibyara-loader" aria-label="Loading TIBYARA" role="status">
   <div class="loader-inner">
-    <div class="loader-emblem" aria-hidden="true"><span class="loader-orbit"></span></div>
     <div class="loader-brand">TIBY<span>ARA</span></div>
     <div class="loader-tagline">A World of Islamic Knowledge</div>
     <div class="loader-progress" aria-hidden="true"></div>
