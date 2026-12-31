@@ -235,3 +235,54 @@ input,textarea,select{accent-color:#426d50}
 .logo{display:inline-flex!important;align-items:center;min-height:42px;text-decoration:none!important;white-space:nowrap}
 .logo:before,.logo:after{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.quran-audio-controls button{transition:none!important}}
+
+
+/* FINAL REQUESTED HOMEPAGE RESTORE — preserve the uploaded wallpaper, calm search area */
+.hero-wallpaper{
+ min-height:500px!important;
+ background-color:#dfe9dc!important;
+ background-image:linear-gradient(120deg,rgba(20,42,29,.07),rgba(20,42,29,.05)),url("./assets/Gemini_Generated_Image_a7f14274f51b3d89.jpeg")!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;
+ border:1px solid rgba(125,166,126,.28)!important;
+ box-shadow:0 14px 38px rgba(34,65,47,.10)!important;
+}
+.hero-wallpaper:before,.hero-wallpaper:after{display:none!important;content:none!important}
+.hero-content{position:relative!important;z-index:2!important}
+.hero-logo{color:#fff!important;text-shadow:0 2px 12px rgba(20,35,25,.42)!important}
+.hero-logo span{color:#e9d9b2!important}
+.hero-subtitle,.hero-note,.home-ai-label,.home-ai-caption{color:#fff!important;text-shadow:0 1px 8px rgba(20,35,25,.35)!important}
+.home-ai-search{
+ max-width:900px!important;min-height:70px!important;
+ background:rgba(255,255,255,.97)!important;border:1px solid rgba(255,255,255,.92)!important;
+ box-shadow:0 10px 28px rgba(20,35,25,.16)!important;backdrop-filter:none!important;
+}
+.home-ai-search input{color:#293b33!important}
+.home-ai-search input::placeholder{color:#818d85!important}
+.home-ai-search .search-icon{color:#557260!important}
+.home-ai-search #searchButton{color:#365a43!important}
+@media(max-width:600px){.hero-wallpaper{min-height:430px!important}}
+
+/* Simple wordmark-only entry: no leaf graphics, seal, orbit or floating particles */
+#tibyara-loader{
+ background:radial-gradient(ellipse at center,#fffefa 0%,#f8f7ef 68%,#edf1e8 100%)!important;
+}
+#tibyara-loader:before,#tibyara-loader:after{display:none!important}
+.loader-inner{width:min(92vw,600px);min-height:210px;gap:18px}
+.loader-brand{
+ display:flex;align-items:center;justify-content:center;gap:.035em;
+ color:#28563b;font-size:clamp(42px,9vw,76px);font-weight:850;
+ letter-spacing:.12em;text-shadow:0 4px 24px rgba(45,83,55,.12);
+ animation:none!important;
+}
+.loader-brand span{color:#28563b}
+.loader-brand .gold{color:#b99a5c}
+.loader-letter{display:inline-block;opacity:0;transform:translateY(18px);animation:wordmarkReveal .62s cubic-bezier(.2,.8,.2,1) forwards}
+.loader-letter:nth-child(2){animation-delay:.07s}.loader-letter:nth-child(3){animation-delay:.14s}
+.loader-letter:nth-child(4){animation-delay:.21s}.loader-letter:nth-child(5){animation-delay:.28s}
+.loader-letter:nth-child(6){animation-delay:.35s}.loader-letter:nth-child(7){animation-delay:.42s}
+.loader-tagline{color:#7b887b;font-size:10px;letter-spacing:.22em;font-weight:700}
+.loader-progress{width:150px;height:2px;border-radius:9px;background:rgba(49,91,67,.12);overflow:hidden}
+.loader-progress span{display:block;width:42%;height:100%;background:linear-gradient(90deg,#b99a5c,#315b43);animation:wordmarkProgress 1.45s ease-in-out infinite}
+@keyframes wordmarkReveal{to{opacity:1;transform:translateY(0)}}
+@keyframes wordmarkProgress{0%{transform:translateX(-120%)}100%{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){.loader-letter,.loader-progress span{animation:none!important;opacity:1!important;transform:none!important}}
