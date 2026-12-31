@@ -1,0 +1,73 @@
+/* TIBYARA — unified premium visual layer */
+:root{
+  --tp-ivory:#f7f5ed;--tp-paper:#fffdf7;--tp-sage:#e6ece2;
+  --tp-forest:#244b38;--tp-deep:#173426;--tp-gold:#b99a5c;
+  --tp-line:rgba(44,77,56,.13);--tp-shadow:0 18px 55px rgba(29,55,39,.09);
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:radial-gradient(ellipse at 8% 0%,rgba(191,174,124,.12),transparent 32%),
+             radial-gradient(ellipse at 96% 82%,rgba(107,143,111,.10),transparent 35%),
+             var(--bg,#f7f5ed);
+  letter-spacing:.005em;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.18;
+  background-image:radial-gradient(rgba(40,70,49,.12) .55px,transparent .55px);
+  background-size:7px 7px;
+}
+header,.topbar,.auth-top{
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 8px 30px rgba(24,49,34,.07)!important;
+}
+.logo,.brand,.footer-logo{
+  font-family:"DM Sans","Noto Sans Bengali",sans-serif!important;
+  font-weight:800!important;letter-spacing:.105em!important;
+  transition:letter-spacing .35s ease,color .25s ease;
+}
+.logo:hover,.brand:hover{letter-spacing:.14em!important}
+.logo span,.brand span,.footer-logo span{color:var(--tp-gold)!important}
+h1,h2,h3{letter-spacing:-.025em}
+h1{line-height:1.12}
+button,a,.control,.nav-btn,.tool-btn,.icon-btn,.back,.back-link,
+.account-link,.section-card,.feature,.book-card,.lecture-card,.category-card{
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,
+             border-color .28s ease,background-color .28s ease,filter .28s ease;
+}
+button:hover,.account-link:hover,.nav-btn:hover,.tool-btn:hover,.icon-btn:hover,
+.back:hover,.back-link:hover{transform:translateY(-2px)}
+.panel,.feature,.library,.workspace,.auth-card,.module,.category,.category-card,
+.book-card,.lecture-card,.feature-mini,.panel-card,.tool,.box,.reader,.surah-list,
+.entry,.item-row,.stat-card,.book-detail,.library-card,.profile-card,.content-card,
+.prayer-card,.tracker-card,.calendar-card,.goal-card,.journal-card,.quiz-card,
+.lesson-card,.settings-card,.section-card,.feature-card{
+  border-radius:22px!important;box-shadow:var(--tp-shadow)!important;
+}
+button.primary,button.primary-btn,.primary,.primary-book,.submit-btn,.send,
+.ask-button,.module-cta,.action-btn:not(.secondary):not(.danger),
+.btn:not(.secondary):not(.danger),.account-link.primary,.search-box button,
+.lecture-link,.talk-ask,.talk-launch,.talk-end{
+  border-radius:13px!important;letter-spacing:.01em;
+}
+input,textarea,select,.searchbox,.field input,.field textarea,.field select{
+  border-radius:12px!important;
+}
+img{max-width:100%}
+::selection{background:rgba(185,154,92,.25);color:inherit}
+@keyframes tp-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tp-soft-glow{0%,100%{box-shadow:0 0 0 rgba(185,154,92,0)}50%{box-shadow:0 0 28px rgba(185,154,92,.13)}}
+.hero,.intro,.welcome,.hero-wallpaper,.section-hero{animation:tp-rise .75s both ease-out}
+.hero-wallpaper{border:1px solid rgba(185,154,92,.24);box-shadow:0 24px 65px rgba(24,49,34,.13)}
+.hero-logo{letter-spacing:.11em!important;animation:tp-rise .9s .08s both ease-out}
+.section-nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.section-nav a{border-radius:10px;transition:all .25s ease}
+footer,.site-footer{border-radius:28px 28px 0 0}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;
+ animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media(max-width:700px){
+ .panel,.feature,.library,.workspace,.auth-card,.module,.category,.category-card,
+ .book-card,.lecture-card,.feature-mini,.panel-card,.tool,.box,.reader,.surah-list,
+ .entry,.item-row,.section-card,.feature-card{border-radius:17px!important}
+}
