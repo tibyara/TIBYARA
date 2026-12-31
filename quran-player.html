@@ -15,20 +15,20 @@ main{padding:34px 0 48px;flex:1}.eyebrow{text-align:center;color:#a8874d;font-si
 @media(prefers-reduced-motion:reduce){.player-card{animation:none}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="./index.html">TIBY<span>ARA</span></a><a class="back" id="backToList" href="./quran-listen.html">← সূরার তালিকা</a></div></header>
-<main class="wrap"><div class="eyebrow">TIBYARA · COMPLETE SURAH RECITATION</div><section class="player-card">
-<div class="seal"><span>۞</span></div><div class="kicker">FULL SURAH · ONE CONTINUOUS TRACK</div><h1 id="surahName">সূরা লোড হচ্ছে…</h1><div class="reciter" id="reciterName"></div><p class="subline">সম্পূর্ণ সূরার তিলাওয়াত—একটি অডিও ট্র্যাকে</p>
-<div class="audio-panel"><div class="audio-title"><strong>সম্পূর্ণ সূরার অডিও</strong><span>MP3 · Continuous</span></div>
+<main class="wrap"><div class="eyebrow">কুরআন তিলাওয়াত</div><section class="player-card">
+<div class="seal"><span>۞</span></div><h1 id="surahName">সূরা লোড হচ্ছে…</h1><div class="reciter" id="reciterName"></div><p class="subline">সম্পূর্ণ সূরার তিলাওয়াত—একটি অডিও ট্র্যাকে</p>
+<div class="audio-panel"><div class="audio-title"><strong>সম্পূর্ণ সূরার তিলাওয়াত</strong></div>
 <div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div><input id="progress" type="range" min="0" max="1000" value="0" aria-label="তিলাওয়াতের অগ্রগতি">
 <div class="controls"><button class="step" id="previous" aria-label="আগের সূরা">⏮</button><button class="play" id="toggle" aria-label="চালু বা বিরতি" disabled>▶</button><button class="step" id="next" aria-label="পরের সূরা">⏭</button></div>
 <audio id="audio" preload="metadata"></audio></div>
-<div class="status" id="status">সম্পূর্ণ সূরার অডিও প্রস্তুত করা হচ্ছে…</div><p class="track-note">অডিওটি সম্পূর্ণ সূরা হিসেবে চালু হবে; আয়াতভিত্তিক আলাদা ক্লিপ নয়।</p>
+<div class="status" id="status">সম্পূর্ণ সূরার অডিও প্রস্তুত করা হচ্ছে…</div>
 </section></main><footer class="foot">TIBYARA · A World of Islamic Knowledge</footer>
 <script>
 const reciters={
  alafasy:{name:"মিশারি রাশিদ আল-আফাসি",en:"Mishary Rashid Alafasy",query:"Mishary Alafasy"},
  yasser:{name:"ইয়াসির আদ-দোসারি",en:"Yasser Al-Dosari",query:"Yasser Al-Dosari"},
- sudais:{name:"আবদুর রহমান আস-সুদাইস",en:"Abdul Rahman Al-Sudais",query:"Abdurrahmaan As-Sudais"},
- abdulbasit:{name:"আবদুল বাসিত আবদুস সামাদ",en:"Abdul Basit Abdul Samad",query:"Abdul Basit Abdul Samad"}
+ sudais:{name:"আবদুর রহমান আস-সুদাইস",en:"Abdur Rahman Al-Sudais",query:"Sudais",match:"sudais"},
+ luhaidan:{name:"মুহাম্মদ আল-লুহাইদান",en:"Muhammad Al-Luhaidan",query:"Luhaidan",match:"luhaidan"}
 };
 const names=["আল-ফাতিহা","আল-বাকারা","আলে ইমরান","আন-নিসা","আল-মায়িদা","আল-আনআম","আল-আরাফ","আল-আনফাল","আত-তাওবা","ইউনুস","হুদ","ইউসুফ","আর-রাদ","ইবরাহিম","আল-হিজর","আন-নাহল","আল-ইসরা","আল-কাহফ","মারইয়াম","ত্ব-হা","আল-আম্বিয়া","আল-হজ্জ","আল-মুমিনুন","আন-নূর","আল-ফুরকান","আশ-শুআরা","আন-নামল","আল-কাসাস","আল-আনকাবুত","আর-রূম","লুকমান","আস-সাজদাহ","আল-আহযাব","সাবা","ফাতির","ইয়াসিন","আস-সাফফাত","সাদ","আয-যুমার","গাফির","ফুসসিলাত","আশ-শূরা","আয-যুখরুফ","আদ-দুখান","আল-জাসিয়াহ","আল-আহকাফ","মুহাম্মদ","আল-ফাতহ","আল-হুজুরাত","কাফ","আয-যারিয়াত","আত-তূর","আন-নাজম","আল-কামার","আর-রহমান","আল-ওয়াকিয়াহ","আল-হাদিদ","আল-মুজাদালাহ","আল-হাশর","আল-মুমতাহিনাহ","আস-সাফ","আল-জুমুআ","আল-মুনাফিকুন","আত-তাগাবুন","আত-তালাক","আত-তাহরিম","আল-মুলক","আল-কলম","আল-হাক্কাহ","আল-মাআরিজ","নূহ","আল-জিন","আল-মুযযাম্মিল","আল-মুদ্দাসসির","আল-কিয়ামাহ","আল-ইনসান","আল-মুরসালাত","আন-নাবা","আন-নাযিআত","আবাসা","আত-তাকভির","আল-ইনফিতার","আল-মুতাফফিফিন","আল-ইনশিকাক","আল-বুরুজ","আত-তারিক","আল-আলা","আল-গাশিয়াহ","আল-ফাজর","আল-বালাদ","আশ-শামস","আল-লাইল","আদ-দুহা","আশ-শারহ","আত-তিন","আল-আলাক","আল-কদর","আল-বাইয়্যিনাহ","আয-যিলযাল","আল-আদিয়াত","আল-কারিআহ","আত-তাকাসুর","আল-আসর","আল-হুমাযাহ","আল-ফিল","কুরাইশ","আল-মাউন","আল-কাওসার","আল-কাফিরুন","আন-নাসর","আল-মাসাদ","আল-ইখলাস","আল-ফালাক","আন-নাস"];
 const $=id=>document.getElementById(id),audio=$("audio");
@@ -42,18 +42,20 @@ function fmt(v){if(!Number.isFinite(v))return"0:00";return Math.floor(v/60)+":"+
 function paint(){const p=audio.duration?audio.currentTime/audio.duration*100:0;$("progress").value=Math.round(p*10);$("progress").style.background="linear-gradient(90deg,#c4a66b "+p+"%,#dce5dc "+p+"%)";$("currentTime").textContent=fmt(audio.currentTime);$("duration").textContent=fmt(audio.duration)}
 async function getRecitationCode(){
  if(recitationCode)return recitationCode;
- const res=await fetch("https://api.mp3quran.net/v4/reciters?q="+encodeURIComponent(reciter.query));
+ const res=await fetch("https://api.mp3quran.net/v4/reciters?q="+encodeURIComponent(reciter.query)+"&all=true");
  if(!res.ok)throw new Error("কারির তথ্য পাওয়া যায়নি");
  const data=await res.json(),items=data.data||[];
  if(!items.length)throw new Error("এই কারির অডিও সার্ভারে পাওয়া যায়নি");
- const firstWord=reciter.en.toLowerCase().split(" ")[0];
- const chosen=items.find(x=>((x.name_latin||"")+" "+(x.name||"")).toLowerCase().includes(firstWord))||items[0];
- if(!chosen.code)throw new Error("কারির পরিচিতি পাওয়া যায়নি");
- const rr=await fetch("https://api.mp3quran.net/v4/recitations?reciter="+encodeURIComponent(chosen.code)+"&style=murattal");
+ const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z]/g,"");
+ const chosen=items.find(x=>norm((x.name_latin||"")+" "+(x.name||"")).includes(reciter.match||norm(reciter.en).split(" ")[0]));
+ if(!chosen||!chosen.code)throw new Error("সঠিক কারির পরিচিতি পাওয়া যায়নি");
+ const rr=await fetch("https://api.mp3quran.net/v4/recitations?reciter="+encodeURIComponent(chosen.code)+"&style=murattal&all=true");
  if(!rr.ok)throw new Error("কারির তিলাওয়াতের তালিকা পাওয়া যায়নি");
  const rd=await rr.json(),recitations=rd.data||[];
- const best=recitations.find(x=>x.coverage&&x.coverage.complete)||recitations.find(x=>x.coverage&&Array.isArray(x.coverage.surahs)&&x.coverage.surahs.includes(surahNumber))||recitations[0];
- if(!best||!best.code)throw new Error("এই কারির সম্পূর্ণ সূরার রেকর্ডিং পাওয়া যায়নি");
+ const best=recitations.find(x=>x.coverage&&x.coverage.complete)||
+  recitations.find(x=>x.coverage&&Array.isArray(x.coverage.surahs)&&x.coverage.surahs.includes(surahNumber))||
+  (recitations.length===1?recitations[0]:null);
+ if(!best||!best.code)throw new Error("এই সূরার সম্পূর্ণ তিলাওয়াত পাওয়া যায়নি");
  recitationCode=best.code;return recitationCode;
 }
 async function loadTrack(){
