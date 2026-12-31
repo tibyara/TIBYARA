@@ -127,3 +127,83 @@ header{backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!i
  #tibyara-loader,.tp-page-loader,.tp-loader-orbit,.tp-loader-seal,.tp-loader-name,.tp-loader-petal,.tp-loader-line:after{animation:none!important;transition:none!important}
  html.tp-motion .tp-reveal{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+
+/* TIBYARA GLOBAL POLISH — final shared design tokens and legacy conflict repair */
+:root{
+ --bg:#f7f6ef!important;--surface:rgba(255,253,247,.88)!important;
+ --text:#203b2c!important;--muted:#718075!important;--primary:#315b43!important;
+ --soft:#e9eee5!important;--border:rgba(49,83,57,.16)!important;--gold:#b99a5c!important;
+ --tp-ivory:#f7f6ef;--tp-paper:#fffdf7;--tp-sage:#e9eee5;
+ --tp-forest:#315b43;--tp-deep:#193b2b;--tp-gold:#b99a5c;
+ --tp-shadow:0 16px 46px rgba(35,60,42,.085);
+}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background-color:#f7f6ef!important;color:#203b2c!important;font-family:"DM Sans","Noto Sans Bengali",sans-serif}
+body.dark{
+ --bg:#111d16!important;--surface:rgba(27,42,32,.92)!important;
+ --text:#edf3e9!important;--muted:#b2c0b1!important;--primary:#c0d6bd!important;
+ --soft:#26392b!important;--border:rgba(190,211,183,.16)!important;--gold:#d5bd86!important;
+ background-color:#111d16!important;color:#edf3e9!important;
+}
+header,.topbar,.auth-top,.section-nav{
+ background:rgba(255,253,247,.88)!important;color:#203b2c!important;
+ border-color:rgba(49,83,57,.14)!important;
+ backdrop-filter:blur(18px) saturate(135%)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(135%)!important;
+}
+body.dark header,body.dark .topbar,body.dark .auth-top,body.dark .section-nav{
+ background:rgba(22,36,27,.9)!important;color:#edf3e9!important;
+}
+.logo,.brand,.footer-logo,.section-head h2,.category h3,.creator-details h2{
+ color:var(--primary)!important;
+}
+.logo span,.brand span,.footer-logo span{color:var(--gold)!important}
+.hero-wallpaper{
+ background-color:#dfe9dc!important;
+ background-image:linear-gradient(135deg,rgba(27,65,43,.10),rgba(245,240,220,.16)),url("./assets/Gemini_Generated_Image_dk0ilcdk0ilcdk0i.jpeg")!important;
+ background-position:center!important;background-size:cover!important;
+ box-shadow:0 22px 58px rgba(31,64,43,.14)!important;
+}
+.hero-logo{color:#fff!important;text-shadow:0 3px 22px rgba(15,35,23,.42)!important}
+.hero-logo span{color:#e8d3a3!important}
+.home-ai-label,.home-ai-caption,.hero-note{color:#fffdf3!important}
+.ai-mode-button,.ai-mode-button.is-ai-close{
+ background:linear-gradient(135deg,#426d50,#294c38)!important;color:#fff!important;border-color:rgba(215,194,145,.55)!important;
+}
+.home-search-results{background:rgba(255,253,247,.97)!important;color:#254632!important;border-color:rgba(49,83,57,.2)!important}
+.home-search-results a:hover{background:#edf1e8!important}
+.account-link.primary,.search-box button,.primary,.primary-btn,.submit-btn,.ask-button,.module-cta,.action-btn:not(.secondary):not(.danger),.btn:not(.secondary):not(.danger){
+ background:linear-gradient(135deg,#426d50,#294c38)!important;color:#fff!important;border-color:#426d50!important;
+}
+.control,.account-link,.category,.daily,.feature-panel,.feature-mini,.category-card,.panel,.auth-card,.book-card,.lecture-card,.feature,.section-card,.content-card,.tool,.reader,.surah-list,.profile-card,.settings-card{
+ border-color:var(--border)!important;
+}
+.category,.daily,.feature-panel,.feature-mini,.category-card,.panel,.auth-card,.book-card,.lecture-card,.feature,.section-card,.content-card,.tool,.reader,.surah-list,.profile-card,.settings-card{
+ background:var(--surface)!important;box-shadow:var(--tp-shadow)!important;
+}
+body.dark .category,body.dark .daily,body.dark .feature-panel,body.dark .feature-mini,body.dark .category-card,body.dark .panel,body.dark .auth-card,body.dark .book-card,body.dark .lecture-card,body.dark .feature,body.dark .section-card,body.dark .content-card,body.dark .tool,body.dark .reader,body.dark .surah-list,body.dark .profile-card,body.dark .settings-card{
+ background:rgba(27,42,32,.9)!important;color:var(--text)!important;
+}
+.category p,.section-head p,.daily p,.feature-panel p{color:var(--muted)!important}
+.category:hover,.feature:hover,.book-card:hover,.lecture-card:hover,.section-card:hover,.feature-card:hover{
+ transform:translateY(-5px)!important;border-color:rgba(185,154,92,.5)!important;
+ box-shadow:0 22px 48px rgba(35,60,42,.13)!important;
+}
+button,a,.control,.account-link{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+ outline:3px solid rgba(185,154,92,.55)!important;outline-offset:3px!important;
+}
+input,textarea,select{accent-color:#426d50}
+::selection{background:rgba(185,154,92,.28);color:inherit}
+@media(max-width:760px){
+ .container{width:min(92%,1160px)}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .category-grid{gap:10px}.category{padding:17px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
