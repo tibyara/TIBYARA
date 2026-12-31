@@ -28,7 +28,7 @@ const reciters={
  alafasy:{name:"মিশারি রাশিদ আল-আফাসি",en:"Mishary Rashid Alafasy",query:"Alafasy",match:"alafasy"},
  yasser:{name:"ইয়াসির আদ-দোসারি",en:"Yasser Al-Dosari",query:"Yasser",match:"yasser"},
  sudais:{name:"আবদুর রহমান আস-সুদাইস",en:"Abdur Rahman Al-Sudais",query:"Sudais",match:"sudais"},
- luhaidan:{name:"মুহাম্মদ আল-লুহাইদান",en:"Muhammad Al-Luhaidan",query:"Lohaidan",match:["luhaidan","lohaidan"]}
+ luhaidan:{name:"মুহাম্মদ আল-লুহাইদান",en:"Muhammad Al-Luhaidan",query:["Luhaidan","Lohaidan","Mohammad Al-Luhaidan"],match:["luhaidan","lohaidan"]}
 };
 const names=["আল-ফাতিহা","আল-বাকারা","আলে ইমরান","আন-নিসা","আল-মায়িদা","আল-আনআম","আল-আরাফ","আল-আনফাল","আত-তাওবা","ইউনুস","হুদ","ইউসুফ","আর-রাদ","ইবরাহিম","আল-হিজর","আন-নাহল","আল-ইসরা","আল-কাহফ","মারইয়াম","ত্ব-হা","আল-আম্বিয়া","আল-হজ্জ","আল-মুমিনুন","আন-নূর","আল-ফুরকান","আশ-শুআরা","আন-নামল","আল-কাসাস","আল-আনকাবুত","আর-রূম","লুকমান","আস-সাজদাহ","আল-আহযাব","সাবা","ফাতির","ইয়াসিন","আস-সাফফাত","সাদ","আয-যুমার","গাফির","ফুসসিলাত","আশ-শূরা","আয-যুখরুফ","আদ-দুখান","আল-জাসিয়াহ","আল-আহকাফ","মুহাম্মদ","আল-ফাতহ","আল-হুজুরাত","কাফ","আয-যারিয়াত","আত-তূর","আন-নাজম","আল-কামার","আর-রহমান","আল-ওয়াকিয়াহ","আল-হাদিদ","আল-মুজাদালাহ","আল-হাশর","আল-মুমতাহিনাহ","আস-সাফ","আল-জুমুআ","আল-মুনাফিকুন","আত-তাগাবুন","আত-তালাক","আত-তাহরিম","আল-মুলক","আল-কলম","আল-হাক্কাহ","আল-মাআরিজ","নূহ","আল-জিন","আল-মুযযাম্মিল","আল-মুদ্দাসসির","আল-কিয়ামাহ","আল-ইনসান","আল-মুরসালাত","আন-নাবা","আন-নাযিআত","আবাসা","আত-তাকভির","আল-ইনফিতার","আল-মুতাফফিফিন","আল-ইনশিকাক","আল-বুরুজ","আত-তারিক","আল-আলা","আল-গাশিয়াহ","আল-ফাজর","আল-বালাদ","আশ-শামস","আল-লাইল","আদ-দুহা","আশ-শারহ","আত-তিন","আল-আলাক","আল-কদর","আল-বাইয়্যিনাহ","আয-যিলযাল","আল-আদিয়াত","আল-কারিআহ","আত-তাকাসুর","আল-আসর","আল-হুমাযাহ","আল-ফিল","কুরাইশ","আল-মাউন","আল-কাওসার","আল-কাফিরুন","আন-নাসর","আল-মাসাদ","আল-ইখলাস","আল-ফালাক","আন-নাস"];
 const $=id=>document.getElementById(id),audio=$("audio");
@@ -42,14 +42,18 @@ function fmt(v){if(!Number.isFinite(v))return"0:00";return Math.floor(v/60)+":"+
 function paint(){const p=audio.duration?audio.currentTime/audio.duration*100:0;$("progress").value=Math.round(p*10);$("progress").style.background="linear-gradient(90deg,#c4a66b "+p+"%,#dce5dc "+p+"%)";$("currentTime").textContent=fmt(audio.currentTime);$("duration").textContent=fmt(audio.duration)}
 async function getRecitationCode(){
  if(recitationCode)return recitationCode;
- const res=await fetch("https://api.mp3quran.net/v4/reciters?q="+encodeURIComponent(reciter.query)+"&all=true");
- if(!res.ok)throw new Error("কারির তথ্য পাওয়া যায়নি");
- const data=await res.json(),items=data.data||[];
- if(!items.length)throw new Error("এই কারির অডিও সার্ভারে পাওয়া যায়নি");
  const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/g,"");
  const aliases=Array.isArray(reciter.match)?reciter.match:[reciter.match||norm(reciter.en).split(" ")[0]];
- const chosen=items.find(x=>{const name=norm((x.name_latin||"")+" "+(x.name||""));return aliases.some(alias=>name.includes(alias));});
- if(!chosen||!chosen.code)throw new Error("সঠিক কারির পরিচিতি পাওয়া যায়নি");
+ let chosen=null;
+ const queries=Array.isArray(reciter.query)?reciter.query:[reciter.query];
+ for(const query of queries){
+  const res=await fetch("https://api.mp3quran.net/v4/reciters?q="+encodeURIComponent(query)+"&all=true");
+  if(!res.ok)continue;
+  const data=await res.json(),items=data.data||[];
+  chosen=items.find(x=>{const name=norm((x.name_latin||"")+" "+(x.name||""));return aliases.some(alias=>name.includes(alias));});
+  if(chosen)break;
+ }
+ if(!chosen||!chosen.code)throw new Error("সঠিক কারির তথ্য পাওয়া যায়নি");
  const rr=await fetch("https://api.mp3quran.net/v4/recitations?reciter="+encodeURIComponent(chosen.code)+"&style=murattal&all=true");
  if(!rr.ok)throw new Error("কারির তিলাওয়াতের তালিকা পাওয়া যায়নি");
  const rd=await rr.json(),recitations=rd.data||[];
