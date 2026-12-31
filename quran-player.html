@@ -46,8 +46,9 @@ async function getRecitationCode(){
  if(!res.ok)throw new Error("কারির তথ্য পাওয়া যায়নি");
  const data=await res.json(),items=data.data||[];
  if(!items.length)throw new Error("এই কারির অডিও সার্ভারে পাওয়া যায়নি");
- const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z]/g,"");
- const aliases=Array.isArray(reciter.match)?reciter.match:[reciter.match||norm(reciter.en).split(" ")[0]];\n const chosen=items.find(x=>{const name=norm((x.name_latin||"")+" "+(x.name||""));return aliases.some(alias=>name.includes(alias));});
+ const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/g,"");
+ const aliases=Array.isArray(reciter.match)?reciter.match:[reciter.match||norm(reciter.en).split(" ")[0]];
+ const chosen=items.find(x=>{const name=norm((x.name_latin||"")+" "+(x.name||""));return aliases.some(alias=>name.includes(alias));});
  if(!chosen||!chosen.code)throw new Error("সঠিক কারির পরিচিতি পাওয়া যায়নি");
  const rr=await fetch("https://api.mp3quran.net/v4/recitations?reciter="+encodeURIComponent(chosen.code)+"&style=murattal&all=true");
  if(!rr.ok)throw new Error("কারির তিলাওয়াতের তালিকা পাওয়া যায়নি");
