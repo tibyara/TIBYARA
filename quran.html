@@ -112,13 +112,13 @@ body.dark .basmala-heading small{color:#d7c18e}
 @media(prefers-reduced-motion:reduce){.quran-audio-player.is-open{animation:none}}
 </style>
 <style>
-.quran-reciter-card{position:relative;display:flex;align-items:center;gap:20px;margin:18px 0 20px;padding:21px 24px;border:1px solid rgba(196,166,107,.48);border-radius:20px;background:radial-gradient(circle at 5% 50%,rgba(196,166,107,.16),transparent 33%),linear-gradient(110deg,#183b2c,#24553d 58%,#183b2c);color:#fff;text-decoration:none;box-shadow:0 13px 32px rgba(24,59,44,.17);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.quran-reciter-card{position:relative;display:flex;align-items:center;gap:20px;margin:18px 0 20px;padding:21px 24px;border:1px solid #d9c79d;border-radius:20px;background:radial-gradient(circle at 5% 50%,rgba(196,166,107,.15),transparent 33%),linear-gradient(110deg,#fbfcf7,#edf4eb 58%,#f8f5e9);color:#193b30;text-decoration:none;box-shadow:0 13px 32px rgba(24,59,44,.08);overflow:hidden;transition:transform .2s,box-shadow .2s}.quran-reciter-card[hidden]{display:none!important}
 .quran-reciter-card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(24,59,44,.23)}
-.reciter-art{width:76px;height:76px;flex:0 0 76px;position:relative;display:grid;place-items:center;border:1px solid rgba(224,199,142,.65);border-radius:20px;background:linear-gradient(145deg,rgba(227,207,158,.2),rgba(255,255,255,.04));color:#e6ce99}
+.reciter-art{width:76px;height:76px;flex:0 0 76px;position:relative;display:grid;place-items:center;border:1px solid #d7c18c;border-radius:20px;background:linear-gradient(145deg,#fffdf5,#e8efe4);color:#a8874d}
 .reciter-orbit{font-family:serif;font-size:43px;text-shadow:0 2px 15px rgba(226,199,141,.3)}
-.reciter-play{position:absolute;right:-5px;bottom:-5px;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f0dba9,#bd9b5c);color:#183b2c;font-size:11px;border:2px solid #214a36}
-.reciter-copy{display:grid;gap:5px;min-width:0}.reciter-kicker{font-size:9px;font-weight:800;letter-spacing:2px;color:#e0c58e}.reciter-copy strong{font-size:19px;line-height:1.4}.reciter-name{font-size:13px;color:#f0d9a8;font-weight:700}.reciter-copy small{font-size:11px;color:#d1dfd2;line-height:1.6}
-.reciter-card-action{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid rgba(231,211,166,.5);border-radius:12px;background:linear-gradient(145deg,#e6d19e,#bd9b5c);color:#193b2d;font-size:12px;font-weight:900}.reciter-card-action b{font-size:18px}
+.reciter-play{position:absolute;right:-5px;bottom:-5px;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f0dba9,#bd9b5c);color:#183b2c;font-size:11px;border:2px solid #fff}
+.reciter-copy{display:grid;gap:5px;min-width:0}.reciter-kicker{font-size:9px;font-weight:800;letter-spacing:2px;color:#a8874d}.reciter-copy strong{font-size:19px;line-height:1.4}.reciter-name{font-size:13px;color:#80643a;font-weight:700}.reciter-copy small{font-size:11px;color:#718078;line-height:1.6}
+.reciter-card-action{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid #c7ad75;border-radius:12px;background:linear-gradient(145deg,#f0dfb5,#d7bd83);color:#193b2d;font-size:12px;font-weight:900}.reciter-card-action b{font-size:18px}
 @media(max-width:620px){.quran-reciter-card{gap:13px;padding:16px}.reciter-art{width:60px;height:60px;flex-basis:60px;border-radius:16px}.reciter-orbit{font-size:34px}.reciter-copy strong{font-size:16px}.reciter-copy small{font-size:10px}.reciter-card-action{padding:9px 10px;font-size:11px;gap:5px}}
 </style>
 </head>
@@ -158,7 +158,7 @@ body.dark .basmala-heading small{color:#d7c18e}
 <span class="mode" id="translationMode">আরবি + বাংলা অর্থ</span>
 </div>
 <div class="reader-tools" aria-label="Font size controls"><span class="font-label" id="fontLabel">লেখার আকার</span><button class="font-btn" id="fontDecrease" type="button" aria-label="Decrease font size">A−</button><span class="font-size-value" id="fontSizeValue">100%</span><button class="font-btn" id="fontIncrease" type="button" aria-label="Increase font size">A+</button><button class="font-btn" id="fontReset" type="button">↺</button></div>
-<a class="quran-reciter-card" id="quranReciterCard" href="./quran-player.html?surah=1"><span class="reciter-art"><span class="reciter-orbit">۞</span><span class="reciter-play">▶</span></span><span class="reciter-copy"><span class="reciter-kicker">TIBYARA • QURAN RECITATION</span><strong>কুরআন তিলাওয়াত শুনুন</strong><span class="reciter-name">মিশারি রাশিদ আল-আফাসি</span><small>সুন্দর ও সুমধুর কণ্ঠে পবিত্র কুরআনের তিলাওয়াত</small></span><span class="reciter-card-action">শুনুন <b>→</b></span></a>
+<a class="quran-reciter-card" id="quranReciterCard" href="./quran-player.html?surah=1" hidden><span class="reciter-art"><span class="reciter-orbit">۞</span><span class="reciter-play">▶</span></span><span class="reciter-copy"><span class="reciter-kicker">TIBYARA • QURAN RECITATION</span><strong>কুরআন তিলাওয়াত শুনুন</strong><span class="reciter-name">মিশারি রাশিদ আল-আফাসি</span><small>সুন্দর ও সুমধুর কণ্ঠে পবিত্র কুরআনের তিলাওয়াত</small></span><span class="reciter-card-action">শুনুন <b>→</b></span></a>
 <div class="empty-state" id="readingContent"><div class="empty-icon">۞</div><h3 id="emptyTitle">আপনার পাঠ শুরু করুন</h3><p id="emptyText">বাম পাশের তালিকা থেকে একটি সূরা নির্বাচন করুন। আরবি সবসময় মূল অবস্থায় থাকবে এবং আপনার নির্বাচিত ভাষা অনুযায়ী অনুবাদ দেখানো হবে।</p></div>
 <div class="notice" id="accuracyNote">কুরআনের আরবি পাঠ ও অনুবাদ নির্ভুল ও নির্ভরযোগ্য উৎস থেকে যুক্ত করার কাজ পরবর্তী ধাপে করা হবে। আপাতত এটি পাঠ-ইন্টারফেসের প্রাথমিক সংস্করণ।</div>
 </section>
@@ -183,7 +183,7 @@ $("surahCount").textContent=t.count;$("readerHeading").textContent=t.reader;$("r
 $("translationMode").textContent=t.mode;$("fontLabel").textContent=t.fontLabel;$("emptyTitle").textContent=t.emptyTitle;$("emptyText").textContent=t.emptyText;
 $("accuracyNote").textContent=t.note;$("footerLine").textContent=t.footer;$("surahSearch").placeholder=t.search;
 }
-let selectedSurahNumber=1;
+let selectedSurahNumber=0;
 let requestSequence=0;
 function renderSurahs(query=""){
 const t=copy[lang],list=$("surahList");list.innerHTML="";
@@ -209,7 +209,7 @@ btn.addEventListener("click",()=>{
 document.querySelectorAll(".surah-item").forEach(x=>x.classList.remove("active"));
 btn.classList.add("active");
 selectedSurahNumber=s.number;
-
+const reciterCard=$("quranReciterCard");reciterCard.href="./quran-player.html?surah="+s.number;reciterCard.hidden=false;
 $("readerHeading").textContent=localName;
 $("readerSub").textContent=type+" • "+s.numberOfAyahs.toLocaleString(lang==="bn"?"bn-BD":"en-US")+" "+t.ayah+" • "+number;
 loadSurahVerses(s);
@@ -298,10 +298,10 @@ const payload=await response.json();
 if(payload.code!==200||!Array.isArray(payload.data)||payload.data.length!==114)throw new Error("Unexpected Quran metadata");
 surahs=payload.data;
 renderSurahs($("surahSearch").value);
-if(selectedSurahNumber){$("quranAudioTrack").textContent=selectedSurahNumber+". "+qName(selectedSurahNumber);}
+
 }catch(error){$("surahList").textContent=copy[lang].error;}
 }
-$("languageBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);setText();renderSurahs($("surahSearch").value);if(selectedSurahNumber){const chosen=surahs.find(s=>s.number===selectedSurahNumber);if(chosen){$("readerHeading").textContent=lang==="bn"?bnNames[chosen.number-1]:chosen.englishName;loadSurahVerses(chosen);$("quranAudioTrack").textContent=selectedSurahNumber+". "+qName(selectedSurahNumber);}}});
+$("languageBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);setText();renderSurahs($("surahSearch").value);if(selectedSurahNumber){const chosen=surahs.find(s=>s.number===selectedSurahNumber);if(chosen){$("readerHeading").textContent=lang==="bn"?bnNames[chosen.number-1]:chosen.englishName;loadSurahVerses(chosen);}}});
 $("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");$("themeBtn").textContent=dark?"☀":"☾";localStorage.setItem("tibyara-theme",dark?"dark":"light");document.querySelector('meta[name="theme-color"]').content=dark?"#101a16":"#f6f8f3"});
 $("surahSearch").addEventListener("input",e=>renderSurahs(e.target.value));
 if(localStorage.getItem("tibyara-theme")==="dark"){$("themeBtn").textContent="☀";document.body.classList.add("dark");document.querySelector('meta[name="theme-color"]').content="#101a16"}
@@ -317,7 +317,7 @@ $("fontReset").addEventListener("click",()=>{readerFontSize=100;applyReaderFont(
 applyReaderFont();
 setText();
 
-loadSurahs();\nconst reciterCard=$("quranReciterCard");\nreciterCard.addEventListener("click",()=>{reciterCard.href="./quran-player.html?surah="+(selectedSurahNumber||1);});
+loadSurahs();
 </script>
 <script src="./assets/collection.js?v=1"></script>  <script src="./premium-motion.js?v=3"></script>
 </body>
