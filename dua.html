@@ -23,7 +23,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 </style>
 
 <link rel="stylesheet" href="./assets/soft-green-glow.css?v=1">
-  <link rel="stylesheet" href="./premium.css?v=1">\n  <link rel="stylesheet" href="./premium.css?v=1">\n</head>
+  <link rel="stylesheet" href="./premium.css?v=2">\n  <link rel="stylesheet" href="./premium.css?v=2">\n</head>
 <body>
 <header><div class="container nav"><a href="./index.html" class="logo">TIBY<span>ARA</span></a><div class="actions"><a class="control" href="./index.html" id="homeBtn">← হোম</a><button class="control" id="langBtn">English</button><button class="control" id="themeBtn" aria-label="Toggle theme">☾</button></div></div></header>
 <nav class="section-nav" aria-label="TIBYARA sections"><div class="section-nav-inner">
@@ -91,4 +91,5 @@ $("langBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStora
 $("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const d=document.body.classList.contains("dark");$("themeBtn").textContent=d?"☀":"☾";localStorage.setItem("tibyara-theme",d?"dark":"light");});
 if(localStorage.getItem("tibyara-theme")==="dark"){$("themeBtn").textContent="☀";document.body.classList.add("dark");}applyLanguage();
 </script>
-<script src="./assets/collection.js?v=1"></script></body></html>
+<script src="./assets/collection.js?v=1"></script>  <script src="./premium-motion.js?v=1"></script>
+</body></html>
