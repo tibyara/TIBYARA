@@ -10,5 +10,5 @@
  let dismissed=false;
  function dismiss(){if(dismissed)return;dismissed=true;if(reduced){layer.classList.add('is-hidden');return;}window.setTimeout(()=>layer.classList.add('is-hidden'),2100);}
  if(document.readyState==='complete')dismiss();else window.addEventListener('load',dismiss,{once:true});
- window.setTimeout(dismiss,6500);
+ window.setTimeout(()=>{if(!dismissed){dismissed=true;layer.classList.add('is-hidden');}},7000);
 })();
