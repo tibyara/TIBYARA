@@ -13,7 +13,7 @@
 </style>
 
 <link rel="stylesheet" href="./assets/soft-green-glow.css?v=1">
-  <link rel="stylesheet" href="./premium.css?v=1">\n</head>
+  <link rel="stylesheet" href="./premium.css?v=2">\n</head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="./index.html">TIBY<span>ARA</span></a><div class="nav-actions"><a class="nav-btn" href="./books.html">← বইয়ের লাইব্রেরি</a><button class="nav-btn" id="langBtn">English</button></div></div></header>
 <main class="wrap">
@@ -36,4 +36,5 @@ let lang=localStorage.getItem("tibyara-language")==="en"?"en":"bn";
 function applyLang(){document.documentElement.lang=lang;$("langBtn").textContent=lang==="bn"?"English":"বাংলা";$("heading").textContent=lang==="bn"?"খালিদ ইবনুল ওয়ালিদ (রা.)":"Khalid ibn al-Walid (RA)";$("sub").textContent=lang==="bn"?"একটি শান্ত, পরিচ্ছন্ন ও মনোযোগী পাঠের পরিবেশ।":"A calm, clean and focused reading environment.";$("status").textContent=lang==="bn"?"● পাঠের জন্য প্রস্তুত":"● Ready to read";$("readerTitle").textContent=lang==="bn"?"ডিজিটাল বই পাঠক":"Digital Book Reader";$("readerSub").textContent=lang==="bn"?"খালিদ ইবনুল ওয়ালিদ (রা.) • বাংলা সংস্করণ":"Khalid ibn al-Walid (RA) • Bangla edition";$("note").textContent=lang==="bn"?"Part নির্বাচন করে পড়া শুরু করুন। প্রতিটি অংশের PDF নিজস্ব ভিউয়ারে খুলবে।":"Choose a part to begin. Each PDF opens in the dedicated reader.";$("hint").textContent=lang==="bn"?"মোবাইলে PDF toolbar ব্যবহার করে Zoom ও পৃষ্ঠা পরিবর্তন করুন।":"Use the PDF toolbar on mobile to zoom and navigate pages."; $("prev").textContent=lang==="bn"?"← আগের অংশ":"← Previous";$("next").textContent=lang==="bn"?"পরের অংশ →":"Next →";$("open").textContent=lang==="bn"?"নতুন ট্যাবে ↗":"Open ↗";$("full").textContent=lang==="bn"?"পূর্ণপর্দা ⛶":"Fullscreen ⛶";setPart(current);}
 $("langBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);applyLang();});applyLang();setPart(0);
 </script>
+  <script src="./premium-motion.js?v=1"></script>
 </body></html>
