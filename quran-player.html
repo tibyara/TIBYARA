@@ -27,7 +27,7 @@ main{padding:34px 0 48px;flex:1}.eyebrow{text-align:center;color:#a8874d;font-si
 const reciters={
  alafasy:{name:"মিশারি রাশিদ আল-আফাসি",en:"Mishary Rashid Alafasy",query:"Alafasy",match:"alafasy"},
  yasser:{name:"ইয়াসির আদ-দোসারি",en:"Yasser Al-Dosari",query:"Yasser",match:"yasser"},
- sudais:{name:"আবদুর রহমান আস-সুদাইস",en:"Abdur Rahman Al-Sudais",query:"Sudais",match:"sudais"},
+ sudais:{name:"আবদুর রহমান আস-সুদাইস",en:"Abdur Rahman Al-Sudais",query:["Sudais","As-Sudais","Abdurrahman","Abdul Rahman Al-Sudais"],match:["sudais","sudays"]},
  luhaidan:{name:"মুহাম্মদ আল-লুহাইদান",en:"Muhammad Al-Luhaidan",query:["Luhaidan","Lohaidan","Mohammad Al-Luhaidan"],match:["luhaidan","lohaidan"]}
 };
 const names=["আল-ফাতিহা","আল-বাকারা","আলে ইমরান","আন-নিসা","আল-মায়িদা","আল-আনআম","আল-আরাফ","আল-আনফাল","আত-তাওবা","ইউনুস","হুদ","ইউসুফ","আর-রাদ","ইবরাহিম","আল-হিজর","আন-নাহল","আল-ইসরা","আল-কাহফ","মারইয়াম","ত্ব-হা","আল-আম্বিয়া","আল-হজ্জ","আল-মুমিনুন","আন-নূর","আল-ফুরকান","আশ-শুআরা","আন-নামল","আল-কাসাস","আল-আনকাবুত","আর-রূম","লুকমান","আস-সাজদাহ","আল-আহযাব","সাবা","ফাতির","ইয়াসিন","আস-সাফফাত","সাদ","আয-যুমার","গাফির","ফুসসিলাত","আশ-শূরা","আয-যুখরুফ","আদ-দুখান","আল-জাসিয়াহ","আল-আহকাফ","মুহাম্মদ","আল-ফাতহ","আল-হুজুরাত","কাফ","আয-যারিয়াত","আত-তূর","আন-নাজম","আল-কামার","আর-রহমান","আল-ওয়াকিয়াহ","আল-হাদিদ","আল-মুজাদালাহ","আল-হাশর","আল-মুমতাহিনাহ","আস-সাফ","আল-জুমুআ","আল-মুনাফিকুন","আত-তাগাবুন","আত-তালাক","আত-তাহরিম","আল-মুলক","আল-কলম","আল-হাক্কাহ","আল-মাআরিজ","নূহ","আল-জিন","আল-মুযযাম্মিল","আল-মুদ্দাসসির","আল-কিয়ামাহ","আল-ইনসান","আল-মুরসালাত","আন-নাবা","আন-নাযিআত","আবাসা","আত-তাকভির","আল-ইনফিতার","আল-মুতাফফিফিন","আল-ইনশিকাক","আল-বুরুজ","আত-তারিক","আল-আলা","আল-গাশিয়াহ","আল-ফাজর","আল-বালাদ","আশ-শামস","আল-লাইল","আদ-দুহা","আশ-শারহ","আত-তিন","আল-আলাক","আল-কদর","আল-বাইয়্যিনাহ","আয-যিলযাল","আল-আদিয়াত","আল-কারিআহ","আত-তাকাসুর","আল-আসর","আল-হুমাযাহ","আল-ফিল","কুরাইশ","আল-মাউন","আল-কাওসার","আল-কাফিরুন","আন-নাসর","আল-মাসাদ","আল-ইখলাস","আল-ফালাক","আন-নাস"];
@@ -54,9 +54,11 @@ async function getRecitationCode(){
   if(chosen)break;
  }
  if(!chosen||!chosen.code)throw new Error("সঠিক কারির তথ্য পাওয়া যায়নি");
- const rr=await fetch("https://api.mp3quran.net/v4/recitations?reciter="+encodeURIComponent(chosen.code)+"&style=murattal&all=true");
- if(!rr.ok)throw new Error("কারির তিলাওয়াতের তালিকা পাওয়া যায়নি");
- const rd=await rr.json(),recitations=rd.data||[];
+ let rr=await fetch("https://api.mp3quran.net/v4/recitations?reciter="+encodeURIComponent(chosen.code)+"&style=murattal&all=true");
+ let rd=rr.ok?await rr.json():{data:[]},recitations=rd.data||[];
+ /* Sudais catalogue entries may not be tagged murattal; retry without a style filter. */
+ if(!recitations.length){rr=await fetch("https://api.mp3quran.net/v4/recitations?reciter="+encodeURIComponent(chosen.code)+"&all=true");if(rr.ok){rd=await rr.json();recitations=rd.data||[];}}
+ if(!recitations.length)throw new Error("এই কারির সম্পূর্ণ তিলাওয়াতের তালিকা পাওয়া যায়নি");
  const best=recitations.find(x=>x.coverage&&x.coverage.complete)||
   recitations.find(x=>x.coverage&&Array.isArray(x.coverage.surahs)&&x.coverage.surahs.includes(surahNumber))||
   (recitations.length===1?recitations[0]:null);
