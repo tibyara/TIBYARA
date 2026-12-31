@@ -6,7 +6,7 @@
  if(loader){
   loader.setAttribute("role","status");
   loader.setAttribute("aria-label","Loading TIBYARA");
-  if(!loader.querySelector(".tp-loader-scene")){
+  if(!loader.querySelector(".tp-loader-scene")&&!loader.querySelector(".loader-inner")){
    loader.innerHTML='<div class="tp-loader-scene"><div class="tp-loader-orbit" aria-hidden="true"></div><i class="tp-loader-petal p1" aria-hidden="true"></i><i class="tp-loader-petal p2" aria-hidden="true"></i><i class="tp-loader-petal p3" aria-hidden="true"></i><i class="tp-loader-petal p4" aria-hidden="true"></i><div class="tp-loader-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M10 18h44v6H35v27h-6V24H10z" fill="#F8F5E9"/><path d="M38 46c1-10 8-17 17-18-1 10-7 17-17 18Z" fill="#D7C18C"/><path d="M40 44c4-6 8-10 13-13" stroke="#315D45" stroke-width="2" stroke-linecap="round"/></svg></div><div class="tp-loader-name">TIBY<span>ARA</span></div><div class="tp-loader-tag">A World of Islamic Knowledge</div><div class="tp-loader-line" aria-hidden="true"></div></div>';
   }
   let closed=false;
