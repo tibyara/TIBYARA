@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251a"><meta name="description" content="Listen to Quran recitation by Mishary Rashid Alafasy on TIBYARA.">
+<title>Quran Recitation Player | TIBYARA</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#315b40,#10251a 60%,#09150f);color:#f5f3e9;font-family:"DM Sans","Noto Sans Bengali",sans-serif;display:flex;flex-direction:column}a{color:inherit;text-decoration:none}button,select{font:inherit}
+header{height:70px;border-bottom:1px solid rgba(231,211,166,.15);display:flex;align-items:center}.nav{width:min(1050px,91%);margin:auto;display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:900;letter-spacing:1.5px}.brand span{color:#d7bd83}.back{font-size:12px;color:#e2d1a9;border:1px solid rgba(231,211,166,.3);padding:9px 13px;border-radius:10px}
+main{width:min(620px,92%);margin:auto;padding:38px 0 55px;flex:1}.eyebrow{text-align:center;color:#d7bd83;font-size:10px;font-weight:800;letter-spacing:3px}.player-card{margin-top:20px;padding:clamp(22px,5vw,38px);border:1px solid rgba(222,197,143,.32);border-radius:27px;background:radial-gradient(ellipse at 50% 0%,rgba(130,165,111,.2),transparent 45%),linear-gradient(155deg,rgba(35,69,47,.96),rgba(12,29,19,.98));box-shadow:0 30px 90px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.06);text-align:center}
+.seal{width:180px;height:180px;max-width:55vw;margin:8px auto 25px;border:1px solid rgba(222,197,143,.55);border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,rgba(218,193,137,.16),transparent 65%);box-shadow:inset 0 0 0 10px rgba(255,255,255,.025),0 15px 45px rgba(0,0,0,.2)}
+.seal:before,.seal:after{content:"";position:absolute;inset:13px;border:1px solid rgba(222,197,143,.22);border-radius:50%}.seal:after{inset:27px;border-style:dashed;opacity:.6}.seal span{font-family:"Amiri",serif;font-size:85px;color:#e1c991;text-shadow:0 5px 25px rgba(222,197,143,.25)}
+.kicker{color:#d7bd83;font-size:9px;font-weight:800;letter-spacing:2.5px}.player-card h1{font-size:clamp(23px,5vw,30px);margin:10px 0 6px}.reciter{color:#e4d2aa;font-size:14px;font-weight:700}.subline{color:#aebdaf;font-size:11px;margin-top:8px}
+.status{margin:24px auto 12px;color:#c4d1c1;font-size:12px;min-height:20px}.progress-wrap{margin:0 0 20px}.time-row{display:flex;justify-content:space-between;color:#b8c7b7;font-size:10px;font-variant-numeric:tabular-nums;margin-bottom:8px}input[type=range]{width:100%;height:5px;appearance:none;border-radius:20px;outline:none;background:linear-gradient(90deg,#d5bc82 0%,#d5bc82 0%,rgba(255,255,255,.2) 0%);cursor:pointer}input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:#e7d29e;border:2px solid #183b2b;box-shadow:0 0 0 3px rgba(231,210,158,.18)}input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #183b2b;border-radius:50%;background:#e7d29e}
+.controls{display:flex;align-items:center;justify-content:center;gap:18px}.controls button{border:0;cursor:pointer}.step{width:43px;height:43px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)!important;color:#f2e5c4;font-size:18px}.play{width:68px;height:68px;border-radius:50%;background:linear-gradient(145deg,#f0dba9,#bd9b5d);color:#183b2c;font-size:26px;box-shadow:0 9px 27px rgba(197,166,103,.24),inset 0 1px rgba(255,255,255,.65)}.selector{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:25px;color:#c8d4c7;font-size:11px}.selector select{max-width:65%;padding:9px 12px;border-radius:10px;border:1px solid rgba(224,201,153,.35);background:#193625;color:#f3ecd9}
+.footer{text-align:center;color:#849888;font-size:10px;padding:20px}.footer b{color:#d5bc82;letter-spacing:1px}
+@media(max-width:480px){main{padding-top:25px}.player-card{border-radius:22px}.seal{width:150px;height:150px}.seal span{font-size:72px}.controls{gap:13px}.play{width:62px;height:62px}}
+</style></head>
+<body>
+<header><div class="nav"><a class="brand" href="./index.html">TIBY<span>ARA</span></a><a class="back" href="./quran.html">← কুরআনে ফিরে যান</a></div></header>
+<main><div class="eyebrow">TIBYARA • THE HOLY QURAN</div><section class="player-card">
+<div class="seal"><span>۞</span></div><div class="kicker">BEAUTIFUL QURAN RECITATION</div>
+<h1 id="surahName">সূরা আল-ফাতিহা</h1><div class="reciter">মিশারি রাশিদ আল-আফাসি</div><p class="subline">পবিত্র কুরআনের হৃদয়ছোঁয়া তিলাওয়াত</p>
+<div class="status" id="status">তিলাওয়াত লোড হচ্ছে…</div>
+<div class="progress-wrap"><div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div><input id="progress" type="range" min="0" max="1000" value="0" aria-label="তিলাওয়াতের অগ্রগতি"></div>
+<div class="controls"><button class="step" id="previous" aria-label="আগের সূরা">⏮</button><button class="play" id="toggle" aria-label="চালু বা বিরতি">Ⅱ</button><button class="step" id="next" aria-label="পরের সূরা">⏭</button></div>
+<div class="selector"><label for="surahSelect">সূরা নির্বাচন</label><select id="surahSelect"></select></div>
+<audio id="audio" preload="auto"></audio>
+</section></main><footer class="footer"><b>TIBYARA</b> · A World of Islamic Knowledge</footer>
+<script>
+const names=["আল-ফাতিহা","আল-বাকারা","আলে ইমরান","আন-নিসা","আল-মায়িদা","আল-আনআম","আল-আরাফ","আল-আনফাল","আত-তাওবা","ইউনুস","হুদ","ইউসুফ","আর-রাদ","ইবরাহিম","আল-হিজর","আন-নাহল","আল-ইসরা","আল-কাহফ","মারইয়াম","ত্ব-হা","আল-আম্বিয়া","আল-হজ্জ","আল-মুমিনুন","আন-নূর","আল-ফুরকান","আশ-শুআরা","আন-নামল","আল-কাসাস","আল-আনকাবুত","আর-রূম","লুকমান","আস-সাজদাহ","আল-আহযাব","সাবা","ফাতির","ইয়াসিন","আস-সাফফাত","সাদ","আয-যুমার","গাফির","ফুসসিলাত","আশ-শূরা","আয-যুখরুফ","আদ-দুখান","আল-জাসিয়াহ","আল-আহকাফ","মুহাম্মদ","আল-ফাতহ","আল-হুজুরাত","কাফ","আয-যারিয়াত","আত-তূর","আন-নাজম","আল-কামার","আর-রহমান","আল-ওয়াকিয়াহ","আল-হাদিদ","আল-মুজাদালাহ","আল-হাশর","আল-মুমতাহিনাহ","আস-সাফ","আল-জুমুআ","আল-মুনাফিকুন","আত-তাগাবুন","আত-তালাক","আত-তাহরিম","আল-মুলক","আল-কলম","আল-হাক্কাহ","আল-মাআরিজ","নূহ","আল-জিন","আল-মুযযাম্মিল","আল-মুদ্দাসসির","আল-কিয়ামাহ","আল-ইনসান","আল-মুরসালাত","আন-নাবা","আন-নাযিআত","আবাসা","আত-তাকভির","আল-ইনফিতার","আল-মুতাফফিফিন","আল-ইনশিকাক","আল-বুরুজ","আত-তারিক","আল-আলা","আল-গাশিয়াহ","আল-ফাজর","আল-বালাদ","আশ-শামস","আল-লাইল","আদ-দুহা","আশ-শারহ","আত-তিন","আল-আলাক","আল-কদর","আল-বাইয়্যিনাহ","আয-যিলযাল","আল-আদিয়াত","আল-কারিআহ","আত-তাকাসুর","আল-আসর","আল-হুমাযাহ","আল-ফিল","কুরাইশ","আল-মাউন","আল-কাওসার","আল-কাফিরুন","আন-নাসর","আল-মাসাদ","আল-ইখলাস","আল-ফালাক","আন-নাস"];
+const audio=document.getElementById("audio"),select=document.getElementById("surahSelect"),name=document.getElementById("surahName"),status=document.getElementById("status"),toggle=document.getElementById("toggle"),progress=document.getElementById("progress");
+let current=Math.min(114,Math.max(1,Number(new URLSearchParams(location.search).get("surah"))||1));
+names.forEach((n,i)=>{const o=document.createElement("option");o.value=i+1;o.textContent=(i+1)+". "+n;select.appendChild(o)});
+function fmt(s){if(!Number.isFinite(s))return"0:00";return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")}
+function paint(){const p=audio.duration?audio.currentTime/audio.duration*100:0;progress.value=Math.round(p*10);progress.style.background="linear-gradient(90deg,#d5bc82 "+p+"%,rgba(255,255,255,.2) "+p+"%)";document.getElementById("currentTime").textContent=fmt(audio.currentTime);document.getElementById("duration").textContent=fmt(audio.duration)}
+function loadSurah(n,autoplay=true){current=Math.min(114,Math.max(1,n));select.value=current;name.textContent="সূরা "+names[current-1];status.textContent="সূরা "+names[current-1]+" লোড হচ্ছে…";toggle.textContent="Ⅱ";audio.pause();audio.src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/"+current+".mp3";audio.load();if(autoplay)audio.play().then(()=>status.textContent="এখন তিলাওয়াত চলছে").catch(()=>{status.textContent="অডিও স্বয়ংক্রিয়ভাবে চালু হয়নি। Play চাপুন।";toggle.textContent="▶"})}
+toggle.addEventListener("click",()=>{if(audio.paused)audio.play().then(()=>{toggle.textContent="Ⅱ";status.textContent="এখন তিলাওয়াত চলছে"}).catch(()=>status.textContent="অডিও চালু হয়নি। আবার চেষ্টা করুন।");else audio.pause()});
+document.getElementById("previous").addEventListener("click",()=>loadSurah(Math.max(1,current-1)));
+document.getElementById("next").addEventListener("click",()=>loadSurah(Math.min(114,current+1)));
+select.addEventListener("change",()=>loadSurah(Number(select.value)));
+audio.addEventListener("play",()=>{toggle.textContent="Ⅱ";status.textContent="এখন তিলাওয়াত চলছে"});
+audio.addEventListener("pause",()=>{toggle.textContent="▶";if(!audio.ended)status.textContent="তিলাওয়াত বিরতিতে আছে"});
+audio.addEventListener("loadedmetadata",paint);audio.addEventListener("timeupdate",paint);
+audio.addEventListener("ended",()=>{if(current<114)loadSurah(current+1);else{status.textContent="শেষ সূরা সম্পন্ন হয়েছে";toggle.textContent="▶"}});
+audio.addEventListener("error",()=>{status.textContent="অডিও লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার Play চাপুন";toggle.textContent="▶"});
+progress.addEventListener("input",()=>{if(audio.duration)audio.currentTime=audio.duration*Number(progress.value)/1000});
+loadSurah(current,true);
+</script></body></html>
