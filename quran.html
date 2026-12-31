@@ -103,6 +103,14 @@ body.dark .basmala-heading small{color:#d7c18e}
 </style>
 <link rel="stylesheet" href="./assets/soft-green-glow.css?v=1">
   <link rel="stylesheet" href="./premium.css?v=4">
+<style>
+.quran-audio-launch{margin:14px 0 4px;border:1px solid var(--border);background:var(--primary);color:#fff;border-radius:12px;padding:11px 16px;font-weight:800;box-shadow:0 8px 22px rgba(25,59,48,.12)}
+.quran-audio-player[hidden]{display:none!important}
+.quran-audio-player.is-open{position:fixed;z-index:10020;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 30px));margin:0;padding:22px;border-radius:20px;background:var(--surface);box-shadow:0 0 0 100vmax rgba(8,20,14,.58),0 24px 80px rgba(0,0,0,.28);animation:quranPlayerIn .24s ease-out}
+.quran-audio-head>div{display:grid;gap:5px}.quran-audio-close{width:34px;height:34px;border:1px solid var(--border);border-radius:50%;background:var(--soft);color:var(--primary);font-size:23px;line-height:1}
+@keyframes quranPlayerIn{from{opacity:0;translate:0 10px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+@media(prefers-reduced-motion:reduce){.quran-audio-player.is-open{animation:none}}
+</style>
 </head>
 <body>
 <header><div class="container nav">
@@ -140,7 +148,7 @@ body.dark .basmala-heading small{color:#d7c18e}
 <span class="mode" id="translationMode">আরবি + বাংলা অর্থ</span>
 </div>
 <div class="reader-tools" aria-label="Font size controls"><span class="font-label" id="fontLabel">লেখার আকার</span><button class="font-btn" id="fontDecrease" type="button" aria-label="Decrease font size">A−</button><span class="font-size-value" id="fontSizeValue">100%</span><button class="font-btn" id="fontIncrease" type="button" aria-label="Increase font size">A+</button><button class="font-btn" id="fontReset" type="button">↺</button></div>
-<div class="quran-audio-player" id="quranAudioPanel"><div class="quran-audio-head"><strong>কুরআন তিলাওয়াত · মিশারি আল-আফাসি</strong><small id="quranAudioTrack">সূরা নির্বাচন করুন</small></div><div class="quran-audio-controls"><button type="button" id="quranAudioPrev">⏮ আগের সূরা</button><button type="button" class="main" id="quranAudioToggle">▶ চালু</button><button type="button" id="quranAudioNext">পরের সূরা ⏭</button><input type="range" id="quranAudioProgress" min="0" max="1000" value="0" aria-label="অডিও অগ্রগতি"></div><div class="quran-audio-status" id="quranAudioStatus">একটি সূরা চালু করলে শেষ হলে পরের সূরা স্বয়ংক্রিয়ভাবে বাজবে।</div><audio id="quranAudio" preload="none"></audio></div>
+<button type="button" class="quran-audio-launch" id="quranAudioLaunch">▶ কুরআন তিলাওয়াত চালান</button><div class="quran-audio-player" id="quranAudioPanel" hidden><div class="quran-audio-head"><div><strong>কুরআন তিলাওয়াত · মিশারি আল-আফাসি</strong><small id="quranAudioTrack">সূরা নির্বাচন করুন</small></div><button type="button" class="quran-audio-close" id="quranAudioClose" aria-label="প্লেয়ার বন্ধ করুন">×</button></div><div class="quran-audio-controls"><button type="button" id="quranAudioPrev">⏮ আগের সূরা</button><button type="button" class="main" id="quranAudioToggle">▶ চালু</button><button type="button" id="quranAudioNext">পরের সূরা ⏭</button><input type="range" id="quranAudioProgress" min="0" max="1000" value="0" aria-label="অডিও অগ্রগতি"></div><div class="quran-audio-status" id="quranAudioStatus">একটি সূরা নির্বাচন করে তিলাওয়াত চালু করুন।</div><audio id="quranAudio" preload="none"></audio></div>
 <div class="empty-state" id="readingContent"><div class="empty-icon">۞</div><h3 id="emptyTitle">আপনার পাঠ শুরু করুন</h3><p id="emptyText">বাম পাশের তালিকা থেকে একটি সূরা নির্বাচন করুন। আরবি সবসময় মূল অবস্থায় থাকবে এবং আপনার নির্বাচিত ভাষা অনুযায়ী অনুবাদ দেখানো হবে।</p></div>
 <div class="notice" id="accuracyNote">কুরআনের আরবি পাঠ ও অনুবাদ নির্ভুল ও নির্ভরযোগ্য উৎস থেকে যুক্ত করার কাজ পরবর্তী ধাপে করা হবে। আপাতত এটি পাঠ-ইন্টারফেসের প্রাথমিক সংস্করণ।</div>
 </section>
@@ -203,11 +211,15 @@ list.appendChild(btn);
 
 const qAudio=$("quranAudio"),qPanel=$("quranAudioPanel");
 let qAutoAdvance=true;
+function qOpenPlayer(){qPanel.hidden=false;qPanel.classList.add("is-open");}
+function qClosePlayer(){qAudio.pause();qPanel.classList.remove("is-open");qPanel.hidden=true;}
+$("quranAudioLaunch").addEventListener("click",()=>{qOpenPlayer();});
+$("quranAudioClose").addEventListener("click",qClosePlayer);
+qPanel.addEventListener("click",event=>{if(event.target===qPanel)qClosePlayer();});
 function qName(number){const item=surahs.find(s=>s.number===number);return item?(lang==="bn"?bnNames[number-1]:item.englishName):"Surah "+number;}
 function qLoadAudio(number,autoplay=true){
  if(number<1||number>114)return;
  selectedSurahNumber=number;
- qPanel.hidden=false;
  $("quranAudioTrack").textContent=number+". "+qName(number);
  $("quranAudioStatus").textContent="সূরা "+qName(number)+"-এর অডিও লোড হচ্ছে…";
  $("quranAudioToggle").textContent="▶ চালু";
@@ -219,6 +231,7 @@ function qLoadAudio(number,autoplay=true){
  if(autoplay)qAudio.play().catch(()=>{$("quranAudioStatus").textContent="অডিও চালু হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার Play চাপুন।";$("quranAudioToggle").textContent="▶ আবার চালু";});
 }
 $("quranAudioToggle").addEventListener("click",()=>{
+ qOpenPlayer();
  if(!qAudio.src||qAudio.error){qLoadAudio(selectedSurahNumber||1,true);return;}
  if(qAudio.paused)qAudio.play().catch(()=>{
   $("quranAudioStatus").textContent="অডিও চালু করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন, তারপর আবার চেষ্টা করুন।";
