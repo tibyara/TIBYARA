@@ -1,7 +1,7 @@
-const CACHE_NAME = "tibyara-offline-v18";
+const CACHE_NAME = "tibyara-offline-v19";
 const BASE = self.registration.scope;
 const PAGES = [
-  "", "index.html", "theme.css", "premium.css", "premium-motion.js", "assets/soft-green-glow.css", "ai.html", "offline.html", "account.html", "admin.html", "admin-section.html", "articles.html",
+  "", "index.html", "theme.css", "premium.css", "premium-motion.js", "assets/soft-green-glow.css", "assets/Gemini_Generated_Image_a7f14274f51b3d89.jpeg", "ai.html", "offline.html", "account.html", "admin.html", "admin-section.html", "articles.html",
   "audio.html", "books.html", "collection.html", "dua.html",
   "khalid-reading.html", "lectures.html", "login.html", "nasheed.html",
   "quran.html", "signup.html", "tools.html", "video.html", "favicon.svg", "account-nav.js", "auth.css", "auth.js", "admin.js", "admin-section.js",
