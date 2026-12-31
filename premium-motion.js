@@ -1,25 +1,23 @@
-/* TIBYARA refresh animation — brief, smooth and never blocks the page for long. */
+/* TIBYARA wordmark intro — slow, minimal, and never waits for network assets. */
 (function(){
  "use strict";
  function show(){
   if(!document.body||document.getElementById("tibyara-loader"))return;
-  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const layer=document.createElement("div");
   layer.id="tibyara-loader";
   layer.className="tr-loader-overlay";
   layer.setAttribute("role","status");
-  layer.setAttribute("aria-label","Loading TIBYARA");
-  layer.innerHTML='<div class="tr-loader-scene"><div class="tr-loader-orbit"></div><div class="tr-loader-symbol" aria-hidden="true"><span>۞</span></div><div class="tr-loader-wordmark">TIBY<span>ARA</span></div><div class="tr-loader-tag">A WORLD OF ISLAMIC KNOWLEDGE</div><div class="tr-loader-progress"><i></i></div></div>';
+  layer.setAttribute("aria-label","TIBYARA");
+  layer.innerHTML='<div class="tr-loader-wordmark" aria-hidden="true">TIBYARA</div>';
   document.body.insertBefore(layer,document.body.firstChild);
-  let closed=false;
+  let dismissed=false;
   function dismiss(){
-   if(closed)return;closed=true;
+   if(dismissed)return;dismissed=true;
    layer.classList.add("is-hidden");
-   window.setTimeout(()=>layer.remove(),500);
+   window.setTimeout(()=>layer.remove(),700);
   }
-  /* The overlay has a short fixed lifetime; slow external assets cannot trap the visitor. */
-  window.setTimeout(dismiss,reduced?850:1450);
-  window.setTimeout(dismiss,2600);
+  /* Let the wordmark finish its calm reveal; never wait for slow page resources. */
+  window.setTimeout(dismiss,4100);
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show,{once:true});
  else show();
