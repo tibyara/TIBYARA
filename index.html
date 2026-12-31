@@ -108,8 +108,8 @@ header{
   align-items:center;
   justify-content:center;
   background:
-    linear-gradient(rgba(55,5,13,.18),rgba(55,5,13,.28)),
-    url("./assets/Gemini_Generated_Image_dk0ilcdk0ilcdk0i.jpeg");
+    linear-gradient(rgba(24,48,34,.10),rgba(24,48,34,.16)),
+    url("./assets/Gemini_Generated_Image_a7f14274f51b3d89.jpeg");
   background-position:center;
   background-size:cover;
   isolation:isolate;
@@ -163,8 +163,8 @@ header{
 .home-ai-search{max-width:760px}
 .home-ai-search input{font-size:15px!important}
 .home-ai-search button{padding:13px 20px!important}
-.ai-mode-button{background:linear-gradient(135deg,#b58a4e,#8d2935)!important;color:#fff!important;border:1px solid rgba(255,224,177,.75)!important;font-weight:800!important}
-.ai-mode-button.is-ai-close{width:44px;min-width:44px;height:44px;padding:0!important;border-radius:50%!important;font-size:27px!important;line-height:1!important;background:linear-gradient(135deg,#8d2935,#6e1d2a)!important}
+.ai-mode-button{background:#315b43!important;color:#fff!important;border:1px solid rgba(255,224,177,.75)!important;font-weight:800!important}
+.ai-mode-button.is-ai-close{width:44px;min-width:44px;height:44px;padding:0!important;border-radius:50%!important;font-size:27px!important;line-height:1!important;background:#244b38!important}
 #searchButton[hidden]{display:none!important}
 .home-search-results{display:none;width:100%;max-width:760px;text-align:left;background:rgba(255,248,238,.97);color:#56202a;border:1px solid rgba(232,202,157,.88);border-radius:13px;overflow:hidden;box-shadow:0 12px 30px rgba(43,5,12,.18)}
 .home-search-results.show{display:block}
@@ -512,10 +512,10 @@ body.dark .hero-wallpaper:before,body.dark .hero-wallpaper:after{
 
 /* FINAL HOMEPAGE WALLPAPER OVERRIDE — keep this AFTER all theme CSS */
 .hero-wallpaper{
-  background-color:#650d1b!important;
+  background-color:#315b43!important;
   background-image:
-    linear-gradient(rgba(55,5,13,.14),rgba(55,5,13,.22)),
-    url("./assets/Gemini_Generated_Image_dk0ilcdk0ilcdk0i.jpeg")!important;
+    linear-gradient(rgba(24,48,34,.10),rgba(24,48,34,.16)),
+    url("./assets/Gemini_Generated_Image_a7f14274f51b3d89.jpeg")!important;
   background-position:center center!important;
   background-size:cover!important;
   background-repeat:no-repeat!important;
@@ -542,8 +542,8 @@ body.dark .hero-wallpaper:before,body.dark .hero-wallpaper:after{
 }
 .search-box button:hover{filter:brightness(1.08)}
 body.dark .hero-wallpaper{
-  background-color:#650d1b!important;
-  background-image:linear-gradient(rgba(40,3,10,.24),rgba(40,3,10,.32)),url("./assets/Gemini_Generated_Image_dk0ilcdk0ilcdk0i.jpeg")!important;
+  background-color:#315b43!important;
+  background-image:linear-gradient(rgba(24,48,34,.10),rgba(24,48,34,.16)),url("./assets/Gemini_Generated_Image_a7f14274f51b3d89.jpeg")!important;
   background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important
 }
 
@@ -784,7 +784,7 @@ body.dark .site-footer{background:linear-gradient(135deg,#0d1e17,#173526 55%,#0e
 @media(prefers-reduced-motion:reduce){.about-value,.contact-section .contact-link{transition:none}.about-value:hover,.contact-section .contact-link:hover{transform:none}}
 </style>
 <link rel="stylesheet" href="./assets/soft-green-glow.css?v=1">
-  <link rel="stylesheet" href="./premium.css?v=3">
+  <link rel="stylesheet" href="./premium.css?v=4">
 </head>
 
 <body>
@@ -792,9 +792,7 @@ body.dark .site-footer{background:linear-gradient(135deg,#0d1e17,#173526 55%,#0e
 <div id="tibyara-loader" aria-label="Loading TIBYARA" role="status">
   <div class="loader-inner">
     <div class="loader-brand" aria-label="TIBYARA"><span class="loader-letter">T</span><span class="loader-letter">I</span><span class="loader-letter">B</span><span class="loader-letter">Y</span><span class="loader-letter gold">A</span><span class="loader-letter gold">R</span><span class="loader-letter gold">A</span></div>
-    <div class="loader-tagline">A WORLD OF ISLAMIC KNOWLEDGE</div>
-    <div class="loader-progress" aria-hidden="true"><span></span></div>
-  </div>
+    </div>
 </div>
 
 <header>
@@ -1245,13 +1243,6 @@ document.getElementById("searchForm").addEventListener("submit",function(event){
 
 loadPreferences();
 
-// Hide the intro after the page is ready and the logo animation has played.
-window.addEventListener("load",function(){
-  window.setTimeout(function(){
-    const loader=document.getElementById("tibyara-loader");
-    if(loader) loader.classList.add("is-hidden");
-  },2100);
-});
 </script>
 <script type="module" src="./account-nav.js"></script>
 
@@ -1262,6 +1253,6 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-  <script src="./premium-motion.js?v=2"></script>
+  <script src="./premium-motion.js?v=3"></script>
 </body>
 </html>
