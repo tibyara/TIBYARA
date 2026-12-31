@@ -785,6 +785,16 @@ body.dark .site-footer{background:linear-gradient(135deg,#0d1e17,#173526 55%,#0e
 </style>
 <link rel="stylesheet" href="./assets/soft-green-glow.css?v=1">
   <link rel="stylesheet" href="./premium.css?v=4">
+<style>
+/* Refined TIBYARA wordmark: a slightly bolder botanical signature */
+.logo{gap:8px;position:relative;}
+.logo .logo-mark{width:29px;height:29px;display:inline-grid;place-items:center;flex:0 0 29px;color:#668d68!important;background:linear-gradient(145deg,rgba(226,239,222,.92),rgba(255,255,255,.72));border:1px solid rgba(117,151,112,.28);border-radius:10px;box-shadow:0 3px 10px rgba(49,93,73,.09);animation:logoMarkDrift 3.8s ease-in-out infinite;}
+.logo .logo-mark svg{width:20px;height:20px;overflow:visible;}
+.logo .logo-mark svg path{transform-origin:50% 85%;}
+.logo:hover .logo-mark{color:#b28b50!important;box-shadow:0 5px 15px rgba(49,93,73,.16);}
+@keyframes logoMarkDrift{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.logo .logo-mark{animation:none}}
+</style>
 </head>
 
 <body>
@@ -797,7 +807,7 @@ body.dark .site-footer{background:linear-gradient(135deg,#0d1e17,#173526 55%,#0e
 
 <header>
   <div class="container navbar">
-    <a href="./index.html" class="logo">TIBY<span>ARA</span></a>
+    <a href="./index.html" class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27C15 19 16 11 16 5M16 19C9 19 5 15 4 9c7 0 11 4 12 10M16 15c7 0 11-4 12-10-7 0-11 4-12 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 5c-3-3-2-5 0-5s3 2 0 5Z" fill="currentColor"/></svg></span>TIBY<span>ARA</span></a>
 
     <nav class="navlinks">
       <a href="#">Home</a>
