@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TIBYARA">
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#315d49"/>
-  <path d="M13 14h38v7H35v29h-7V21H13z" fill="#f6f8f3"/>
-  <path d="M39 47c1-10 8-17 18-18-1 10-8 17-18 18Z" fill="#d8c18d"/>
-  <path d="M40 46c3-6 8-11 14-14" fill="none" stroke="#315d49" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="50" cy="13" r="3" fill="#d8c18d" opacity=".9"/>
+<rect width="64" height="64" rx="18" fill="#173b2b"/>
+<path d="M12 19h40v5H33v27h-5V24H12z" fill="#f7f5ed"/>
+<path d="M37 45c1-10 8-17 17-18-1 10-7 17-17 18Z" fill="#cbb477"/>
+<path d="M39 44c4-6 8-10 13-13" fill="none" stroke="#173b2b" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M32 10c3 4 3 7 0 10-3-3-3-6 0-10Z" fill="#cbb477"/>
 </svg>
