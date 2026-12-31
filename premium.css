@@ -286,3 +286,33 @@ input,textarea,select{accent-color:#426d50}
 @keyframes wordmarkReveal{to{opacity:1;transform:translateY(0)}}
 @keyframes wordmarkProgress{0%{transform:translateX(-120%)}100%{transform:translateX(260%)}}
 @media(prefers-reduced-motion:reduce){.loader-letter,.loader-progress span{animation:none!important;opacity:1!important;transform:none!important}}
+
+
+/* Calm, consistent TIBYARA light theme and correct rainy-window wallpaper */
+.hero-wallpaper{
+ background-image:linear-gradient(rgba(24,48,34,.10),rgba(24,48,34,.16)),url("./assets/Gemini_Generated_Image_a7f14274f51b3d89.jpeg")!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;
+}
+.hero-wallpaper:before,.hero-wallpaper:after{display:none!important;content:none!important}
+.home-ai-label,.home-ai-caption,.hero-note{color:#fff!important;text-shadow:0 1px 5px rgba(25,52,36,.45)!important}
+.home-ai-search{background:rgba(255,255,255,.97)!important;border:1px solid rgba(255,255,255,.9)!important;backdrop-filter:none!important}
+.home-ai-search #searchButton,.home-ai-search .ai-mode-button{
+ background:#315b43!important;color:#fff!important;border:1px solid #315b43!important;
+ border-radius:11px!important;box-shadow:none!important;
+}
+.home-ai-search #searchButton:hover,.home-ai-search .ai-mode-button:hover{background:#244b38!important}
+.home-ai-search .voice-search-button{background:#edf3eb!important;color:#315b43!important;border:1px solid #d8e4d7!important;border-radius:11px!important}
+.home-search-results{background:#fff!important;color:#244b38!important;border-color:#dfe8dd!important}
+.home-search-results a{color:#244b38!important;border-color:#e8eee6!important}
+.home-search-results a:hover{background:#f2f6f0!important}
+#tibyara-loader{background:#fbfaf5!important}
+#tibyara-loader:before,#tibyara-loader:after{display:none!important;content:none!important}
+.loader-inner{min-height:0!important;gap:0!important;padding:20px!important}
+.loader-brand{font-size:clamp(42px,9vw,74px)!important;letter-spacing:.12em!important;color:#28563b!important;text-shadow:none!important}
+.loader-brand span,.loader-brand .gold{color:#28563b!important}
+.loader-letter{animation:wordmarkReveal .42s ease-out forwards!important}
+.loader-letter:nth-child(2){animation-delay:.04s!important}.loader-letter:nth-child(3){animation-delay:.08s!important}
+.loader-letter:nth-child(4){animation-delay:.12s!important}.loader-letter:nth-child(5){animation-delay:.16s!important}
+.loader-letter:nth-child(6){animation-delay:.20s!important}.loader-letter:nth-child(7){animation-delay:.24s!important}
+.hero,.intro,.welcome,.hero-wallpaper,.section-hero{animation:none!important}
+@media(prefers-reduced-motion:reduce){.loader-letter{animation:none!important;opacity:1!important;transform:none!important}}
