@@ -219,8 +219,11 @@ function qLoadAudio(number,autoplay=true){
  if(autoplay)qAudio.play().catch(()=>{$("quranAudioStatus").textContent="অডিও চালু হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার Play চাপুন।";$("quranAudioToggle").textContent="▶ আবার চালু";});
 }
 $("quranAudioToggle").addEventListener("click",()=>{
- if(!qAudio.src){if(selectedSurahNumber)qLoadAudio(selectedSurahNumber,true);return;}
- if(qAudio.paused)qAudio.play().catch(()=>{$("quranAudioStatus").textContent="অডিও চালু করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";});
+ if(!qAudio.src||qAudio.error){qLoadAudio(selectedSurahNumber||1,true);return;}
+ if(qAudio.paused)qAudio.play().catch(()=>{
+  $("quranAudioStatus").textContent="অডিও চালু করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন, তারপর আবার চেষ্টা করুন।";
+  $("quranAudioToggle").textContent="↻ আবার চেষ্টা";
+ });
  else qAudio.pause();
 });
 $("quranAudioPrev").addEventListener("click",()=>qLoadAudio(Math.max(1,(selectedSurahNumber||1)-1),true));
