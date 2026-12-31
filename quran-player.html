@@ -75,7 +75,16 @@ async function loadTrack(){
   if(!url)throw new Error("সম্পূর্ণ সূরার অডিও লিংক পাওয়া যায়নি");
   audio.src=url;audio.load();$("toggle").disabled=false;
   $("status").textContent="অডিও প্রস্তুত। শুনতে Play চাপুন।";
- }catch(e){$("status").textContent=e.message||"অডিও লোড হয়নি। পরে আবার চেষ্টা করুন।"}
+ }catch(e){
+  if(reciterId==="sudais"){
+   /* Published Sudais full-surah catalogue fallback. */
+   const fallbackUrl="https://server11.mp3quran.net/sds/"+String(surahNumber).padStart(3,"0")+".mp3";
+   audio.src=fallbackUrl;audio.load();$("toggle").disabled=false;
+   $("status").textContent="সুদাইসের সম্পূর্ণ তিলাওয়াত প্রস্তুত। শুনতে Play চাপুন।";
+   return;
+  }
+  $("status").textContent=e.message||"অডিও লোড হয়নি। পরে আবার চেষ্টা করুন।";
+ }
 }
 $("toggle").addEventListener("click",()=>{if(audio.paused)audio.play().then(()=>$("toggle").textContent="Ⅱ").catch(()=>$("status").textContent="অডিও চালু করা যায়নি। আবার চেষ্টা করুন।");else audio.pause()});
 $("previous").addEventListener("click",()=>{if(surahNumber>1)location.href="./quran-player.html?reciter="+encodeURIComponent(reciterId)+"&surah="+(surahNumber-1)});
