@@ -102,7 +102,8 @@ body.dark .basmala-heading small{color:#d7c18e}
 @media(max-width:650px){.section-nav-inner{gap:4px;padding:8px 0}.section-nav a{padding:7px 9px;font-size:11px}.section-logo{width:23px;height:23px}}
 </style>
 <link rel="stylesheet" href="./assets/soft-green-glow.css?v=1">
-  <link rel="stylesheet" href="./premium.css?v=2">\n</head>
+  <link rel="stylesheet" href="./premium.css?v=2">
+</head>
 <body>
 <header><div class="container nav">
 <a href="./index.html" class="logo">TIBY<span>ARA</span></a>
@@ -208,17 +209,26 @@ function qLoadAudio(number,autoplay=true){
  selectedSurahNumber=number;
  qPanel.hidden=false;
  $("quranAudioTrack").textContent=number+". "+qName(number);
- $("quranAudioStatus").textContent="সূরা "+qName(number)+" চালু হচ্ছে…";
+ $("quranAudioStatus").textContent="সূরা "+qName(number)+"-এর অডিও লোড হচ্ছে…";
+ $("quranAudioToggle").textContent="▶ চালু";
+ qAudio.pause();
  qAudio.src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/"+number+".mp3";
  qAudio.load();
- if(autoplay)qAudio.play().then(()=>{$("quranAudioToggle").textContent="Ⅱ বিরতি";$("quranAudioStatus").textContent="শেষ হলে পরের সূরা নিজে থেকেই চালু হবে।"}).catch(()=>{$("quranAudioStatus").textContent="অডিও চালাতে প্লে বাটনে চাপ দিন।";$("quranAudioToggle").textContent="▶ চালু";});
+ if(autoplay)qAudio.play().catch(()=>{$("quranAudioStatus").textContent="অডিও চালু হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার Play চাপুন।";$("quranAudioToggle").textContent="▶ আবার চালু";});
 }
-$("quranAudioToggle").addEventListener("click",()=>{if(!qAudio.src){if(selectedSurahNumber)qLoadAudio(selectedSurahNumber,true);return;}if(qAudio.paused)qAudio.play().then(()=>$("quranAudioToggle").textContent="Ⅱ বিরতি").catch(()=>{});else qAudio.pause();});
+$("quranAudioToggle").addEventListener("click",()=>{
+ if(!qAudio.src){if(selectedSurahNumber)qLoadAudio(selectedSurahNumber,true);return;}
+ if(qAudio.paused)qAudio.play().catch(()=>{$("quranAudioStatus").textContent="অডিও চালু করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";});
+ else qAudio.pause();
+});
 $("quranAudioPrev").addEventListener("click",()=>qLoadAudio(Math.max(1,(selectedSurahNumber||1)-1),true));
 $("quranAudioNext").addEventListener("click",()=>qLoadAudio(Math.min(114,(selectedSurahNumber||1)+1),true));
+qAudio.addEventListener("loadedmetadata",()=>{$("quranAudioStatus").textContent="অডিও প্রস্তুত — Play চাপুন অথবা শুনতে থাকুন।";});
+qAudio.addEventListener("canplay",()=>{$("quranAudioStatus").textContent="অডিও চালানোর জন্য প্রস্তুত।";});
+qAudio.addEventListener("error",()=>{$("quranAudioStatus").textContent="অডিও ফাইল লোড করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।";$("quranAudioToggle").textContent="↻ আবার চেষ্টা";});
 qAudio.addEventListener("ended",()=>{if(qAutoAdvance&&selectedSurahNumber<114)qLoadAudio(selectedSurahNumber+1,true);else{$("quranAudioToggle").textContent="▶ আবার চালু";$("quranAudioStatus").textContent="শেষ সূরা সম্পন্ন হয়েছে।";}});
-qAudio.addEventListener("play",()=>$("quranAudioToggle").textContent="Ⅱ বিরতি");
-qAudio.addEventListener("pause",()=>$("quranAudioToggle").textContent="▶ চালু");
+qAudio.addEventListener("play",()=>{$("quranAudioToggle").textContent="Ⅱ বিরতি";$("quranAudioStatus").textContent="এখন তিলাওয়াত চলছে।";});
+qAudio.addEventListener("pause",()=>{$("quranAudioToggle").textContent="▶ চালু";});
 qAudio.addEventListener("timeupdate",()=>{if(qAudio.duration)$("quranAudioProgress").value=Math.round(qAudio.currentTime/qAudio.duration*1000)});
 $("quranAudioProgress").addEventListener("input",e=>{if(qAudio.duration)qAudio.currentTime=qAudio.duration*Number(e.target.value)/1000;});
 
