@@ -102,7 +102,7 @@ body.dark .basmala-heading small{color:#d7c18e}
 @media(max-width:650px){.section-nav-inner{gap:4px;padding:8px 0}.section-nav a{padding:7px 9px;font-size:11px}.section-logo{width:23px;height:23px}}
 </style>
 <link rel="stylesheet" href="./assets/soft-green-glow.css?v=1">
-  <link rel="stylesheet" href="./premium.css?v=3">
+  <link rel="stylesheet" href="./premium.css?v=4">
 </head>
 <body>
 <header><div class="container nav">
@@ -165,7 +165,7 @@ $("surahCount").textContent=t.count;$("readerHeading").textContent=t.reader;$("r
 $("translationMode").textContent=t.mode;$("fontLabel").textContent=t.fontLabel;$("emptyTitle").textContent=t.emptyTitle;$("emptyText").textContent=t.emptyText;
 $("accuracyNote").textContent=t.note;$("footerLine").textContent=t.footer;$("surahSearch").placeholder=t.search;
 }
-let selectedSurahNumber=null;
+let selectedSurahNumber=1;
 let requestSequence=0;
 function renderSurahs(query=""){
 const t=copy[lang],list=$("surahList");list.innerHTML="";
@@ -212,6 +212,8 @@ function qLoadAudio(number,autoplay=true){
  $("quranAudioStatus").textContent="সূরা "+qName(number)+"-এর অডিও লোড হচ্ছে…";
  $("quranAudioToggle").textContent="▶ চালু";
  qAudio.pause();
+ qAudio.currentTime=0;
+ $("quranAudioProgress").value=0;
  qAudio.src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/"+number+".mp3";
  qAudio.load();
  if(autoplay)qAudio.play().catch(()=>{$("quranAudioStatus").textContent="অডিও চালু হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার Play চাপুন।";$("quranAudioToggle").textContent="▶ আবার চালু";});
@@ -311,6 +313,7 @@ const payload=await response.json();
 if(payload.code!==200||!Array.isArray(payload.data)||payload.data.length!==114)throw new Error("Unexpected Quran metadata");
 surahs=payload.data;
 renderSurahs($("surahSearch").value);
+if(selectedSurahNumber){$("quranAudioTrack").textContent=selectedSurahNumber+". "+qName(selectedSurahNumber);}
 }catch(error){$("surahList").textContent=copy[lang].error;}
 }
 $("languageBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);setText();renderSurahs($("surahSearch").value);if(selectedSurahNumber){const chosen=surahs.find(s=>s.number===selectedSurahNumber);if(chosen){$("readerHeading").textContent=lang==="bn"?bnNames[chosen.number-1]:chosen.englishName;loadSurahVerses(chosen);$("quranAudioTrack").textContent=selectedSurahNumber+". "+qName(selectedSurahNumber);}}});
@@ -328,8 +331,9 @@ $("fontIncrease").addEventListener("click",()=>{readerFontSize=Math.min(150,read
 $("fontReset").addEventListener("click",()=>{readerFontSize=100;applyReaderFont()});
 applyReaderFont();
 setText();
+qLoadAudio(1,false);
 loadSurahs();
 </script>
-<script src="./assets/collection.js?v=1"></script>  <script src="./premium-motion.js?v=1"></script>
+<script src="./assets/collection.js?v=1"></script>  <script src="./premium-motion.js?v=3"></script>
 </body>
 </html>
