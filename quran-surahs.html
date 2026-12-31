@@ -32,4 +32,4 @@ const root=document.getElementById("surahList"),search=document.getElementById("
 function normalize(s){return s.toLocaleLowerCase().normalize("NFD").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[\s\-'’_.]/g,"")}
 function render(){root.innerHTML="";names.forEach((name,i)=>{if(search.value&&!normalize(name).includes(normalize(search.value))&&!String(i+1).includes(normalize(search.value)))return;const a=document.createElement("a");a.className="surah";a.href="./quran-player.html?reciter="+encodeURIComponent(id)+"&surah="+(i+1);a.innerHTML='<span class="number"></span><span class="surah-name"></span><span class="arrow">→</span>';a.querySelector(".number").textContent=(i+1).toLocaleString("bn-BD");a.querySelector(".surah-name").textContent=name;root.appendChild(a)});if(!root.children.length)root.textContent="কোনো সূরা পাওয়া যায়নি।"}
 search.addEventListener("input",render);render();
-</script><script src="./premium-motion.js?v=8"></script></body></html>
+</script><script src="./premium-motion.js?v=9"></script></body></html>
