@@ -1,24 +1,14 @@
-/* TIBYARA wordmark intro — slow, minimal, and never waits for network assets. */
+/* TIBYARA original botanical refresh intro — restored exactly. */
 (function(){
  "use strict";
- function show(){
-  if(!document.body||document.getElementById("tibyara-loader"))return;
-  const layer=document.createElement("div");
-  layer.id="tibyara-loader";
-  layer.className="tr-loader-overlay";
-  layer.setAttribute("role","status");
-  layer.setAttribute("aria-label","TIBYARA");
-  layer.innerHTML='<div class="tr-loader-wordmark" aria-hidden="true">TIBYARA</div>';
-  document.body.insertBefore(layer,document.body.firstChild);
-  let dismissed=false;
-  function dismiss(){
-   if(dismissed)return;dismissed=true;
-   layer.classList.add("is-hidden");
-   window.setTimeout(()=>layer.remove(),700);
-  }
-  /* Let the wordmark finish its calm reveal; never wait for slow page resources. */
-  window.setTimeout(dismiss,4100);
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show,{once:true});
- else show();
+ if(!document.body)return;
+ const reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+ let layer=document.getElementById('tibyara-loader');
+ if(!layer){layer=document.createElement('div');layer.id='tibyara-loader';document.body.insertBefore(layer,document.body.firstChild);}
+ layer.innerHTML="<div class=\"loader-leaves\" aria-hidden=\"true\">\n    <svg class=\"loader-leaf one\" viewBox=\"0 0 420 520\"><path d=\"M210 500C32 390 4 180 210 18c206 162 178 372 0 482Z\"/><path class=\"vein\" d=\"M210 488C205 335 205 175 210 35M207 370l-105-95m108 12 105-105m-108 248L90 348m121-56 120-94\"/></svg>\n    <svg class=\"loader-leaf two\" viewBox=\"0 0 420 520\"><path d=\"M210 500C32 390 4 180 210 18c206 162 178 372 0 482Z\"/><path class=\"vein\" d=\"M210 488C205 335 205 175 210 35M207 370l-105-95m108 12 105-105m-108 248L90 348m121-56 120-94\"/></svg>\n    <svg class=\"loader-leaf three\" viewBox=\"0 0 420 520\"><path d=\"M210 500C32 390 4 180 210 18c206 162 178 372 0 482Z\"/><path class=\"vein\" d=\"M210 488C205 335 205 175 210 35M207 370l-105-95m108 12 105-105m-108 248L90 348m121-56 120-94\"/></svg>\n    <svg class=\"loader-leaf four\" viewBox=\"0 0 420 520\"><path d=\"M210 500C32 390 4 180 210 18c206 162 178 372 0 482Z\"/><path class=\"vein\" d=\"M210 488C205 335 205 175 210 35M207 370l-105-95m108 12 105-105m-108 248L90 348m121-56 120-94\"/></svg>\n  </div>\n  <div class=\"loader-particles\" aria-hidden=\"true\">\n    <span class=\"loader-particle\" style=\"--x:7%;--y:92%;--size:13px;--turn:24deg;--duration:9s;--delay:-2s;--drift:8vw\"></span>\n    <span class=\"loader-particle\" style=\"--x:15%;--y:105%;--size:18px;--turn:70deg;--duration:12s;--delay:-7s;--drift:-5vw\"></span>\n    <span class=\"loader-particle\" style=\"--x:24%;--y:98%;--size:11px;--turn:12deg;--duration:10s;--delay:-4s;--drift:9vw\"></span>\n    <span class=\"loader-particle\" style=\"--x:34%;--y:110%;--size:15px;--turn:95deg;--duration:13s;--delay:-9s;--drift:-8vw\"></span>\n    <span class=\"loader-particle\" style=\"--x:45%;--y:102%;--size:10px;--turn:42deg;--duration:11s;--delay:-3s;--drift:6vw\"></span>\n    <span class=\"loader-particle\" style=\"--x:55%;--y:108%;--size:16px;--turn:110deg;--duration:12s;--delay:-6s;--drift:-7vw\"></span>\n    <span class=\"loader-particle\" style=\"--x:66%;--y:100%;--size:12px;--turn:15deg;--duration:9s;--delay:-5s;--drift:5vw\"></span>\n    <span class=\"loader-particle\" style=\"--x:76%;--y:106%;--size:17px;--turn:78deg;--duration:14s;--delay:-11s;--drift:-9vw\"></span>\n    <span class=\"loader-particle\" style=\"--x:87%;--y:98%;--size:11px;--turn:30deg;--duration:10s;--delay:-1s;--drift:7vw\"></span>\n    <span class=\"loader-particle\" style=\"--x:94%;--y:110%;--size:14px;--turn:120deg;--duration:13s;--delay:-8s;--drift:-6vw\"></span>\n    <span class=\"loader-particle\" style=\"--x:4%;--y:65%;--size:10px;--turn:55deg;--duration:11s;--delay:-8s;--drift:10vw\"></span>\n    <span class=\"loader-particle\" style=\"--x:96%;--y:72%;--size:13px;--turn:5deg;--duration:12s;--delay:-4s;--drift:-10vw\"></span>\n    <span class=\"loader-particle\" style=\"--x:18%;--y:78%;--size:9px;--turn:85deg;--duration:10s;--delay:-6s;--drift:6vw\"></span>\n    <span class=\"loader-particle\" style=\"--x:82%;--y:84%;--size:12px;--turn:35deg;--duration:14s;--delay:-10s;--drift:-7vw\"></span>\n  </div>\n  <div class=\"loader-inner\">\n    <div class=\"loader-brand\">TIBY<span>ARA</span></div>\n    <div class=\"loader-tagline\">A World of Islamic Knowledge</div>\n  </div>";
+ layer.setAttribute('role','status');layer.setAttribute('aria-label','Loading TIBYARA');
+ let dismissed=false;
+ function dismiss(){if(dismissed)return;dismissed=true;if(reduced){layer.classList.add('is-hidden');return;}window.setTimeout(()=>layer.classList.add('is-hidden'),2100);}
+ if(document.readyState==='complete')dismiss();else window.addEventListener('load',dismiss,{once:true});
+ window.setTimeout(dismiss,6500);
 })();
