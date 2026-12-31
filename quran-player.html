@@ -18,7 +18,8 @@ main{width:min(620px,92%);margin:auto;padding:38px 0 55px;flex:1}.eyebrow{text-a
 .controls{display:flex;align-items:center;justify-content:center;gap:18px}.controls button{border:0;cursor:pointer}.step{width:43px;height:43px;border-radius:50%;background:#edf3ec;border:1px solid #dce6dc!important;color:#205b43;font-size:18px}.play{width:68px;height:68px;border-radius:50%;background:linear-gradient(145deg,#f0dfb5,#c4a66b);color:#193b30;font-size:26px;box-shadow:0 9px 27px rgba(197,166,103,.24),inset 0 1px rgba(255,255,255,.65)}.selector{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:25px;color:#718078;font-size:11px}.selector select{max-width:65%;padding:9px 12px;border-radius:10px;border:1px solid #dce6dc;background:#fff;color:#193b30}
 .footer{text-align:center;color:#8a998e;font-size:10px;padding:20px}.footer b{color:#a8874d;letter-spacing:1px}
 @media(max-width:480px){main{padding-top:25px}.player-card{border-radius:22px}.seal{width:150px;height:150px}.seal span{font-size:72px}.controls{gap:13px}.play{width:62px;height:62px}}
-</style></head>
+</style><link rel="stylesheet" href="./premium.css?v=5">
+</head>
 <body>
 <header><div class="nav"><a class="brand" href="./index.html">TIBY<span>ARA</span></a><a class="back" href="./quran.html">← কুরআনে ফিরে যান</a></div></header>
 <main><div class="eyebrow">TIBYARA • THE HOLY QURAN</div><section class="player-card">
@@ -49,4 +50,5 @@ audio.addEventListener("ended",()=>{if(current<114)loadSurah(current+1);else{sta
 audio.addEventListener("error",()=>{status.textContent="অডিও লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার Play চাপুন";toggle.textContent="▶"});
 progress.addEventListener("input",()=>{if(audio.duration)audio.currentTime=audio.duration*Number(progress.value)/1000});
 loadSurah(current,true);
-</script></body></html>
+</script><script src="./premium-motion.js?v=4"></script>
+</body></html>
