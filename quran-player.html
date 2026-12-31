@@ -13,32 +13,87 @@ main{padding:30px 0 45px;flex:1}.eyebrow{text-align:center;color:#a8874d;font-si
 </section></main><footer class="foot">TIBYARA · A World of Islamic Knowledge</footer>
 <script>
 const reciters={
-alafasy:{name:"মিশারি রাশিদ আল-আফাসি",en:"Mishary Rashid Alafasy",folder:"Alafasy_128kbps"},
-yasser:{name:"ইয়াসির আদ-দোসারি",en:"Yasser Al-Dosari",folder:"Yasser_Ad-Dussary_128kbps"},
-sudais:{name:"আবদুর রহমান আস-সুদাইস",en:"Abdul Rahman Al-Sudais",folder:"Abdurrahmaan_As-Sudais_192kbps"},
-abdulbasit:{name:"আবদুল বাসিত আবদুস সামাদ",en:"Abdul Basit Abdul Samad",folder:"Abdul_Basit_Murattal_192kbps"}
+ alafasy:{name:"মিশারি রাশিদ আল-আফাসি",en:"Mishary Rashid Alafasy",query:"Mishary Alafasy"},
+ yasser:{name:"ইয়াসির আদ-দোসারি",en:"Yasser Al-Dosari",query:"Yasser Al-Dosari"},
+ sudais:{name:"আবদুর রহমান আস-সুদাইস",en:"Abdul Rahman Al-Sudais",query:"Abdurrahmaan As-Sudais"},
+ abdulbasit:{name:"আবদুল বাসিত আবদুস সামাদ",en:"Abdul Basit Abdul Samad",query:"Abdul Basit Abdul Samad"}
 };
 const names=["আল-ফাতিহা","আল-বাকারা","আলে ইমরান","আন-নিসা","আল-মায়িদা","আল-আনআম","আল-আরাফ","আল-আনফাল","আত-তাওবা","ইউনুস","হুদ","ইউসুফ","আর-রাদ","ইবরাহিম","আল-হিজর","আন-নাহল","আল-ইসরা","আল-কাহফ","মারইয়াম","ত্ব-হা","আল-আম্বিয়া","আল-হজ্জ","আল-মুমিনুন","আন-নূর","আল-ফুরকান","আশ-শুআরা","আন-নামল","আল-কাসাস","আল-আনকাবুত","আর-রূম","লুকমান","আস-সাজদাহ","আল-আহযাব","সাবা","ফাতির","ইয়াসিন","আস-সাফফাত","সাদ","আয-যুমার","গাফির","ফুসসিলাত","আশ-শূরা","আয-যুখরুফ","আদ-দুখান","আল-জাসিয়াহ","আল-আহকাফ","মুহাম্মদ","আল-ফাতহ","আল-হুজুরাত","কাফ","আয-যারিয়াত","আত-তূর","আন-নাজম","আল-কামার","আর-রহমান","আল-ওয়াকিয়াহ","আল-হাদিদ","আল-মুজাদালাহ","আল-হাশর","আল-মুমতাহিনাহ","আস-সাফ","আল-জুমুআ","আল-মুনাফিকুন","আত-তাগাবুন","আত-তালাক","আত-তাহরিম","আল-মুলক","আল-কলম","আল-হাক্কাহ","আল-মাআরিজ","নূহ","আল-জিন","আল-মুযযাম্মিল","আল-মুদ্দাসসির","আল-কিয়ামাহ","আল-ইনসান","আল-মুরসালাত","আন-নাবা","আন-নাযিআত","আবাসা","আত-তাকভির","আল-ইনফিতার","আল-মুতাফফিফিন","আল-ইনশিকাক","আল-বুরুজ","আত-তারিক","আল-আলা","আল-গাশিয়াহ","আল-ফাজর","আল-বালাদ","আশ-শামস","আল-লাইল","আদ-দুহা","আশ-শারহ","আত-তিন","আল-আলাক","আল-কদর","আল-বাইয়্যিনাহ","আয-যিলযাল","আল-আদিয়াত","আল-কারিআহ","আত-তাকাসুর","আল-আসর","আল-হুমাযাহ","আল-ফিল","কুরাইশ","আল-মাউন","আল-কাওসার","আল-কাফিরুন","আন-নাসর","আল-মাসাদ","আল-ইখলাস","আল-ফালাক","আন-নাস"];
 const $=id=>document.getElementById(id),audio=$("audio");
 const reciterId=new URLSearchParams(location.search).get("reciter")||"alafasy";
 const reciter=reciters[reciterId]||reciters.alafasy;
 $("reciterName").textContent=reciter.name+" · "+reciter.en;
-let current=0,ayahs=[],ayahIndex=0,playingRequested=false,metadataReady=false;
-const normalize=s=>s.toLocaleLowerCase().normalize("NFD").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[\s\-’'_.]/g,"");
-function renderList(query=""){const root=$("surahList");root.innerHTML="";names.forEach((n,i)=>{if(query&&!normalize(n).includes(normalize(query))&&!String(i+1).includes(normalize(query)))return;const b=document.createElement("button");b.className="surah-item"+(current===i+1?" active":"");b.textContent=(i+1).toLocaleString("bn-BD")+". "+n;b.addEventListener("click",()=>loadSurah(i+1));root.appendChild(b)});if(!root.children.length)root.textContent="কোনো সূরা পাওয়া যায়নি।"}
+let current=0,recitationCode=null,requestToken=0;
+const normalize=s=>s.toLocaleLowerCase().normalize("NFD").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[\s\-'’_.]/g,"");
+function renderList(query=""){
+ const root=$("surahList");root.innerHTML="";
+ names.forEach((n,i)=>{
+  if(query&&!normalize(n).includes(normalize(query))&&!String(i+1).includes(normalize(query)))return;
+  const b=document.createElement("button");b.className="surah-item"+(current===i+1?" active":"");
+  b.textContent=(i+1).toLocaleString("bn-BD")+". "+n;b.addEventListener("click",()=>loadSurah(i+1));root.appendChild(b);
+ });
+ if(!root.children.length)root.textContent="কোনো সূরা পাওয়া যায়নি।";
+}
 function fmt(v){if(!Number.isFinite(v))return"0:00";return Math.floor(v/60)+":"+String(Math.floor(v%60)).padStart(2,"0")}
-function paint(){const p=audio.duration?audio.currentTime/audio.duration*100:0;$("progress").value=Math.round(p*10);$("progress").style.background="linear-gradient(90deg,#c4a66b "+p+"%,#dce5dc "+p+"%)";$("currentTime").textContent=fmt(audio.currentTime);$("duration").textContent=fmt(audio.duration)}
-async function loadSurah(n){current=Math.min(114,Math.max(1,n));ayahIndex=0;playingRequested=true;audio.pause();$("surahName").textContent="সূরা "+names[current-1];$("status").textContent="সূরার তথ্য লোড হচ্ছে…";renderList($("search").value);
-try{const res=await fetch("https://api.alquran.cloud/v1/surah/"+current);if(!res.ok)throw new Error();const data=await res.json();if(data.code!==200||!data.data?.ayahs?.length)throw new Error();ayahs=data.data.ayahs;playAyah()}catch(e){$("status").textContent="সূরার তথ্য লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";playingRequested=false}}
-function playAyah(){if(!ayahs.length)return;const a=ayahs[ayahIndex];const s=String(current).padStart(3,"0"),v=String(a.numberInSurah).padStart(3,"0");audio.src="https://everyayah.com/data/"+reciter.folder+"/"+s+v+".mp3";audio.load();$("status").textContent="সূরা "+names[current-1]+" · আয়াত "+a.numberInSurah+" / "+ayahs.length;audio.play().then(()=>{$("toggle").textContent="Ⅱ"}).catch(()=>{$("toggle").textContent="▶";$("status").textContent="Play চাপুন—তিলাওয়াত শুরু হবে।"})}
-$("toggle").addEventListener("click",()=>{if(audio.paused){if(!audio.src&&current)playAyah();else audio.play().then(()=>$("toggle").textContent="Ⅱ").catch(()=>$("status").textContent="অডিও চালু করা যায়নি। আবার চেষ্টা করুন।")}else audio.pause()});
+function paint(){
+ const p=audio.duration?audio.currentTime/audio.duration*100:0;
+ $("progress").value=Math.round(p*10);
+ $("progress").style.background="linear-gradient(90deg,#c4a66b "+p+"%,#dce5dc "+p+"%)";
+ $("currentTime").textContent=fmt(audio.currentTime);$("duration").textContent=fmt(audio.duration);
+}
+async function getRecitationCode(){
+ if(recitationCode)return recitationCode;
+ const searchUrl="https://api.mp3quran.net/v4/reciters?q="+encodeURIComponent(reciter.query);
+ const searchRes=await fetch(searchUrl);if(!searchRes.ok)throw new Error("কারির তথ্য পাওয়া যায়নি");
+ const searchData=await searchRes.json();const candidates=searchData.data||[];
+ if(!candidates.length)throw new Error("এই কারির অডিও সার্ভারে পাওয়া যায়নি");
+ const target=reciter.en.toLowerCase();
+ const chosen=candidates.find(x=>((x.name_latin||"")+" "+(x.name||"")).toLowerCase().includes(target.split(" ")[0]))||candidates[0];
+ if(!chosen.code)throw new Error("কারির পরিচিতি পাওয়া যায়নি");
+ const listRes=await fetch("https://api.mp3quran.net/v4/recitations?reciter="+encodeURIComponent(chosen.code)+"&style=murattal");
+ if(!listRes.ok)throw new Error("এই কারির তিলাওয়াতের তালিকা পাওয়া যায়নি");
+ const listData=await listRes.json();const items=listData.data||[];
+ if(!items.length)throw new Error("এই কারির সম্পূর্ণ সূরার অডিও পাওয়া যায়নি");
+ const best=items.find(x=>x.coverage&&x.coverage.complete)||items[0];
+ if(!best.code)throw new Error("তিলাওয়াতের কোড পাওয়া যায়নি");
+ recitationCode=best.code;return recitationCode;
+}
+async function loadSurah(n){
+ const token=++requestToken;current=Math.min(114,Math.max(1,n));
+ audio.pause();audio.removeAttribute("src");audio.load();
+ $("surahName").textContent="সূরা "+names[current-1];$("status").textContent="সম্পূর্ণ সূরার অডিও খোঁজা হচ্ছে…";
+ $("toggle").disabled=true;renderList($("search").value);paint();
+ try{
+  const code=await getRecitationCode();if(token!==requestToken)return;
+  const response=await fetch("https://api.mp3quran.net/v4/recitations/"+code+"/surahs/"+current);
+  if(!response.ok)throw new Error("এই সূরার সম্পূর্ণ অডিও পাওয়া যায়নি");
+  const payload=await response.json();const url=payload.data&&payload.data.files&&payload.data.files.original&&payload.data.files.original.url;
+  if(!url)throw new Error("সম্পূর্ণ সূরার অডিও লিংক পাওয়া যায়নি");
+  if(token!==requestToken)return;
+  audio.src=url;audio.load();$("status").textContent="সূরা "+names[current-1]+" · সম্পূর্ণ সূরা একটানা";
+  $("toggle").disabled=false;
+  try{await audio.play();$("toggle").textContent="Ⅱ";$("status").textContent="সূরা "+names[current-1]+" · সম্পূর্ণ তিলাওয়াত চলছে";}
+  catch(e){$("toggle").textContent="▶";$("status").textContent="অডিও প্রস্তুত। শুনতে Play চাপুন।";}
+ }catch(e){
+  if(token!==requestToken)return;
+  $("toggle").disabled=false;$("toggle").textContent="▶";
+  $("status").textContent=e.message||"অডিও লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";
+ }
+}
+$("toggle").addEventListener("click",()=>{
+ if(audio.paused){
+  if(!audio.src){$("status").textContent="আগে একটি সূরা নির্বাচন করুন।";return;}
+  audio.play().then(()=>$("toggle").textContent="Ⅱ").catch(()=>$("status").textContent="অডিও চালু করা যায়নি। আবার চেষ্টা করুন।");
+ }else audio.pause();
+});
 $("previous").addEventListener("click",()=>{if(current>1)loadSurah(current-1)});
 $("next").addEventListener("click",()=>{if(current<114)loadSurah(current+1)});
 $("search").addEventListener("input",e=>renderList(e.target.value));
-audio.addEventListener("play",()=>$("toggle").textContent="Ⅱ");audio.addEventListener("pause",()=>$("toggle").textContent="▶");
+audio.addEventListener("play",()=>$("toggle").textContent="Ⅱ");
+audio.addEventListener("pause",()=>$("toggle").textContent="▶");
 audio.addEventListener("loadedmetadata",paint);audio.addEventListener("timeupdate",paint);
-audio.addEventListener("ended",()=>{if(ayahIndex<ayahs.length-1){ayahIndex++;playAyah()}else{$("status").textContent="এই সূরার তিলাওয়াত সম্পন্ন হয়েছে";$("toggle").textContent="▶";playingRequested=false}});
-audio.addEventListener("error",()=>{$("status").textContent="এই আয়াতের অডিও পাওয়া যায়নি। পরের আয়াত চেষ্টা করা হচ্ছে…";if(ayahIndex<ayahs.length-1){ayahIndex++;playAyah()}else $("toggle").textContent="▶"});
+audio.addEventListener("ended",()=>{$("toggle").textContent="▶";$("status").textContent="এই সূরার তিলাওয়াত সম্পন্ন হয়েছে।"});
+audio.addEventListener("error",()=>{$("toggle").textContent="▶";$("status").textContent="অডিও চালানো যায়নি। পরে আবার চেষ্টা করুন।"});
 $("progress").addEventListener("input",()=>{if(audio.duration)audio.currentTime=audio.duration*Number($("progress").value)/1000});
-renderList();$("status").textContent="সূরা নির্বাচন করুন";
+renderList();$("status").textContent="সূরা নির্বাচন করুন";$("toggle").disabled=true;
 </script><script src="./premium-motion.js?v=5"></script></body></html>
