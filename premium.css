@@ -207,3 +207,31 @@ input,textarea,select{accent-color:#426d50}
  html{scroll-behavior:auto!important}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* TIBYARA Quran listening experience — clear, tactile, accessible controls */
+.quran-audio-player{
+ border:1px solid rgba(49,91,67,.18)!important;
+ border-radius:20px!important;
+ padding:20px!important;
+ background:linear-gradient(135deg,rgba(255,255,250,.97),rgba(231,239,228,.92))!important;
+ box-shadow:0 14px 36px rgba(35,65,45,.09)!important;
+}
+.quran-audio-head strong{color:#234b35;font-size:14px}
+.quran-audio-head small{color:#778779;font-weight:700}
+.quran-audio-controls{gap:10px!important}
+.quran-audio-controls button{
+ min-height:42px;padding:10px 15px!important;border:1px solid rgba(49,91,67,.2)!important;
+ border-radius:12px!important;background:#fffdf7!important;color:#315b43!important;
+ font-weight:800;box-shadow:0 4px 12px rgba(35,65,45,.06);
+}
+.quran-audio-controls button.main{
+ background:linear-gradient(135deg,#426f50,#244b36)!important;color:#fff!important;
+ border-color:#426f50!important;box-shadow:0 8px 18px rgba(37,83,54,.2);
+}
+.quran-audio-controls button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(35,65,45,.12)}
+.quran-audio-controls input{accent-color:#426f50;min-width:140px}
+.quran-audio-status{padding:8px 11px;border-radius:10px;background:rgba(226,236,222,.7);color:#536d59!important;line-height:1.6}
+.logo{display:inline-flex!important;align-items:center;min-height:42px;text-decoration:none!important;white-space:nowrap}
+.logo:before,.logo:after{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.quran-audio-controls button{transition:none!important}}
