@@ -384,7 +384,7 @@ body.dark .category-card{background:linear-gradient(145deg,#1b2b22,#1d2b25)}
     <div class="player-cover"><div class="player-cover-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88C48 67 51 40 50 13M50 63C32 62 20 50 15 34c18 0 30 11 35 29M50 48C68 47 80 35 85 19c-18 0-30 11-35 29M49 76C35 75 27 68 22 57c14-1 24 6 27 19M51 76C65 75 73 68 78 57c-14-1-24 6-27 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 14C44 8 46 3 50 1c5 4 6 9 0 13Z" fill="currentColor"/></svg></div><span>NASHEED COLLECTION</span></div>
     <div class="player-track-info"><div class="player-kicker">NOW PLAYING</div><h2 id="playerTrackTitle">Nasheed</h2><p id="playerTrackArtist">Artist</p></div>
     <div class="player-wave" aria-hidden="true"><i style="--h:9px"></i><i style="--h:26px"></i><i style="--h:15px"></i><i style="--h:32px"></i><i style="--h:21px"></i><i style="--h:10px"></i><i style="--h:27px"></i><i style="--h:16px"></i><i style="--h:33px"></i><i style="--h:22px"></i><i style="--h:11px"></i><i style="--h:28px"></i><i style="--h:17px"></i><i style="--h:34px"></i><i style="--h:23px"></i><i style="--h:12px"></i><i style="--h:29px"></i><i style="--h:18px"></i><i style="--h:35px"></i><i style="--h:24px"></i><i style="--h:13px"></i><i style="--h:30px"></i><i style="--h:19px"></i><i style="--h:36px"></i><i style="--h:25px"></i><i style="--h:14px"></i><i style="--h:31px"></i><i style="--h:20px"></i><i style="--h:9px"></i><i style="--h:26px"></i><i style="--h:15px"></i><i style="--h:32px"></i><i style="--h:21px"></i><i style="--h:10px"></i><i style="--h:27px"></i><i style="--h:16px"></i></div>
-    <audio id="premiumAudio" preload="metadata"></audio>
+    <audio id="premiumAudio" preload="metadata" controls playsinline></audio>
     <div class="custom-audio-controls">
       <div class="audio-time-row"><span id="audioCurrentTime">0:00</span><span id="audioDuration">0:00</span></div>
       <input class="audio-progress" id="audioProgress" type="range" min="0" max="1000" value="0" step="1" aria-label="Audio progress">
@@ -609,6 +609,8 @@ function filterNasheeds(){
 const premiumAudio=document.getElementById("premiumAudio");
 premiumAudio.addEventListener("timeupdate",updateAudioUI);
 premiumAudio.addEventListener("loadedmetadata",updateAudioUI);
+premiumAudio.addEventListener("canplay",updateAudioUI);
+premiumAudio.addEventListener("error",()=>{const note=document.querySelector(".player-footnote");if(note)note.textContent="অডিও ফাইলটি ব্রাউজারে লোড হচ্ছে না (কোড: "+(premiumAudio.error?premiumAudio.error.code:"?")+").";});
 premiumAudio.addEventListener("play",updateAudioUI);
 premiumAudio.addEventListener("pause",updateAudioUI);
 premiumAudio.addEventListener("ended",updateAudioUI);
